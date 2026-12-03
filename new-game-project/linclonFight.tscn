@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bag1fxsdy3djq" path="res://gokuballs.gd" id="1_goku"]
 [ext_resource type="ArrayMesh" uid="uid://btw5d6q43rk6p" path="res://Models/CORY.obj" id="2_bxxot"]
-[ext_resource type="Script" uid="uid://5erqn2u3hub5" path="res://evildude.gd" id="2_evil"]
 [ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="3_4lxx2"]
 [ext_resource type="Texture2D" uid="uid://c7hbnbxykon1w" path="res://Textures/face.png" id="3_vddvc"]
 [ext_resource type="Texture2D" uid="uid://d0l5ame50pdcb" path="res://Textures/jeans.png" id="4_dg1nv"]
 [ext_resource type="Texture2D" uid="uid://sh23364mtx07" path="res://Textures/jeans.jpg" id="5_is8w7"]
 [ext_resource type="Texture2D" uid="uid://dgly0220vrwca" path="res://Textures/leather.jpeg" id="6_gfgid"]
+[ext_resource type="Script" uid="uid://3qyvau6njh34" path="res://linclon.gd" id="7_bxxot"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -69,7 +69,18 @@ albedo_color = Color(0.8901961, 0.91764706, 0.9137255, 1)
 albedo_texture = SubResource("NoiseTexture2D_fwyy2")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gfgid"]
-size = Vector3(1.9227295, 5.949341, 2.0975342)
+size = Vector3(6.119522, 5.949341, 6.3128967)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsw3x"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0ylfp"]
+material = SubResource("StandardMaterial3D_wsw3x")
+
+[sub_resource type="Curve" id="Curve_iod31"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24603173, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="main" type="Node3D" unique_id=1953111979]
 
@@ -139,16 +150,16 @@ surface_material_override/13 = SubResource("StandardMaterial3D_gtrtg")
 shape = SubResource("gokushape")
 
 [node name="evildude" type="CharacterBody3D" parent="." unique_id=1277087963 groups=["evildude"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -6)
-script = ExtResource("2_evil")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 7.064414, -6)
+script = ExtResource("7_bxxot")
 
 [node name="mesh" type="MeshInstance3D" parent="evildude" unique_id=787442932]
-transform = Transform3D(0.008453719, 0, -0.49992853, 0, 0.5, 0, 0.49992853, 0, 0.008453719, 0, 4.6476192, 0)
+transform = Transform3D(0.016907439, 0, -0.99985707, 0, 1, 0, 0.99985707, 0, 0.016907439, 0, 11.1651125, 0)
 material_override = SubResource("evilmat")
 mesh = ExtResource("3_4lxx2")
 
 [node name="shape" type="CollisionShape3D" parent="evildude" unique_id=1128019566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.077628136, 2.4230204, 0.6304245)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1011343, 2.8674335, 1.3752213)
 shape = SubResource("BoxShape3D_gfgid")
 
 [node name="hplabel" type="Label3D" parent="evildude" unique_id=1585224478]
@@ -157,3 +168,23 @@ pixel_size = 0.01
 billboard = 1
 text = "hp 100"
 font_size = 64
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="evildude" unique_id=1393698634]
+transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0, 0.34577894, 0.9376979)
+emitting = false
+amount = 253
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_0ylfp")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 4.0
+emission_ring_inner_radius = 3.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_iod31")
