@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://cltg42e36flrk"]
+
+[ext_resource type="Script" uid="uid://bag1fxsdy3djq" path="res://gokuballs.gd" id="1_goku"]
+[ext_resource type="Script" uid="uid://5erqn2u3hub5" path="res://evildude.gd" id="2_evil"]
+[ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="3_4lxx2"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.12, 0.12, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="floormat"]
+albedo_color = Color(0.55, 0.62, 0.45, 1)
+
+[sub_resource type="PlaneMesh" id="floormesh"]
+size = Vector2(30, 20)
+
+[sub_resource type="BoxShape3D" id="floorshape"]
+size = Vector3(30, 1, 20)
+
+[sub_resource type="BoxShape3D" id="wallx"]
+size = Vector3(30, 4, 1)
+
+[sub_resource type="BoxShape3D" id="wallz"]
+size = Vector3(1, 4, 20)
+
+[sub_resource type="StandardMaterial3D" id="gokumat"]
+albedo_color = Color(0.2, 0.5, 1, 1)
+
+[sub_resource type="SphereMesh" id="gokumesh"]
+
+[sub_resource type="SphereShape3D" id="gokushape"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2773l"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fwyy2"]
+noise = SubResource("FastNoiseLite_2773l")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="evilmat"]
+albedo_color = Color(0.8901961, 0.91764706, 0.9137255, 1)
+albedo_texture = SubResource("NoiseTexture2D_fwyy2")
+
+[sub_resource type="CapsuleShape3D" id="evilshape"]
+radius = 0.6
+
+[node name="main" type="Node3D" unique_id=1953111979]
+
+[node name="worldenvironment" type="WorldEnvironment" parent="." unique_id=1269649118]
+environment = SubResource("env")
+
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=470359857]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="camera" type="Camera3D" parent="." unique_id=296537147]
+transform = Transform3D(1, 0, 0, 0, 0.6157, 0.788, 0, -0.788, 0.6157, 0, 20, 16)
+current = true
+fov = 55.0
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=799410678]
+
+[node name="mesh" type="MeshInstance3D" parent="floor" unique_id=717729486]
+material_override = SubResource("floormat")
+mesh = SubResource("floormesh")
+
+[node name="shape" type="CollisionShape3D" parent="floor" unique_id=97161032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("floorshape")
+
+[node name="walls" type="StaticBody3D" parent="." unique_id=1559119092]
+
+[node name="north" type="CollisionShape3D" parent="walls" unique_id=1076680362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10.5)
+shape = SubResource("wallx")
+
+[node name="south" type="CollisionShape3D" parent="walls" unique_id=854358998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10.5)
+shape = SubResource("wallx")
+
+[node name="west" type="CollisionShape3D" parent="walls" unique_id=617834385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2, 0)
+shape = SubResource("wallz")
+
+[node name="east" type="CollisionShape3D" parent="walls" unique_id=244554380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2, 0)
+shape = SubResource("wallz")
+
+[node name="gokuballs" type="CharacterBody3D" parent="." unique_id=1374090948 groups=["gokuballs"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)
+script = ExtResource("1_goku")
+
+[node name="mesh" type="MeshInstance3D" parent="gokuballs" unique_id=948213408]
+material_override = SubResource("gokumat")
+mesh = SubResource("gokumesh")
+
+[node name="shape" type="CollisionShape3D" parent="gokuballs" unique_id=1296926739]
+shape = SubResource("gokushape")
+
+[node name="evildude" type="CharacterBody3D" parent="." unique_id=1277087963 groups=["evildude"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -6)
+script = ExtResource("2_evil")
+
+[node name="mesh" type="MeshInstance3D" parent="evildude" unique_id=787442932]
+transform = Transform3D(0.0032124026, 0, -0.18997286, 0, 0.19000001, 0, 0.18997286, 0, 0.0032124026, 0, 0.9704397, 0)
+material_override = SubResource("evilmat")
+mesh = ExtResource("3_4lxx2")
+
+[node name="shape" type="CollisionShape3D" parent="evildude" unique_id=1128019566]
+shape = SubResource("evilshape")
+
+[node name="hplabel" type="Label3D" parent="evildude" unique_id=1585224478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+pixel_size = 0.01
+billboard = 1
+text = "hp 100"
+font_size = 64
