@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://cltg42e36flrk"]
 
 [ext_resource type="Script" uid="uid://bag1fxsdy3djq" path="res://gokuballs.gd" id="1_goku"]
+[ext_resource type="ArrayMesh" uid="uid://btw5d6q43rk6p" path="res://Models/CORY.obj" id="2_bxxot"]
 [ext_resource type="Script" uid="uid://5erqn2u3hub5" path="res://evildude.gd" id="2_evil"]
 [ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="3_4lxx2"]
+[ext_resource type="Texture2D" uid="uid://c7hbnbxykon1w" path="res://Textures/face.png" id="3_vddvc"]
+[ext_resource type="Texture2D" uid="uid://d0l5ame50pdcb" path="res://Textures/jeans.png" id="4_dg1nv"]
+[ext_resource type="Texture2D" uid="uid://sh23364mtx07" path="res://Textures/jeans.jpg" id="5_is8w7"]
+[ext_resource type="Texture2D" uid="uid://dgly0220vrwca" path="res://Textures/leather.jpeg" id="6_gfgid"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -26,10 +31,29 @@ size = Vector3(30, 4, 1)
 [sub_resource type="BoxShape3D" id="wallz"]
 size = Vector3(1, 4, 20)
 
-[sub_resource type="StandardMaterial3D" id="gokumat"]
-albedo_color = Color(0.2, 0.5, 1, 1)
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_6yr2c"]
+albedo_texture = ExtResource("3_vddvc")
 
-[sub_resource type="SphereMesh" id="gokumesh"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_fn3ko"]
+albedo_texture = ExtResource("4_dg1nv")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bxxot"]
+albedo_texture = ExtResource("5_is8w7")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_vddvc"]
+albedo_texture = ExtResource("5_is8w7")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dg1nv"]
+albedo_texture = ExtResource("4_dg1nv")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_is8w7"]
+albedo_color = Color(0.21528861, 0.08879989, 0.028673979, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5yjk"]
+albedo_texture = ExtResource("6_gfgid")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtrtg"]
+albedo_texture = ExtResource("6_gfgid")
 
 [sub_resource type="SphereShape3D" id="gokushape"]
 
@@ -44,8 +68,8 @@ seamless = true
 albedo_color = Color(0.8901961, 0.91764706, 0.9137255, 1)
 albedo_texture = SubResource("NoiseTexture2D_fwyy2")
 
-[sub_resource type="CapsuleShape3D" id="evilshape"]
-radius = 0.6
+[sub_resource type="BoxShape3D" id="BoxShape3D_gfgid"]
+size = Vector3(1.9227295, 5.949341, 2.0975342)
 
 [node name="main" type="Node3D" unique_id=1953111979]
 
@@ -94,8 +118,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)
 script = ExtResource("1_goku")
 
 [node name="mesh" type="MeshInstance3D" parent="gokuballs" unique_id=948213408]
-material_override = SubResource("gokumat")
-mesh = SubResource("gokumesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0913649, 0)
+mesh = ExtResource("2_bxxot")
+surface_material_override/0 = SubResource("ORMMaterial3D_6yr2c")
+surface_material_override/1 = SubResource("ORMMaterial3D_fn3ko")
+surface_material_override/2 = SubResource("ORMMaterial3D_bxxot")
+surface_material_override/3 = SubResource("ORMMaterial3D_vddvc")
+surface_material_override/4 = SubResource("ORMMaterial3D_vddvc")
+surface_material_override/5 = SubResource("ORMMaterial3D_vddvc")
+surface_material_override/6 = SubResource("ORMMaterial3D_dg1nv")
+surface_material_override/7 = SubResource("ORMMaterial3D_dg1nv")
+surface_material_override/8 = SubResource("ORMMaterial3D_dg1nv")
+surface_material_override/9 = SubResource("ORMMaterial3D_dg1nv")
+surface_material_override/10 = SubResource("ORMMaterial3D_is8w7")
+surface_material_override/11 = SubResource("ORMMaterial3D_is8w7")
+surface_material_override/12 = SubResource("StandardMaterial3D_o5yjk")
+surface_material_override/13 = SubResource("StandardMaterial3D_gtrtg")
 
 [node name="shape" type="CollisionShape3D" parent="gokuballs" unique_id=1296926739]
 shape = SubResource("gokushape")
@@ -105,12 +143,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -6)
 script = ExtResource("2_evil")
 
 [node name="mesh" type="MeshInstance3D" parent="evildude" unique_id=787442932]
-transform = Transform3D(0.0032124026, 0, -0.18997286, 0, 0.19000001, 0, 0.18997286, 0, 0.0032124026, 0, 0.9704397, 0)
+transform = Transform3D(0.008453719, 0, -0.49992853, 0, 0.5, 0, 0.49992853, 0, 0.008453719, 0, 4.6476192, 0)
 material_override = SubResource("evilmat")
 mesh = ExtResource("3_4lxx2")
 
 [node name="shape" type="CollisionShape3D" parent="evildude" unique_id=1128019566]
-shape = SubResource("evilshape")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.077628136, 2.4230204, 0.6304245)
+shape = SubResource("BoxShape3D_gfgid")
 
 [node name="hplabel" type="Label3D" parent="evildude" unique_id=1585224478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
