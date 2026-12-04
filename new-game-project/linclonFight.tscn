@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://sh23364mtx07" path="res://Textures/jeans.jpg" id="5_is8w7"]
 [ext_resource type="Texture2D" uid="uid://dgly0220vrwca" path="res://Textures/leather.jpeg" id="6_gfgid"]
 [ext_resource type="Script" uid="uid://3qyvau6njh34" path="res://linclon.gd" id="7_bxxot"]
+[ext_resource type="Material" uid="uid://dr64kyb6n7nh4" path="res://Textures/Linclon.tres" id="8_vddvc"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -16,20 +17,34 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.45
 
-[sub_resource type="StandardMaterial3D" id="floormat"]
-albedo_color = Color(0.55, 0.62, 0.45, 1)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dg1nv"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bxxot"]
+noise = SubResource("FastNoiseLite_dg1nv")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vddvc"]
+noise = SubResource("FastNoiseLite_dg1nv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxxot"]
+albedo_color = Color(0.2285108, 0.2285108, 0.2285108, 1)
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_vddvc")
+heightmap_enabled = true
+heightmap_texture = SubResource("NoiseTexture2D_bxxot")
 
 [sub_resource type="PlaneMesh" id="floormesh"]
 size = Vector2(30, 20)
 
 [sub_resource type="BoxShape3D" id="floorshape"]
-size = Vector3(30, 1, 20)
+size = Vector3(30, 1, 39.611084)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ojmm8"]
 
 [sub_resource type="BoxShape3D" id="wallx"]
-size = Vector3(30, 4, 1)
+size = Vector3(63.527405, 11.408203, 1)
 
 [sub_resource type="BoxShape3D" id="wallz"]
-size = Vector3(1, 4, 20)
+size = Vector3(1, 11.144409, 38.88745)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_6yr2c"]
 albedo_texture = ExtResource("3_vddvc")
@@ -47,7 +62,7 @@ albedo_texture = ExtResource("5_is8w7")
 albedo_texture = ExtResource("4_dg1nv")
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_is8w7"]
-albedo_color = Color(0.21528861, 0.08879989, 0.028673979, 1)
+albedo_color = Color(0.5246997, 0.25719297, 1.92523e-07, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5yjk"]
 albedo_texture = ExtResource("6_gfgid")
@@ -56,17 +71,6 @@ albedo_texture = ExtResource("6_gfgid")
 albedo_texture = ExtResource("6_gfgid")
 
 [sub_resource type="SphereShape3D" id="gokushape"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_2773l"]
-noise_type = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fwyy2"]
-noise = SubResource("FastNoiseLite_2773l")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="evilmat"]
-albedo_color = Color(0.8901961, 0.91764706, 0.9137255, 1)
-albedo_texture = SubResource("NoiseTexture2D_fwyy2")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gfgid"]
 size = Vector3(6.119522, 5.949341, 6.3128967)
@@ -92,36 +96,57 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
 shadow_enabled = true
 
 [node name="camera" type="Camera3D" parent="." unique_id=296537147]
-transform = Transform3D(1, 0, 0, 0, 0.6157, 0.788, 0, -0.788, 0.6157, 0, 20, 16)
+transform = Transform3D(1, 0, 0, 0, 0.61569065, 0.787988, 0, -0.787988, 0.61569065, 0, 18.691177, 19.277143)
 current = true
 fov = 55.0
 
 [node name="floor" type="StaticBody3D" parent="." unique_id=799410678]
 
 [node name="mesh" type="MeshInstance3D" parent="floor" unique_id=717729486]
-material_override = SubResource("floormat")
+transform = Transform3D(1.9939427, 0, 0, 0, 1, 0, 0, 0, 1.9528655, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_bxxot")
 mesh = SubResource("floormesh")
 
 [node name="shape" type="CollisionShape3D" parent="floor" unique_id=97161032]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(2.1010637, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.3218994)
 shape = SubResource("floorshape")
 
 [node name="walls" type="StaticBody3D" parent="." unique_id=1559119092]
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls" unique_id=1781410594]
+transform = Transform3D(31.453762, 0, 0, 0, -4.371139e-08, -2.1648617, 0, 1, -9.462911e-08, 0, 1.7834597, -19.459913)
+mesh = SubResource("PlaneMesh_ojmm8")
+surface_material_override/0 = SubResource("StandardMaterial3D_bxxot")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="walls" unique_id=1628363595]
+transform = Transform3D(31.056675, 0, 0, 0, -4.3711392e-08, -10.88586, 0, 1.0000001, -4.7583606e-07, 0, 9.155654, -18.107384)
+mesh = SubResource("PlaneMesh_ojmm8")
+surface_material_override/0 = SubResource("StandardMaterial3D_bxxot")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="walls" unique_id=1775440601]
+transform = Transform3D(-1.3575306e-06, 1.0000002, -4.7583612e-07, 0, -4.37114e-08, -10.885861, -31.056679, -4.37114e-08, 2.0799456e-14, -29.148396, 9.155654, -10.6957245)
+mesh = SubResource("PlaneMesh_ojmm8")
+surface_material_override/0 = SubResource("StandardMaterial3D_bxxot")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="walls" unique_id=895685707]
+transform = Transform3D(-1.3575306e-06, -1.0000002, 4.7583612e-07, 0, -4.37114e-08, -10.885861, 31.056679, -4.37114e-08, 2.0799456e-14, 28.696842, 9.155654, -10.6957245)
+mesh = SubResource("PlaneMesh_ojmm8")
+surface_material_override/0 = SubResource("StandardMaterial3D_bxxot")
+
 [node name="north" type="CollisionShape3D" parent="walls" unique_id=1076680362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7041016, -19.628067)
 shape = SubResource("wallx")
 
 [node name="south" type="CollisionShape3D" parent="walls" unique_id=854358998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4872131, 4.6350985, 18.497742)
 shape = SubResource("wallx")
 
 [node name="west" type="CollisionShape3D" parent="walls" unique_id=617834385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.545345, 5.5722046, 0.079956055)
 shape = SubResource("wallz")
 
 [node name="east" type="CollisionShape3D" parent="walls" unique_id=244554380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.154686, 5.0974007, 0)
 shape = SubResource("wallz")
 
 [node name="gokuballs" type="CharacterBody3D" parent="." unique_id=1374090948 groups=["gokuballs"]]
@@ -154,12 +179,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 7.064414, -6)
 script = ExtResource("7_bxxot")
 
 [node name="mesh" type="MeshInstance3D" parent="evildude" unique_id=787442932]
-transform = Transform3D(0.016907439, 0, -0.99985707, 0, 1, 0, 0.99985707, 0, 0.016907439, 0, 11.1651125, 0)
-material_override = SubResource("evilmat")
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 11.1651125, 0)
+material_override = ExtResource("8_vddvc")
 mesh = ExtResource("3_4lxx2")
 
 [node name="shape" type="CollisionShape3D" parent="evildude" unique_id=1128019566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1011343, 2.8674335, 1.3752213)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1011343, 3.2746363, -0.90210485)
 shape = SubResource("BoxShape3D_gfgid")
 
 [node name="hplabel" type="Label3D" parent="evildude" unique_id=1585224478]
@@ -170,9 +195,10 @@ text = "hp 100"
 font_size = 64
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="evildude" unique_id=1393698634]
-transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0, 0.34577894, 0.9376979)
+transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0, 0.34577894, -1.2642498)
 emitting = false
 amount = 253
+lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
 mesh = SubResource("SphereMesh_0ylfp")
