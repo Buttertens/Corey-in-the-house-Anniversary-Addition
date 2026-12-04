@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 var speed := 7.0
 var gravity := 20.0
-var hitrange := 3.0
+@export var hitrange := 3.0
 var hitdamage := 10
 
 @onready var mesh: MeshInstance3D = $mesh

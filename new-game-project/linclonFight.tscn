@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cltg42e36flrk"]
 
+[ext_resource type="Shader" uid="uid://lmj7kvtmrakv" path="res://goop.gdshader" id="1_dg1nv"]
 [ext_resource type="Script" uid="uid://bag1fxsdy3djq" path="res://gokuballs.gd" id="1_goku"]
 [ext_resource type="ArrayMesh" uid="uid://btw5d6q43rk6p" path="res://Models/CORY.obj" id="2_bxxot"]
 [ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="3_4lxx2"]
@@ -22,18 +23,67 @@ ambient_light_energy = 0.45
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bxxot"]
 noise = SubResource("FastNoiseLite_dg1nv")
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vddvc"]
-noise = SubResource("FastNoiseLite_dg1nv")
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o5yjk"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gfgid"]
+width = 2000
+height = 2000
+noise = SubResource("FastNoiseLite_o5yjk")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxxot"]
 albedo_color = Color(0.2285108, 0.2285108, 0.2285108, 1)
 normal_enabled = true
-normal_texture = SubResource("NoiseTexture2D_vddvc")
+normal_texture = SubResource("NoiseTexture2D_gfgid")
 heightmap_enabled = true
 heightmap_texture = SubResource("NoiseTexture2D_bxxot")
 
 [sub_resource type="PlaneMesh" id="floormesh"]
 size = Vector2(30, 20)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wsw3x"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_veywo"]
+width = 2807
+noise = SubResource("FastNoiseLite_wsw3x")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iod31"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0ylfp"]
+width = 1569
+height = 892
+noise = SubResource("FastNoiseLite_iod31")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ojmm8"]
+render_priority = 0
+shader = ExtResource("1_dg1nv")
+shader_parameter/base_color = Color(0.05, 0.25, 0.05, 1)
+shader_parameter/goop_vein_color = Color(0.2, 1, 0.1, 1)
+shader_parameter/glow_strength = 3.5
+shader_parameter/noise_tex1 = SubResource("NoiseTexture2D_veywo")
+shader_parameter/noise_tex2 = SubResource("NoiseTexture2D_0ylfp")
+shader_parameter/speed = 0.04
+shader_parameter/wave_height = 0.08
+shader_parameter/viscosity_scale = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_vddvc"]
+size = Vector3(33.721436, 1, 3.307129)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dg1nv"]
+width = 4895
+height = 346
+noise = SubResource("FastNoiseLite_o5yjk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_is8w7"]
+albedo_color = Color(0.2285108, 0.2285108, 0.2285108, 1)
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_dg1nv")
+heightmap_enabled = true
+heightmap_texture = SubResource("NoiseTexture2D_dg1nv")
+
+[sub_resource type="BoxMesh" id="BoxMesh_is8w7"]
+size = Vector3(31.570862, 1, 1)
 
 [sub_resource type="BoxShape3D" id="floorshape"]
 size = Vector3(30, 1, 39.611084)
@@ -91,10 +141,6 @@ point_count = 3
 [node name="worldenvironment" type="WorldEnvironment" parent="." unique_id=1269649118]
 environment = SubResource("env")
 
-[node name="sun" type="DirectionalLight3D" parent="." unique_id=470359857]
-transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
-shadow_enabled = true
-
 [node name="camera" type="Camera3D" parent="." unique_id=296537147]
 transform = Transform3D(1, 0, 0, 0, 0.61569065, 0.787988, 0, -0.787988, 0.61569065, 0, 18.691177, 19.277143)
 current = true
@@ -106,6 +152,16 @@ fov = 55.0
 transform = Transform3D(1.9939427, 0, 0, 0, 1, 0, 0, 0, 1.9528655, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_bxxot")
 mesh = SubResource("floormesh")
+
+[node name="mesh2" type="MeshInstance3D" parent="floor" unique_id=92710264]
+transform = Transform3D(1.9939427, 0, 0, 0, 1, 0, 0, 0, 1.9528655, -1.7590609, -0.3537519, 14.929432)
+material_override = SubResource("ShaderMaterial_ojmm8")
+mesh = SubResource("BoxMesh_vddvc")
+
+[node name="mesh3" type="MeshInstance3D" parent="floor" unique_id=481265097]
+transform = Transform3D(1.9939427, 0, 0, 0, 1, 0, 0, 0, 1.9528655, -0.88701534, 0.09996152, 10.960342)
+material_override = SubResource("StandardMaterial3D_is8w7")
+mesh = SubResource("BoxMesh_is8w7")
 
 [node name="shape" type="CollisionShape3D" parent="floor" unique_id=97161032]
 transform = Transform3D(2.1010637, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.3218994)
@@ -138,7 +194,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7041016, -19.628067)
 shape = SubResource("wallx")
 
 [node name="south" type="CollisionShape3D" parent="walls" unique_id=854358998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4872131, 4.6350985, 18.497742)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4872131, 4.6350985, 10.795736)
 shape = SubResource("wallx")
 
 [node name="west" type="CollisionShape3D" parent="walls" unique_id=617834385]
@@ -152,6 +208,7 @@ shape = SubResource("wallz")
 [node name="gokuballs" type="CharacterBody3D" parent="." unique_id=1374090948 groups=["gokuballs"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)
 script = ExtResource("1_goku")
+hitrange = 7.0
 
 [node name="mesh" type="MeshInstance3D" parent="gokuballs" unique_id=948213408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0913649, 0)
@@ -214,3 +271,32 @@ initial_velocity_max = 5.0
 scale_amount_min = 0.1
 scale_amount_max = 0.5
 scale_amount_curve = SubResource("Curve_iod31")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=2138777324]
+transform = Transform3D(1, 0, 0, 0, -0.011421714, -0.9999348, 0, 0.9999348, -0.011421714, 0, -1.2921238, 14.820129)
+light_color = Color(0.803714, 1, 0.7841705, 1)
+light_energy = 16.0
+light_indirect_energy = 5.0
+area_size = Vector2(50.08841, 6.1847687)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=74510661]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 23.31815, 0)
+light_energy = 10.0
+spot_range = 24.296366
+spot_angle = 15.671955
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1497289790]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -17.351479, 23.31815, 0)
+light_energy = 10.0
+spot_range = 24.296366
+spot_angle = 15.671955
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=1498049752]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 15.789589, 23.31815, 0)
+light_energy = 10.0
+spot_range = 24.296366
+spot_angle = 15.671955
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=813067431]
+transform = Transform3D(1, 0, 0, 0, 0.8983968, 0.43918526, 0, -0.43918526, 0.8983968, 0, 14.212364, 0)
+shadow_enabled = true
