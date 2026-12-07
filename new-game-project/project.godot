@@ -21,8 +21,6 @@ menu="*res://menu.tscn"
 
 [display]
 
-window/size/viewport_width=1152
-window/size/viewport_height=648
 window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"

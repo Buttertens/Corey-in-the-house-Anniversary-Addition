@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dghfmdtjjqeu8"]
+
+[ext_resource type="PackedScene" path="res://cory.tscn" id="2_0ae2y"]
+[ext_resource type="PackedScene" uid="uid://bj4tw6083b0va" path="res://Hallway/hallwayNotevil.glb" id="2_y84sy"]
+[ext_resource type="Texture2D" uid="uid://cna6df82fcne4" path="res://Hallway/Presidents/Arthur.jpg" id="3_0ae2y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ojmm8"]
+size = Vector3(82.886536, 1, 15.460869)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_veywo"]
+size = Vector3(81.3186, 9.409668, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ylfp"]
+size = Vector3(1, 5.423828, 14.326416)
+
+[sub_resource type="Environment" id="Environment_veywo"]
+volumetric_fog_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ojmm8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mn15u"]
+albedo_texture = ExtResource("3_0ae2y")
+
+[node name="Node3D" type="Node3D" unique_id=1895822386]
+
+[node name="cory" parent="." unique_id=1618724241 instance=ExtResource("2_0ae2y")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.07036817, -4.0211573, 1.3294702)
+
+[node name="Camera3D" type="Camera3D" parent="cory" unique_id=1342123561]
+transform = Transform3D(0.999977, 0, 0.006766817, -0.0012125714, 0.9838138, 0.17918964, -0.0066572875, -0.17919374, 0.9837912, 0.28742608, 3.7245464, 5.015706)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1088704486]
+transform = Transform3D(0.0067667738, 0, -0.99997723, 0, 1, 0, 0.99997723, 0, 0.0067667738, -2.010541, 0, -4.600707)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1036315738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.27839, -4.790177, 0.24064684)
+shape = SubResource("BoxShape3D_ojmm8")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=2124349920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.317863, -0.39226484, 5.951127)
+shape = SubResource("BoxShape3D_veywo")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=889824809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.2287, -0.39226484, -7.225292)
+shape = SubResource("BoxShape3D_veywo")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1028729564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.445858, -2.1718485, -0.43372393)
+shape = SubResource("BoxShape3D_0ylfp")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2040389852]
+environment = SubResource("Environment_veywo")
+
+[node name="hallwayNotevil" parent="." unique_id=1757721118 instance=ExtResource("2_y84sy")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -1.1556518, -0.11266184, -0.08205795)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=823295862]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -7.4538836, 0, 5.6484976)
+mesh = SubResource("PlaneMesh_ojmm8")
+surface_material_override/0 = SubResource("StandardMaterial3D_mn15u")
