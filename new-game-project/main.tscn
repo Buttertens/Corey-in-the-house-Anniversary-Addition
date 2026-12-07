@@ -1,7 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ba8llbxj0px56"]
 
-[ext_resource type="Script" path="res://gokuballs.gd" id="1_goku"]
-[ext_resource type="Script" path="res://evildude.gd" id="2_evil"]
+[ext_resource type="FontFile" path="res://chickenscratch.ttf" id="99_scratch"]
+[ext_resource type="Script" uid="uid://bag1fxsdy3djq" path="res://gokuballs.gd" id="1_goku"]
+[ext_resource type="Script" uid="uid://5erqn2u3hub5" path="res://evildude.gd" id="2_evil"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -10,11 +11,11 @@ ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.45
 
-[sub_resource type="PlaneMesh" id="floormesh"]
-size = Vector2(30, 20)
-
 [sub_resource type="StandardMaterial3D" id="floormat"]
 albedo_color = Color(0.55, 0.62, 0.45, 1)
+
+[sub_resource type="PlaneMesh" id="floormesh"]
+size = Vector2(30, 20)
 
 [sub_resource type="BoxShape3D" id="floorshape"]
 size = Vector3(30, 1, 20)
@@ -25,94 +26,93 @@ size = Vector3(30, 4, 1)
 [sub_resource type="BoxShape3D" id="wallz"]
 size = Vector3(1, 4, 20)
 
-[sub_resource type="SphereMesh" id="gokumesh"]
-radius = 0.5
-height = 1.0
-
 [sub_resource type="StandardMaterial3D" id="gokumat"]
 albedo_color = Color(0.2, 0.5, 1, 1)
 
+[sub_resource type="SphereMesh" id="gokumesh"]
+
 [sub_resource type="SphereShape3D" id="gokushape"]
-radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="evilmat"]
+albedo_color = Color(0.85, 0.15, 0.2, 1)
 
 [sub_resource type="SphereMesh" id="evilmesh"]
 radius = 0.6
 height = 2.0
 
-[sub_resource type="StandardMaterial3D" id="evilmat"]
-albedo_color = Color(0.85, 0.15, 0.2, 1)
-
 [sub_resource type="CapsuleShape3D" id="evilshape"]
 radius = 0.6
-height = 2.0
 
-[node name="main" type="Node3D"]
+[node name="main" type="Node3D" unique_id=979184560]
 
-[node name="worldenvironment" type="WorldEnvironment" parent="."]
+[node name="worldenvironment" type="WorldEnvironment" parent="." unique_id=776982364]
 environment = SubResource("env")
 
-[node name="sun" type="DirectionalLight3D" parent="."]
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=2094703459]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 10, 0)
 shadow_enabled = true
 
-[node name="camera" type="Camera3D" parent="."]
+[node name="camera" type="Camera3D" parent="." unique_id=1264641157]
 transform = Transform3D(1, 0, 0, 0, 0.6157, 0.788, 0, -0.788, 0.6157, 0, 20, 16)
-fov = 55.0
 current = true
+fov = 55.0
 
-[node name="floor" type="StaticBody3D" parent="."]
+[node name="floor" type="StaticBody3D" parent="." unique_id=1809627545]
 
-[node name="mesh" type="MeshInstance3D" parent="floor"]
-mesh = SubResource("floormesh")
+[node name="mesh" type="MeshInstance3D" parent="floor" unique_id=330043916]
 material_override = SubResource("floormat")
+mesh = SubResource("floormesh")
 
-[node name="shape" type="CollisionShape3D" parent="floor"]
+[node name="shape" type="CollisionShape3D" parent="floor" unique_id=1652656780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("floorshape")
 
-[node name="walls" type="StaticBody3D" parent="."]
+[node name="walls" type="StaticBody3D" parent="." unique_id=678253063]
 
-[node name="north" type="CollisionShape3D" parent="walls"]
+[node name="north" type="CollisionShape3D" parent="walls" unique_id=1798783327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -10.5)
 shape = SubResource("wallx")
 
-[node name="south" type="CollisionShape3D" parent="walls"]
+[node name="south" type="CollisionShape3D" parent="walls" unique_id=863473422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10.5)
 shape = SubResource("wallx")
 
-[node name="west" type="CollisionShape3D" parent="walls"]
+[node name="west" type="CollisionShape3D" parent="walls" unique_id=157658408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2, 0)
 shape = SubResource("wallz")
 
-[node name="east" type="CollisionShape3D" parent="walls"]
+[node name="east" type="CollisionShape3D" parent="walls" unique_id=1347591792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2, 0)
 shape = SubResource("wallz")
 
-[node name="gokuballs" type="CharacterBody3D" parent="." groups=["gokuballs"]]
+[node name="gokuballs" type="CharacterBody3D" parent="." unique_id=1818608059 groups=["gokuballs"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4)
 script = ExtResource("1_goku")
 
-[node name="mesh" type="MeshInstance3D" parent="gokuballs"]
-mesh = SubResource("gokumesh")
+[node name="mesh" type="MeshInstance3D" parent="gokuballs" unique_id=1885567815]
 material_override = SubResource("gokumat")
+mesh = SubResource("gokumesh")
 
-[node name="shape" type="CollisionShape3D" parent="gokuballs"]
+[node name="shape" type="CollisionShape3D" parent="gokuballs" unique_id=1884489015]
 shape = SubResource("gokushape")
 
-[node name="evildude" type="CharacterBody3D" parent="." groups=["evildude"]]
+[node name="evildude" type="CharacterBody3D" parent="." unique_id=1001134830 groups=["evildude"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -6)
 script = ExtResource("2_evil")
 
-[node name="mesh" type="MeshInstance3D" parent="evildude"]
-mesh = SubResource("evilmesh")
+[node name="mesh" type="MeshInstance3D" parent="evildude" unique_id=1533788376]
 material_override = SubResource("evilmat")
+mesh = SubResource("evilmesh")
 
-[node name="shape" type="CollisionShape3D" parent="evildude"]
+[node name="shape" type="CollisionShape3D" parent="evildude" unique_id=1963333730]
 shape = SubResource("evilshape")
 
-[node name="hplabel" type="Label3D" parent="evildude"]
+[node name="hplabel" type="Label3D" parent="evildude" unique_id=1225988343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-billboard = 1
 pixel_size = 0.01
-font_size = 64
+billboard = 1
+font = ExtResource("99_scratch")
 text = "hp 100"
+outline_size = 0
+modulate = Color(1, 0.2, 0.15, 1)
+font_size = 64

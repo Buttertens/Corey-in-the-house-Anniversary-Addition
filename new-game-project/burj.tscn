@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://juice.gd" id="1_burj"]
+[ext_resource type="PackedScene" path="res://burj.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="burjshape"]
+radius = 0.65
+height = 3.6
+
+[node name="burj" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_burj")
+clompy = "bigstep"
+
+[node name="model" parent="." instance=ExtResource("2_model")]
+
+[node name="shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("burjshape")

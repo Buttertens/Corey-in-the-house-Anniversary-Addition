@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cory.gd" id="1_cory"]
+[ext_resource type="PackedScene" path="res://cory.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="coryshape"]
+radius = 0.65
+height = 3.6
+
+[node name="cory" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_cory")
+
+[node name="model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("coryshape")

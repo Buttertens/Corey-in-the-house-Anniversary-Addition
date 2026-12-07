@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://loading.gd" id="1_load"]
+[ext_resource type="PackedScene" path="res://cory.glb" id="2_cory"]
+[ext_resource type="Texture2D" path="res://loadingart.webp" id="3_art"]
+[ext_resource type="Texture2D" path="res://loadingmask.png" id="4_mask"]
+[ext_resource type="Shader" path="res://blobfill.gdshader" id="5_fill"]
+[ext_resource type="Script" path="res://whitedot.gd" id="6_dot"]
+
+[sub_resource type="ShaderMaterial" id="gooey"]
+shader = ExtResource("5_fill")
+shader_parameter/smudgemap = ExtResource("4_mask")
+shader_parameter/fillo = 0.0
+shader_parameter/wideboi = Vector2(0.4567, 0.9892)
+shader_parameter/talboi = Vector2(0.5363, 0.7363)
+shader_parameter/pixelpile = Vector2(1200, 675)
+
+[sub_resource type="Shader" id="roundy"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	float boop = length(UV - vec2(0.5));
+	COLOR.a *= 1.0 - smoothstep(0.485, 0.5, boop);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="cookiecutter"]
+shader = SubResource("roundy")
+
+[sub_resource type="Environment" id="nothingness"]
+background_mode = 1
+background_color = Color(1, 1, 1, 0)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.75
+
+[node name="loading" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_load")
+
+[node name="void" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="frame" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.7778
+
+[node name="art" type="TextureRect" parent="frame"]
+material = SubResource("gooey")
+layout_mode = 2
+texture = ExtResource("3_art")
+expand_mode = 1
+
+[node name="dot" type="Control" parent="frame/art"]
+layout_mode = 1
+anchor_left = 0.8917
+anchor_top = 0.8104
+anchor_right = 0.9883
+anchor_bottom = 0.9822
+script = ExtResource("6_dot")
+
+[node name="peephole" type="TextureRect" parent="frame/art/dot"]
+material = SubResource("cookiecutter")
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.04
+anchor_right = 0.96
+anchor_bottom = 0.96
+expand_mode = 1
+stretch_mode = 5
+
+[node name="spinbox" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+msaa_3d = 2
+size = Vector2i(512, 512)
+render_target_update_mode = 4
+
+[node name="worldenv" type="WorldEnvironment" parent="spinbox"]
+environment = SubResource("nothingness")
+
+[node name="sun" type="DirectionalLight3D" parent="spinbox"]
+transform = Transform3D(0.87, -0.25, 0.43, 0, 0.87, 0.5, -0.5, -0.43, 0.75, 0, 5, 5)
+light_energy = 1.2
+
+[node name="cam" type="Camera3D" parent="spinbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9)
+current = true
+fov = 30.0
+
+[node name="tinycory" parent="spinbox" instance=ExtResource("2_cory")]

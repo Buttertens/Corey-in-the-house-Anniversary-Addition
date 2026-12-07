@@ -1,0 +1,1706 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://chickenscratch.ttf" id="99_scratch"]
+[ext_resource type="Script" path="res://bedroom.gd" id="1_bed"]
+[ext_resource type="PackedScene" path="res://cory.tscn" id="2_goku"]
+[ext_resource type="Script" path="res://door.gd" id="3_door"]
+[ext_resource type="Shader" path="res://wallpaper.gdshader" id="4_wall"]
+[ext_resource type="Shader" path="res://floorboards.gdshader" id="5_floor"]
+[ext_resource type="Shader" path="res://carpet.gdshader" id="6_carpet"]
+
+[ext_resource type="Shader" path="res://postfx.gdshader" id="7_post"]
+[ext_resource type="PackedScene" path="res://chandelier.tscn" id="8_chand"]
+[ext_resource type="Script" path="res://painting.gd" id="9_paint"]
+[ext_resource type="Script" path="res://scribblebox.gd" id="10_scribble"]
+[ext_resource type="Script" path="res://snoopable.gd" id="11_snoop"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03, 0.02, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.7, 1, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 0.9
+ssr_enabled = true
+ssr_max_steps = 96
+ssr_fade_in = 0.1
+ssr_fade_out = 1.5
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 3.0
+ssil_enabled = true
+ssil_intensity = 2.0
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 1.0
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/5 = 1.0
+glow_levels/7 = 1.0
+glow_intensity = 0.55
+glow_strength = 1.0
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.035
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_albedo = Color(1, 0.9, 0.95, 1)
+volumetric_fog_emission = Color(0.2, 0.08, 0.25, 1)
+volumetric_fog_emission_energy = 0.0
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 40.0
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 1.7
+
+[sub_resource type="CameraAttributesPractical" id="camattr"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 25.0
+dof_blur_far_transition = 4.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 15.5
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.07
+
+[sub_resource type="ShaderMaterial" id="postmat"]
+shader = ExtResource("7_post")
+
+[sub_resource type="ShaderMaterial" id="wallmat"]
+shader = ExtResource("4_wall")
+
+[sub_resource type="ShaderMaterial" id="floormat"]
+shader = ExtResource("5_floor")
+
+[sub_resource type="ShaderMaterial" id="rugmat"]
+shader = ExtResource("6_carpet")
+
+[sub_resource type="StandardMaterial3D" id="rosewood"]
+albedo_color = Color(0.26, 0.09, 0.06, 1)
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="rosewoodlight"]
+albedo_color = Color(0.4, 0.16, 0.09, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.95, 0.72, 0.25, 1)
+metallic = 1.0
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="marble"]
+albedo_color = Color(0.94, 0.93, 0.91, 1)
+roughness = 0.03
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="charred"]
+albedo_color = Color(0.18, 0.1, 0.06, 1)
+
+[sub_resource type="StandardMaterial3D" id="embers"]
+albedo_color = Color(1, 0.4, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.05, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="StandardMaterial3D" id="flame"]
+albedo_color = Color(1, 0.8, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.35, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.72, 0.86, 1, 1)
+emission_enabled = true
+emission = Color(0.78, 0.9, 1, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="StandardMaterial3D" id="sheer"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.98, 0.94, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="casecover"]
+transparency = 1
+albedo_color = Color(0.85, 0.93, 1, 0.22)
+roughness = 0.05
+
+[sub_resource type="StandardMaterial3D" id="mirror"]
+albedo_color = Color(0.64, 0.72, 0.76, 1)
+metallic = 0.3
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="velvet"]
+albedo_color = Color(0.36, 0.12, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="goldsilk"]
+albedo_color = Color(0.86, 0.68, 0.3, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="sheets"]
+albedo_color = Color(0.96, 0.94, 0.88, 1)
+
+[sub_resource type="StandardMaterial3D" id="lace"]
+albedo_color = Color(0.93, 0.89, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.95, 0.91, 0.78, 1)
+
+[sub_resource type="StandardMaterial3D" id="engraving"]
+albedo_color = Color(0.74, 0.71, 0.63, 1)
+
+[sub_resource type="StandardMaterial3D" id="oilpaint"]
+albedo_color = Color(0.3, 0.22, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="inkdark"]
+albedo_color = Color(0.15, 0.12, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="warmpaint"]
+albedo_color = Color(0.78, 0.5, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="redbook"]
+albedo_color = Color(0.55, 0.12, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="frosted"]
+albedo_color = Color(1, 0.94, 0.8, 1)
+emission_enabled = true
+emission = Color(1, 0.86, 0.6, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="StandardMaterial3D" id="rosepetal"]
+albedo_color = Color(0.8, 0.2, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="leafgreen"]
+albedo_color = Color(0.2, 0.42, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="voidy"]
+shading_mode = 0
+albedo_color = Color(1, 0.96, 0.86, 1)
+[sub_resource type="BoxShape3D" id="doorshape"]
+size = Vector3(0.6, 2, 1.8)
+
+[sub_resource type="CylinderShape3D" id="tableshape"]
+height = 1.3
+radius = 1.15
+
+[node name="bedroom" type="Node3D"]
+script = ExtResource("1_bed")
+
+[node name="worldenvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.94, 0.17, -0.3, 0, 0.87, 0.5, 0.34, -0.47, 0.81, 0, 10, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.35
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+
+[node name="camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6157, 0.788, 0, -0.788, 0.6157, 0, 16.3, 12.8)
+attributes = SubResource("camattr")
+fov = 55.0
+current = true
+
+[node name="room" type="Node3D" parent="."]
+
+[node name="floor" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(16.8, 0.2, 12.8)
+material = SubResource("floormat")
+
+[node name="northwall" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -6.2)
+use_collision = true
+size = Vector3(16.8, 6.5, 0.4)
+material = SubResource("wallmat")
+
+[node name="westwall" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 3.25, 0)
+use_collision = true
+size = Vector3(0.4, 6.5, 12.8)
+material = SubResource("wallmat")
+
+[node name="eastwall" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 3.25, 0)
+use_collision = true
+size = Vector3(0.4, 6.5, 12.8)
+material = SubResource("wallmat")
+
+[node name="southwall" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 6.2)
+use_collision = true
+size = Vector3(16.8, 1, 0.4)
+material = SubResource("wallmat")
+
+[node name="southcap" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 6.2)
+size = Vector3(17, 0.1, 0.5)
+material = SubResource("trim")
+
+[node name="northbase" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -5.95)
+size = Vector3(16, 0.5, 0.1)
+material = SubResource("rosewood")
+
+[node name="westbase" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.95, 0.25, 0)
+size = Vector3(0.1, 0.5, 12)
+material = SubResource("rosewood")
+
+[node name="eastbase" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.95, 0.25, 0)
+size = Vector3(0.1, 0.5, 12)
+material = SubResource("rosewood")
+
+[node name="northrail" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -5.96)
+size = Vector3(16, 0.12, 0.08)
+material = SubResource("trim")
+
+[node name="westrail" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.96, 1.4, 0)
+size = Vector3(0.08, 0.12, 12)
+material = SubResource("trim")
+
+[node name="eastrail" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.96, 1.4, 0)
+size = Vector3(0.08, 0.12, 12)
+material = SubResource("trim")
+
+[node name="northcrown" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3, -5.9)
+size = Vector3(16, 0.4, 0.2)
+material = SubResource("trim")
+
+[node name="westcrown" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 6.3, 0)
+size = Vector3(0.2, 0.4, 12)
+material = SubResource("trim")
+
+[node name="eastcrown" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 6.3, 0)
+size = Vector3(0.2, 0.4, 12)
+material = SubResource("trim")
+
+[node name="northgilt" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05, -5.86)
+size = Vector3(16, 0.06, 0.1)
+material = SubResource("gold")
+
+[node name="westgilt" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.86, 6.05, 0)
+size = Vector3(0.1, 0.06, 12)
+material = SubResource("gold")
+
+[node name="eastgilt" type="CSGBox3D" parent="room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.86, 6.05, 0)
+size = Vector3(0.1, 0.06, 12)
+material = SubResource("gold")
+
+[node name="carpet" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.015, 0.3)
+size = Vector3(13, 0.03, 10)
+material = SubResource("rugmat")
+
+[node name="bed" type="Node3D" parent="."]
+
+[node name="frame" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.45, -3.65)
+use_collision = true
+size = Vector3(3.5, 0.7, 4.3)
+material = SubResource("rosewood")
+
+[node name="frametrim" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.22, -3.65)
+size = Vector3(3.56, 0.06, 4.36)
+material = SubResource("gold")
+
+[node name="mattress" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.02, -3.75)
+size = Vector3(3.3, 0.45, 4)
+material = SubResource("sheets")
+
+[node name="coverlet" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.95, -3.05)
+size = Vector3(3.62, 0.7, 3)
+material = SubResource("lace")
+
+[node name="coverletfringe" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.62, -3.05)
+size = Vector3(3.66, 0.06, 3.04)
+material = SubResource("gold")
+
+[node name="throw" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.96, -2.05)
+size = Vector3(3.68, 0.74, 0.8)
+material = SubResource("velvet")
+
+[node name="throwtrim" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.34, -2.45)
+size = Vector3(3.7, 0.03, 0.06)
+material = SubResource("gold")
+
+[node name="foldover" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.29, -4.45)
+size = Vector3(3.4, 0.08, 0.3)
+material = SubResource("sheets")
+
+[node name="pillowleft" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 1.4, -5.2)
+size = Vector3(1.35, 0.32, 0.75)
+material = SubResource("sheets")
+
+[node name="pillowright" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 1.4, -5.2)
+size = Vector3(1.35, 0.32, 0.75)
+material = SubResource("sheets")
+
+[node name="headboard" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.8, -5.85)
+use_collision = true
+size = Vector3(3.6, 3.6, 0.3)
+material = SubResource("rosewood")
+
+[node name="headpanelframe" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.45, -5.69)
+size = Vector3(3.1, 1.6, 0.04)
+material = SubResource("gold")
+
+[node name="headpanel" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.45, -5.67)
+size = Vector3(2.96, 1.46, 0.04)
+material = SubResource("rosewoodlight")
+
+[node name="crest" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -4.5, 3.5, -5.85)
+radius = 1.4
+height = 0.3
+sides = 40
+material = SubResource("rosewood")
+
+[node name="crestgilt" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -4.5, 3.6, -5.68)
+radius = 1.12
+height = 0.05
+sides = 40
+material = SubResource("gold")
+
+[node name="crestcarving" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -4.5, 3.6, -5.65)
+radius = 1.0
+height = 0.05
+sides = 40
+material = SubResource("rosewoodlight")
+
+[node name="crestrosette" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4.05, -5.62)
+radius = 0.24
+material = SubResource("gold")
+
+[node name="crestscrollleft" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 3.75, -5.63)
+radius = 0.13
+material = SubResource("gold")
+
+[node name="crestscrollright" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 3.75, -5.63)
+radius = 0.13
+material = SubResource("gold")
+
+[node name="crestfinial" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4.95, -5.85)
+radius = 0.2
+material = SubResource("gold")
+
+[node name="headpostleft" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 2.2, -5.8)
+radius = 0.2
+height = 4.4
+material = SubResource("rosewood")
+
+[node name="headpostright" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2.2, -5.8)
+radius = 0.2
+height = 4.4
+material = SubResource("rosewood")
+
+[node name="headfinialleft" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 4.5, -5.8)
+radius = 0.22
+material = SubResource("gold")
+
+[node name="headfinialright" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 4.5, -5.8)
+radius = 0.22
+material = SubResource("gold")
+
+[node name="footboard" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.7, -1.5)
+use_collision = true
+size = Vector3(3.6, 1.4, 0.3)
+material = SubResource("rosewood")
+
+[node name="footroll" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -4.5, 1.42, -1.5)
+radius = 0.2
+height = 3.6
+sides = 20
+material = SubResource("rosewood")
+
+[node name="footpanelframe" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.7, -1.345)
+size = Vector3(3.12, 0.92, 0.04)
+material = SubResource("gold")
+
+[node name="footpanel" type="CSGBox3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.7, -1.33)
+size = Vector3(3, 0.8, 0.04)
+material = SubResource("rosewoodlight")
+
+[node name="footpostleft" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0.95, -1.5)
+radius = 0.2
+height = 1.9
+material = SubResource("rosewood")
+
+[node name="footpostright" type="CSGCylinder3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.95, -1.5)
+radius = 0.2
+height = 1.9
+material = SubResource("rosewood")
+
+[node name="footfinialleft" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 2.02, -1.5)
+radius = 0.22
+material = SubResource("gold")
+
+[node name="footfinialright" type="CSGSphere3D" parent="bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 2.02, -1.5)
+radius = 0.22
+material = SubResource("gold")
+
+[node name="canopy" type="Node3D" parent="."]
+
+[node name="backdrape" type="CSGBox3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.9, -5.97)
+size = Vector3(3.2, 5.8, 0.06)
+material = SubResource("velvet")
+
+[node name="hood" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.05, -6)
+radius = 1.5
+height = 0.4
+sides = 40
+material = SubResource("gold")
+
+[node name="hoodcornice" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.3, -6)
+radius = 1.68
+height = 0.15
+sides = 40
+material = SubResource("gold")
+
+[node name="valance" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 5.55, -6)
+radius = 1.56
+height = 0.6
+sides = 40
+material = SubResource("velvet")
+
+[node name="fringe" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 5.22, -6)
+radius = 1.6
+height = 0.08
+sides = 40
+material = SubResource("gold")
+
+[node name="drapeleftupper" type="CSGBox3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 3.8, -5.75)
+size = Vector3(0.5, 2.8, 0.35)
+material = SubResource("velvet")
+
+[node name="drapeleftlower" type="CSGBox3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.2, -5.75)
+size = Vector3(0.8, 2.4, 0.4)
+material = SubResource("velvet")
+
+[node name="tieleft" type="CSGSphere3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.4, -5.52)
+radius = 0.15
+material = SubResource("gold")
+
+[node name="tasselleft" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.05, -5.5)
+radius = 0.06
+height = 0.5
+cone = true
+material = SubResource("gold")
+
+[node name="draperightupper" type="CSGBox3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 3.8, -5.75)
+size = Vector3(0.5, 2.8, 0.35)
+material = SubResource("velvet")
+
+[node name="draperightlower" type="CSGBox3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.2, -5.75)
+size = Vector3(0.8, 2.4, 0.4)
+material = SubResource("velvet")
+
+[node name="tieright" type="CSGSphere3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2.4, -5.52)
+radius = 0.15
+material = SubResource("gold")
+
+[node name="tasselright" type="CSGCylinder3D" parent="canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 2.05, -5.5)
+radius = 0.06
+height = 0.5
+cone = true
+material = SubResource("gold")
+
+[node name="nightstand" type="Node3D" parent="."]
+
+[node name="body" type="CSGBox3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.55, -5)
+use_collision = true
+size = Vector3(0.9, 1.1, 0.9)
+material = SubResource("rosewood")
+
+[node name="drawer" type="CSGBox3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.8, -4.54)
+size = Vector3(0.7, 0.3, 0.04)
+material = SubResource("rosewoodlight")
+
+[node name="knob" type="CSGSphere3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.8, -4.5)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="top" type="CSGBox3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.13, -5)
+size = Vector3(1, 0.06, 1)
+material = SubResource("marble")
+
+[node name="lampbase" type="CSGCylinder3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.45, -5.1)
+radius = 0.09
+height = 0.6
+material = SubResource("gold")
+
+[node name="lampglobe" type="CSGSphere3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.9, -5.1)
+radius = 0.26
+material = SubResource("frosted")
+
+[node name="lamplight" type="OmniLight3D" parent="nightstand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.3, -4.7)
+light_color = Color(1, 0.45, 0.75, 1)
+light_energy = 1.8
+light_volumetric_fog_energy = 1.0
+omni_range = 6.0
+
+[node name="windowone" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 0)
+
+[node name="casing" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.96)
+size = Vector3(1.9, 4.2, 0.08)
+material = SubResource("trim")
+
+[node name="glass" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.93)
+size = Vector3(1.5, 3.8, 0.04)
+material = SubResource("glass")
+
+[node name="muntin" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.9)
+size = Vector3(0.06, 3.8, 0.04)
+material = SubResource("trim")
+
+[node name="munlow" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -5.9)
+size = Vector3(1.5, 0.06, 0.04)
+material = SubResource("trim")
+
+[node name="munmid" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.9)
+size = Vector3(1.5, 0.1, 0.06)
+material = SubResource("trim")
+
+[node name="munhigh" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -5.9)
+size = Vector3(1.5, 0.06, 0.04)
+material = SubResource("trim")
+
+[node name="sill" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -5.85)
+size = Vector3(2, 0.1, 0.3)
+material = SubResource("trim")
+
+[node name="sheer" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, -5.84)
+size = Vector3(1.6, 4, 0.03)
+material = SubResource("sheer")
+
+[node name="drapeleft" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 2.6, -5.78)
+size = Vector3(0.6, 5.2, 0.25)
+material = SubResource("velvet")
+
+[node name="draperight" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 2.6, -5.78)
+size = Vector3(0.6, 5.2, 0.25)
+material = SubResource("velvet")
+
+[node name="tieleft" type="CSGSphere3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.9, -5.63)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="tieright" type="CSGSphere3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.9, -5.63)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="cornice" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -5.8)
+size = Vector3(3, 0.7, 0.4)
+material = SubResource("velvet")
+
+[node name="cornicetop" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9, -5.78)
+size = Vector3(3.2, 0.12, 0.5)
+material = SubResource("gold")
+
+[node name="cornicebottom" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.13, -5.78)
+size = Vector3(3.1, 0.1, 0.44)
+material = SubResource("gold")
+
+[node name="shield" type="CSGBox3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -5.58)
+size = Vector3(0.36, 0.46, 0.06)
+material = SubResource("gold")
+
+[node name="shieldpoint" type="CSGSphere3D" parent="windowone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.27, -5.58)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="windowtwo" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 0)
+
+[node name="casing" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.96)
+size = Vector3(1.9, 4.2, 0.08)
+material = SubResource("trim")
+
+[node name="glass" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.93)
+size = Vector3(1.5, 3.8, 0.04)
+material = SubResource("glass")
+
+[node name="muntin" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.9)
+size = Vector3(0.06, 3.8, 0.04)
+material = SubResource("trim")
+
+[node name="munlow" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, -5.9)
+size = Vector3(1.5, 0.06, 0.04)
+material = SubResource("trim")
+
+[node name="munmid" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -5.9)
+size = Vector3(1.5, 0.1, 0.06)
+material = SubResource("trim")
+
+[node name="munhigh" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -5.9)
+size = Vector3(1.5, 0.06, 0.04)
+material = SubResource("trim")
+
+[node name="sill" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -5.85)
+size = Vector3(2, 0.1, 0.3)
+material = SubResource("trim")
+
+[node name="sheer" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, -5.84)
+size = Vector3(1.6, 4, 0.03)
+material = SubResource("sheer")
+
+[node name="drapeleft" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 2.6, -5.78)
+size = Vector3(0.6, 5.2, 0.25)
+material = SubResource("velvet")
+
+[node name="draperight" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 2.6, -5.78)
+size = Vector3(0.6, 5.2, 0.25)
+material = SubResource("velvet")
+
+[node name="tieleft" type="CSGSphere3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.9, -5.63)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="tieright" type="CSGSphere3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 1.9, -5.63)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="cornice" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -5.8)
+size = Vector3(3, 0.7, 0.4)
+material = SubResource("velvet")
+
+[node name="cornicetop" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9, -5.78)
+size = Vector3(3.2, 0.12, 0.5)
+material = SubResource("gold")
+
+[node name="cornicebottom" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.13, -5.78)
+size = Vector3(3.1, 0.1, 0.44)
+material = SubResource("gold")
+
+[node name="shield" type="CSGBox3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -5.58)
+size = Vector3(0.36, 0.46, 0.06)
+material = SubResource("gold")
+
+[node name="shieldpoint" type="CSGSphere3D" parent="windowtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.27, -5.58)
+radius = 0.12
+material = SubResource("gold")
+
+[node name="fireplace" type="Node3D" parent="."]
+
+[node name="mantelbody" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.3, 0.5)
+use_collision = true
+size = Vector3(0.6, 2.6, 3.2)
+material = SubResource("marble")
+
+[node name="archcut" type="CSGCylinder3D" parent="fireplace/mantelbody"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, -0.3, 0)
+operation = 2
+radius = 0.75
+height = 1.0
+sides = 32
+
+[node name="openingcut" type="CSGBox3D" parent="fireplace/mantelbody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+operation = 2
+size = Vector3(1, 1.2, 1.5)
+
+[node name="firebox" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.78, 0.9, 0.5)
+size = Vector3(0.45, 1.8, 1.6)
+material = SubResource("soot")
+
+[node name="embers" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.08, 0.5)
+size = Vector3(0.25, 0.12, 0.9)
+material = SubResource("embers")
+
+[node name="logone" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 7.4, 0.22, 0.5)
+radius = 0.1
+height = 1.0
+material = SubResource("charred")
+
+[node name="logtwo" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 7.55, 0.34, 0.45)
+radius = 0.09
+height = 0.9
+material = SubResource("charred")
+
+[node name="firelight" type="OmniLight3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.8, 0.5)
+light_color = Color(1, 0.35, 0.1, 1)
+light_energy = 4.0
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="keystone" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.37, 1.95, 0.5)
+size = Vector3(0.08, 0.35, 0.3)
+material = SubResource("marble")
+
+[node name="cartouche" type="CSGSphere3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.38, 2.2, 0.5)
+radius = 0.14
+material = SubResource("marble")
+
+[node name="corbelleft" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.6, 2.35, -0.95)
+radius = 0.18
+height = 0.7
+material = SubResource("marble")
+
+[node name="corbelright" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.6, 2.35, 1.95)
+radius = 0.18
+height = 0.7
+material = SubResource("marble")
+
+[node name="shelfmolding" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.58, 0.5)
+size = Vector3(0.75, 0.1, 3.4)
+material = SubResource("marble")
+
+[node name="shelf" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 2.7, 0.5)
+size = Vector3(0.9, 0.15, 3.6)
+material = SubResource("marble")
+
+[node name="hearth" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0.04, 0.5)
+size = Vector3(1.2, 0.08, 3.6)
+material = SubResource("marble")
+
+[node name="fender" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.18, 0.5)
+size = Vector3(0.05, 0.2, 2.2)
+material = SubResource("gold")
+
+[node name="mirrorframe" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.94, 4.3, 0.5)
+size = Vector3(0.12, 2.7, 2.3)
+material = SubResource("gold")
+
+[node name="mirror" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 4.3, 0.5)
+size = Vector3(0.08, 2.4, 2)
+material = SubResource("mirror")
+
+[node name="mirrorcrest" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.93, 5.75, 0.5)
+radius = 0.36
+height = 0.12
+sides = 24
+material = SubResource("gold")
+
+[node name="mirrorshield" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.86, 5.75, 0.5)
+size = Vector3(0.06, 0.4, 0.32)
+material = SubResource("velvet")
+
+[node name="clock" type="CSGBox3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 3.03, 0.5)
+size = Vector3(0.3, 0.5, 0.55)
+material = SubResource("gold")
+
+[node name="clockface" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.49, 3.08, 0.5)
+radius = 0.15
+height = 0.02
+material = SubResource("trim")
+
+[node name="candleleft" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 3.03, -0.7)
+radius = 0.06
+height = 0.5
+material = SubResource("gold")
+
+[node name="flameleft" type="CSGSphere3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 3.35, -0.7)
+radius = 0.05
+material = SubResource("flame")
+
+[node name="candleright" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 3.03, 1.7)
+radius = 0.06
+height = 0.5
+material = SubResource("gold")
+
+[node name="flameright" type="CSGSphere3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.65, 3.35, 1.7)
+radius = 0.05
+material = SubResource("flame")
+
+[node name="sconceleft" type="CSGSphere3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 4.4, -1.2)
+radius = 0.17
+material = SubResource("frosted")
+
+[node name="sconceleftarm" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.9, 4.2, -1.2)
+radius = 0.05
+height = 0.3
+material = SubResource("gold")
+
+[node name="sconceright" type="CSGSphere3D" parent="fireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 4.4, 2.2)
+radius = 0.17
+material = SubResource("frosted")
+
+[node name="sconcerightarm" type="CSGCylinder3D" parent="fireplace"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 7.9, 4.2, 2.2)
+radius = 0.05
+height = 0.3
+material = SubResource("gold")
+
+[node name="centertable" type="Node3D" parent="."]
+
+[node name="top" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.3, 0.6)
+radius = 1.0
+height = 0.08
+sides = 40
+material = SubResource("marble")
+
+[node name="apron" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.18, 0.6)
+radius = 0.94
+height = 0.18
+sides = 40
+material = SubResource("rosewood")
+
+[node name="apronbead" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1.35, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.1, 0.6)
+radius = 0.96
+height = 0.03
+sides = 40
+material = SubResource("gold")
+
+[node name="legone" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.56, 0.1)
+radius = 0.08
+height = 1.12
+material = SubResource("rosewood")
+
+[node name="legtwo" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.56, 0.1)
+radius = 0.08
+height = 1.12
+material = SubResource("rosewood")
+
+[node name="legthree" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.56, 1.1)
+radius = 0.08
+height = 1.12
+material = SubResource("rosewood")
+
+[node name="legfour" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.56, 1.1)
+radius = 0.08
+height = 1.12
+material = SubResource("rosewood")
+
+[node name="stretcherone" type="CSGBox3D" parent="centertable"]
+transform = Transform3D(0.848, 0, 0.53, 0, 1, 0, -0.53, 0, 0.848, 2.5, 0.3, 0.6)
+size = Vector3(1.89, 0.06, 0.06)
+material = SubResource("rosewood")
+
+[node name="stretchertwo" type="CSGBox3D" parent="centertable"]
+transform = Transform3D(0.848, 0, -0.53, 0, 1, 0, 0.53, 0, 0.848, 2.5, 0.3, 0.6)
+size = Vector3(1.89, 0.06, 0.06)
+material = SubResource("rosewood")
+
+[node name="finial" type="CSGSphere3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.42, 0.6)
+radius = 0.11
+material = SubResource("gold")
+
+[node name="book" type="CSGBox3D" parent="centertable"]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 2.0, 1.4, 0.75)
+size = Vector3(0.5, 0.12, 0.7)
+material = SubResource("redbook")
+
+[node name="vase" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.55, 0.5)
+radius = 0.13
+height = 0.42
+material = SubResource("trim")
+
+[node name="vaserim" type="CSGCylinder3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.78, 0.5)
+radius = 0.16
+height = 0.04
+material = SubResource("gold")
+
+[node name="leaves" type="CSGSphere3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 1.95, 0.5)
+radius = 0.24
+material = SubResource("leafgreen")
+
+[node name="roseone" type="CSGSphere3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 2.1, 0.55)
+radius = 0.1
+material = SubResource("rosepetal")
+
+[node name="rosetwo" type="CSGSphere3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 2.05, 0.4)
+radius = 0.09
+material = SubResource("rosepetal")
+
+[node name="rosethree" type="CSGSphere3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 2.0, 0.68)
+radius = 0.09
+material = SubResource("rosepetal")
+
+[node name="tablebody" type="StaticBody3D" parent="centertable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.65, 0.6)
+
+[node name="shape" type="CollisionShape3D" parent="centertable/tablebody"]
+shape = SubResource("tableshape")
+
+[node name="chairone" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0.6)
+
+[node name="seat" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+radius = 0.5
+height = 0.14
+sides = 24
+material = SubResource("rosewood")
+
+[node name="cushion" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+radius = 0.45
+height = 0.14
+sides = 24
+material = SubResource("velvet")
+
+[node name="legone" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legtwo" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legthree" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legfour" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="back" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.45, 1.55, 0)
+radius = 0.45
+height = 0.08
+sides = 28
+material = SubResource("rosewood")
+
+[node name="backpad" type="CSGCylinder3D" parent="chairone"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.4, 1.55, 0)
+radius = 0.34
+height = 0.06
+sides = 28
+material = SubResource("velvet")
+
+[node name="crest" type="CSGSphere3D" parent="chairone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 2.2, 0)
+radius = 0.08
+material = SubResource("gold")
+
+[node name="chairtwo" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.45, 0, 0.6)
+
+[node name="seat" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+radius = 0.5
+height = 0.14
+sides = 24
+material = SubResource("rosewood")
+
+[node name="cushion" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+radius = 0.45
+height = 0.14
+sides = 24
+material = SubResource("velvet")
+
+[node name="legone" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legtwo" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legthree" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legfour" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="back" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.45, 1.55, 0)
+radius = 0.45
+height = 0.08
+sides = 28
+material = SubResource("rosewood")
+
+[node name="backpad" type="CSGCylinder3D" parent="chairtwo"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.4, 1.55, 0)
+radius = 0.34
+height = 0.06
+sides = 28
+material = SubResource("velvet")
+
+[node name="crest" type="CSGSphere3D" parent="chairtwo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 2.2, 0)
+radius = 0.08
+material = SubResource("gold")
+
+[node name="sofa" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 3.5)
+
+[node name="base" type="CSGBox3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+use_collision = true
+size = Vector3(3, 0.5, 1.1)
+material = SubResource("rosewood")
+
+[node name="seat" type="CSGBox3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.05)
+size = Vector3(2.7, 0.22, 0.95)
+material = SubResource("goldsilk")
+
+[node name="back" type="CSGBox3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.45)
+size = Vector3(2.8, 1.0, 0.25)
+material = SubResource("goldsilk")
+
+[node name="backrail" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.88, 0.48)
+radius = 0.12
+height = 3
+material = SubResource("rosewood")
+
+[node name="crest" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2.0, 0.5)
+radius = 0.38
+height = 0.15
+sides = 24
+material = SubResource("rosewood")
+
+[node name="crestgilt" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2.0, 0.41)
+radius = 0.22
+height = 0.04
+sides = 24
+material = SubResource("gold")
+
+[node name="armleft" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1.4, 1.02, 0)
+radius = 0.2
+height = 1.1
+material = SubResource("goldsilk")
+
+[node name="armright" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.4, 1.02, 0)
+radius = 0.2
+height = 1.1
+material = SubResource("goldsilk")
+
+[node name="armcapleft" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1.4, 1.02, -0.56)
+radius = 0.21
+height = 0.04
+material = SubResource("rosewood")
+
+[node name="armcapright" type="CSGCylinder3D" parent="sofa"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.4, 1.02, -0.56)
+radius = 0.21
+height = 0.04
+material = SubResource("rosewood")
+
+[node name="pillow" type="CSGBox3D" parent="sofa"]
+transform = Transform3D(0.97, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, -0.9, 1.1, 0.2)
+size = Vector3(0.6, 0.5, 0.15)
+material = SubResource("velvet")
+
+[node name="desk" type="Node3D" parent="."]
+
+[node name="top" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 1.3, 2)
+size = Vector3(1.3, 0.12, 2.4)
+material = SubResource("rosewood")
+
+[node name="pedestalnorth" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.62, 1.1)
+use_collision = true
+size = Vector3(1.1, 1.24, 0.6)
+material = SubResource("rosewood")
+
+[node name="pedestalsouth" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.62, 2.9)
+use_collision = true
+size = Vector3(1.1, 1.24, 0.6)
+material = SubResource("rosewood")
+
+[node name="drawernorth" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.74, 0.9, 1.1)
+size = Vector3(0.04, 0.35, 0.45)
+material = SubResource("rosewoodlight")
+
+[node name="drawersouth" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.74, 0.9, 2.9)
+size = Vector3(0.04, 0.35, 0.45)
+material = SubResource("rosewoodlight")
+
+[node name="knobnorth" type="CSGSphere3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.9, 1.1)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knobsouth" type="CSGSphere3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.9, 2.9)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="casebase" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.38, 1.7)
+size = Vector3(0.75, 0.04, 0.95)
+material = SubResource("gold")
+
+[node name="address" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.41, 1.7)
+size = Vector3(0.5, 0.02, 0.7)
+material = SubResource("paper")
+
+[node name="case" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.53, 1.7)
+size = Vector3(0.72, 0.26, 0.92)
+material = SubResource("casecover")
+
+[node name="inkwell" type="CSGCylinder3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1, 1.44, 2.75)
+radius = 0.09
+height = 0.16
+material = SubResource("gold")
+
+[node name="quill" type="CSGBox3D" parent="desk"]
+transform = Transform3D(1, 0, 0, 0, 0.87, -0.5, 0, 0.5, 0.87, -7.1, 1.65, 2.8)
+size = Vector3(0.03, 0.45, 0.06)
+material = SubResource("trim")
+
+[node name="deskchair" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.0, 0, 2)
+
+[node name="seat" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+use_collision = true
+radius = 0.5
+height = 0.14
+sides = 24
+material = SubResource("rosewood")
+
+[node name="cushion" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+radius = 0.45
+height = 0.14
+sides = 24
+material = SubResource("velvet")
+
+[node name="legone" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legtwo" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, 0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legthree" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="legfour" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.34, -0.3)
+radius = 0.05
+height = 0.68
+material = SubResource("rosewood")
+
+[node name="back" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.45, 1.55, 0)
+radius = 0.45
+height = 0.08
+sides = 28
+material = SubResource("rosewood")
+
+[node name="backpad" type="CSGCylinder3D" parent="deskchair"]
+transform = Transform3D(0, -1, 0, 1.4, 0, 0, 0, 0, 1, -0.4, 1.55, 0)
+radius = 0.34
+height = 0.06
+sides = 28
+material = SubResource("velvet")
+
+[node name="crest" type="CSGSphere3D" parent="deskchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 2.2, 0)
+radius = 0.08
+material = SubResource("gold")
+
+[node name="chest" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.45, 0, -0.9)
+
+[node name="body" type="CSGBox3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+use_collision = true
+size = Vector3(0.9, 1.6, 1.6)
+material = SubResource("rosewood")
+
+[node name="top" type="CSGBox3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.63, 0)
+size = Vector3(1, 0.06, 1.7)
+material = SubResource("marble")
+
+[node name="drawerlow" type="CSGBox3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.4, 0)
+size = Vector3(0.04, 0.38, 1.4)
+material = SubResource("rosewoodlight")
+
+[node name="drawermid" type="CSGBox3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.85, 0)
+size = Vector3(0.04, 0.38, 1.4)
+material = SubResource("rosewoodlight")
+
+[node name="drawerhigh" type="CSGBox3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.3, 0)
+size = Vector3(0.04, 0.38, 1.4)
+material = SubResource("rosewoodlight")
+
+[node name="knoblowa" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.4, -0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knoblowb" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.4, 0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knobmida" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.85, -0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knobmidb" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.85, 0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knobhigha" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.3, -0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="knobhighb" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.3, 0.4)
+radius = 0.05
+material = SubResource("gold")
+
+[node name="urn" type="CSGSphere3D" parent="chest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.86, 0.3)
+radius = 0.18
+material = SubResource("gold")
+
+[node name="paintings" type="Node3D" parent="."]
+
+[node name="landscape" type="Node3D" parent="paintings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.94, 3.55, -0.6)
+script = ExtResource("9_paint")
+width = 2.2
+height = 1.3
+framewidth = 0.22
+subject = 0
+
+[node name="engraving" type="Node3D" parent="paintings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.94, 3.3, 2.1)
+script = ExtResource("9_paint")
+width = 1.3
+height = 0.95
+framewidth = 0.14
+subject = 3
+glazed = true
+
+[node name="seascape" type="Node3D" parent="paintings"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.94, 3.4, 4.1)
+script = ExtResource("9_paint")
+width = 1.7
+height = 1.1
+framewidth = 0.18
+subject = 1
+
+[node name="door" type="Node3D" parent="."]
+
+[node name="casing" type="CSGBox3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.97, 2.05, 4.6)
+size = Vector3(0.1, 4.1, 2.3)
+material = SubResource("trim")
+
+[node name="pediment" type="CSGBox3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.88, 4.25, 4.6)
+size = Vector3(0.3, 0.25, 2.6)
+material = SubResource("trim")
+
+[node name="pedimentgilt" type="CSGBox3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.88, 4.1, 4.6)
+size = Vector3(0.32, 0.05, 2.4)
+material = SubResource("gold")
+
+[node name="doorhole" type="CSGBox3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.905, 1.9, 4.6)
+size = Vector3(0.02, 3.8, 1.8)
+material = SubResource("voidy")
+
+[node name="doorhinge" type="Node3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0, 5.5)
+
+[node name="slab" type="CSGBox3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -0.9)
+size = Vector3(0.1, 3.8, 1.8)
+material = SubResource("rosewood")
+
+[node name="panellowa" type="CSGBox3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.0, -1.33)
+size = Vector3(0.04, 1.3, 0.65)
+material = SubResource("rosewoodlight")
+
+[node name="panellowb" type="CSGBox3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 1.0, -0.47)
+size = Vector3(0.04, 1.3, 0.65)
+material = SubResource("rosewoodlight")
+
+[node name="panelhigha" type="CSGBox3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 2.85, -1.33)
+size = Vector3(0.04, 1.6, 0.65)
+material = SubResource("rosewoodlight")
+
+[node name="panelhighb" type="CSGBox3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 2.85, -0.47)
+size = Vector3(0.04, 1.6, 0.65)
+material = SubResource("rosewoodlight")
+
+[node name="knob" type="CSGSphere3D" parent="door/doorhinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.9, -1.55)
+radius = 0.1
+material = SubResource("gold")
+
+[node name="doorglow" type="OmniLight3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 2.0, 4.6)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 2.0
+omni_range = 6.0
+[node name="exit" type="Area3D" parent="door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 1, 4.6)
+script = ExtResource("3_door")
+goesto = "res://congress.tscn"
+
+[node name="shape" type="CollisionShape3D" parent="door/exit"]
+shape = SubResource("doorshape")
+
+[node name="chandelier" parent="." instance=ExtResource("8_chand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 6.5, 0.6)
+
+[node name="cory" parent="." instance=ExtResource("2_goku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.25, -1.9)
+
+[node name="godrayone" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.6, 0.8, 0, -0.8, -0.6, 1.4, 4.8, -5.55)
+light_color = Color(0.55, 0.85, 1, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 40.0
+spot_range = 16.0
+spot_angle = 24.0
+
+[node name="godraytwo" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.6, 0.8, 0, -0.8, -0.6, 5.4, 4.8, -5.55)
+light_color = Color(0.55, 0.85, 1, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 40.0
+spot_range = 16.0
+spot_angle = 24.0
+
+[node name="rimlight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 5.0, 2.6)
+light_color = Color(0.7, 0.35, 1, 1)
+light_energy = 1.7
+light_volumetric_fog_energy = 1.5
+omni_range = 9.0
+
+[node name="snoopables" type="Node3D" parent="."]
+
+[node name="landscapepeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 3.55, -0.6)
+script = ExtResource("11_snoop")
+blurb = "Wow! That's super advanced"
+peekspot = Vector3(-5.55, 3.45, -0.6)
+hintlift = 1.1
+
+[node name="engravingpeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 3.3, 2.1)
+script = ExtResource("11_snoop")
+blurb = "Wow! That's super advanced. No colors tho"
+peekspot = Vector3(-6.2, 3.25, 2.1)
+reachy = 3.2
+hintlift = 0.9
+
+[node name="seascapepeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 3.4, 4.1)
+script = ExtResource("11_snoop")
+blurb = "Wow! That's super advanced. Is that water"
+peekspot = Vector3(5.9, 3.35, 4.1)
+
+[node name="firepeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.6, 0.5)
+script = ExtResource("11_snoop")
+blurb = "Hot and Red? Looks like a fire"
+peekspot = Vector3(5.2, 1.6, 1.5)
+reachy = 2.8
+hintlift = 2.0
+
+[node name="bedpeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.0, -3.6)
+script = ExtResource("11_snoop")
+blurb = "My bed. I had the weirdest dream in there"
+peekspot = Vector3(-1.9, 3.8, -0.4)
+reachy = 3.0
+hintlift = 1.8
+
+[node name="windowpeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.8, -5.9)
+script = ExtResource("11_snoop")
+blurb = "AGH it's so bright"
+peekspot = Vector3(4.6, 1.6, -0.6)
+reachy = 2.8
+hintlift = 2.4
+
+[node name="chaironesit" type="Marker3D" parent="snoopables"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.45, 0, 0.6)
+script = ExtResource("11_snoop")
+vibe = "sit"
+reachy = 2.2
+hintlift = 2.6
+
+[node name="chairtwosit" type="Marker3D" parent="snoopables"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.55, 0, 0.6)
+script = ExtResource("11_snoop")
+vibe = "sit"
+reachy = 2.2
+hintlift = 2.6
+
+[node name="deskchairsit" type="Marker3D" parent="snoopables"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.9, 0, 2)
+script = ExtResource("11_snoop")
+vibe = "sit"
+reachy = 1.3
+hintlift = 2.6
+
+[node name="sofasit" type="Marker3D" parent="snoopables"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0, 3.55)
+script = ExtResource("11_snoop")
+vibe = "sit"
+blurb = "Ahh... couch"
+reachy = 2.4
+hintlift = 2.6
+
+[node name="doorpeek" type="Marker3D" parent="snoopables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.85, 1.9, 4.6)
+script = ExtResource("11_snoop")
+vibe = "door"
+blurb = "It's open. I should walk through it"
+reachy = 2.8
+hintlift = 2.4
+[node name="post" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="screen" type="ColorRect" parent="post"]
+material = SubResource("postmat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="flash" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="dreambox" type="Control" parent="flash"]
+visible = false
+anchor_left = 0.26
+anchor_top = 0.66
+anchor_right = 0.74
+anchor_bottom = 0.86
+mouse_filter = 2
+script = ExtResource("10_scribble")
+tailside = 0.2
+
+[node name="namelabel" type="Label" parent="flash/dreambox"]
+anchor_left = 0.1
+anchor_top = 0.08
+anchor_right = 0.6
+anchor_bottom = 0.38
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("99_scratch")
+theme_override_font_sizes/font_size = 34
+text = "Corey"
+
+[node name="words" type="Label" parent="flash/dreambox"]
+anchor_left = 0.1
+anchor_top = 0.4
+anchor_right = 0.9
+anchor_bottom = 0.94
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("99_scratch")
+theme_override_font_sizes/font_size = 30
+text = "it was only a dream"
+autowrap_mode = 3
+visible_characters = 0
+visible_characters_behavior = 1
+
+[node name="white" type="ColorRect" parent="flash"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
