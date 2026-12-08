@@ -8,5 +8,5 @@ noise = SubResource("FastNoiseLite_2773l")
 seamless = true
 
 [resource]
-albedo_color = Color(0.8901961, 0.91764706, 0.9137255, 1)
+albedo_color = Color(0.82367945, 0.74380773, 0.64941394, 1)
 albedo_texture = SubResource("NoiseTexture2D_fwyy2")

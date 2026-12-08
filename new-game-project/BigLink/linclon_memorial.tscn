@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://e38u35e1ytd5"]
+
+[ext_resource type="Script" uid="uid://p8gum6mciqsc" path="res://BigLink/linclon_memorial.gd" id="1_0ugj1"]
+[ext_resource type="PackedScene" uid="uid://ddph62rfkq51t" path="res://BigLink/greek_structure.glb" id="1_ipst7"]
+[ext_resource type="Script" uid="uid://3qyvau6njh34" path="res://linclon.gd" id="2_hk2in"]
+[ext_resource type="Material" uid="uid://dr64kyb6n7nh4" path="res://Textures/Linclon.tres" id="3_sugk0"]
+[ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="4_pgswl"]
+[ext_resource type="PackedScene" path="res://cory.tscn" id="5_0ugj1"]
+[ext_resource type="Shader" uid="uid://88u4252deep7" path="res://postfx.gdshader" id="6_pgswl"]
+[ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="7_0ugj1"]
+[ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="8_742kr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6cvtt"]
+size = Vector3(6.119522, 5.949341, 6.3128967)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsw3x"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kijng"]
+material = SubResource("StandardMaterial3D_wsw3x")
+
+[sub_resource type="Curve" id="Curve_ebhkl"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24603173, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2lr7"]
+size = Vector3(148.36017, 7.9189453, 169.8086)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1tsv1"]
+size = Vector3(0.001, 53.939453, 196.3457)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xojoc"]
+size = Vector3(79.578125, 42.74524, 0.001)
+
+[sub_resource type="Environment" id="Environment_742kr"]
+background_mode = 1
+background_color = Color(1, 0.97, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.85, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.2
+glow_strength = 1.1
+glow_bloom = 0.15
+glow_hdr_threshold = 0.9
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0002
+volumetric_fog_albedo = Color(1, 0.95, 0.85, 1)
+volumetric_fog_emission = Color(1, 0.92, 0.75, 1)
+volumetric_fog_emission_energy = 0.05
+adjustment_enabled = true
+adjustment_brightness = 1.05
+adjustment_saturation = 1.15
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6cvtt"]
+shader = ExtResource("6_pgswl")
+shader_parameter/aberration = 0.008
+shader_parameter/vignette = 0.45
+shader_parameter/grain = 0.07
+shader_parameter/halo = 0.1
+
+[node name="LinclonMemorial" type="Node3D" unique_id=439498112]
+script = ExtResource("1_0ugj1")
+
+[node name="linclon" type="CharacterBody3D" parent="." unique_id=2004643642 node_paths=PackedStringArray("target") groups=["evildude"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 12.0677595, -56.373962)
+script = ExtResource("2_hk2in")
+target = NodePath("../cory")
+
+[node name="mesh" type="MeshInstance3D" parent="linclon" unique_id=274055991]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0, -1.4778976, 0)
+material_override = ExtResource("3_sugk0")
+mesh = ExtResource("4_pgswl")
+
+[node name="shape" type="CollisionShape3D" parent="linclon" unique_id=2066021331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.217206, -8.960792, 0.50382996)
+shape = SubResource("BoxShape3D_6cvtt")
+
+[node name="hplabel" type="Label3D" parent="linclon" unique_id=254984270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06042862, 4.125226, 0.34902954)
+visible = false
+pixel_size = 0.01
+billboard = 1
+text = "hp 100"
+font_size = 64
+
+[node name="BurstParticles3D" type="CPUParticles3D" parent="linclon" unique_id=720932013]
+transform = Transform3D(1, 0, 0, 0, -0.9998729, 0.015944194, 0, -0.015944194, -0.9998729, -0.17312813, -8.402918, 0.48266983)
+emitting = false
+amount = 253
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_kijng")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 4.0
+emission_ring_inner_radius = 3.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_ebhkl")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="linclon" unique_id=1100759059]
+transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0.47691345, -10.387439, -1.308094)
+emitting = false
+amount = 253
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_kijng")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 4.0
+emission_ring_inner_radius = 3.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 1)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.1
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("Curve_ebhkl")
+
+[node name="cory" parent="." unique_id=1500109692 instance=ExtResource("5_0ugj1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.329288, -4.047011, -40.38766)
+
+[node name="camera" type="Camera3D" parent="." unique_id=780750840]
+transform = Transform3D(1, 0, 0, 0, 0.86838126, 0.49589714, 0, -0.49589714, 0.86838126, 12.02031, 13.559995, -27.947323)
+
+[node name="flash" type="CanvasLayer" parent="." unique_id=101377245]
+layer = 10
+
+[node name="dreambox" type="Control" parent="flash" unique_id=1776155668]
+visible = false
+layout_mode = 3
+anchor_left = 0.26
+anchor_top = 0.66
+anchor_right = 0.74
+anchor_bottom = 0.86
+mouse_filter = 2
+script = ExtResource("7_0ugj1")
+tailside = 0.2
+
+[node name="namelabel" type="Label" parent="flash/dreambox" unique_id=315694632]
+layout_mode = 0
+anchor_left = 0.1
+anchor_top = 0.08
+anchor_right = 0.6
+anchor_bottom = 0.38
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_742kr")
+theme_override_font_sizes/font_size = 34
+text = "Corey"
+
+[node name="words" type="Label" parent="flash/dreambox" unique_id=1555621577]
+layout_mode = 0
+anchor_left = 0.1
+anchor_top = 0.4
+anchor_right = 0.9
+anchor_bottom = 0.94
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_742kr")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+visible_characters = 0
+visible_characters_behavior = 1
+
+[node name="white" type="ColorRect" parent="flash" unique_id=1253369545]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Sketchfab_Scene" parent="." unique_id=131360329 instance=ExtResource("1_ipst7")]
+transform = Transform3D(150, 0, 0, 0, 150, 0, 0, 0, 150, 12.415745, -11.823196, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1420348923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.415745, -11.823196, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=801302697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7570972, 3.8042336, -84.4043)
+shape = SubResource("BoxShape3D_o2lr7")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=381175067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.468197, 26.469727, -55.18628)
+shape = SubResource("BoxShape3D_1tsv1")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=18981419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.00791, 26.469727, -55.18628)
+shape = SubResource("BoxShape3D_1tsv1")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1770445678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -31.759706)
+shape = SubResource("BoxShape3D_xojoc")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=73104170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -66.55583)
+shape = SubResource("BoxShape3D_xojoc")
+
+[node name="worldenv" type="WorldEnvironment" parent="." unique_id=1341021150]
+environment = SubResource("Environment_742kr")
+
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=929465037]
+transform = Transform3D(0.5, -0.6, 0.62, 0, 0.72, 0.69, -0.87, -0.35, 0.36, 0, 60, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.508
+light_volumetric_fog_energy = 2.0
+shadow_enabled = true
+directional_shadow_max_distance = 400.0
+
+[node name="post" type="CanvasLayer" parent="." unique_id=199880433]
+layer = 5
+
+[node name="screen" type="ColorRect" parent="post" unique_id=276802406]
+material = SubResource("ShaderMaterial_6cvtt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
