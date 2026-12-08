@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d1qnop7ylqilm"]
+
+[ext_resource type="PackedScene" path="res://cory.tscn" id="1_io8mu"]
+[ext_resource type="Script" uid="uid://dsltityq8q00i" path="res://coryRunGun.gd" id="2_g6ejc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2lr7"]
+size = Vector3(11.596558, 1.5153809, 41.733643)
+
+[node name="RunAndGun" type="Node3D" unique_id=1749100887]
+
+[node name="cory" parent="." unique_id=1019523411 instance=ExtResource("1_io8mu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.266657, 0, 0)
+script = ExtResource("2_g6ejc")
+run_speed = 9.0
+jump_force = 10.0
+gravity = 24.0
+fire_delay = 0.12
+bullet_speed = 35.0
+bullet_damage = 10
+push_force = 1.2
+max_hp = 6
+gun_model = null
+cam_offset = Vector3(3, 4, 14)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=500031583]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1511996384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.298279, -0.68301713, -11.175903)
+shape = SubResource("BoxShape3D_o2lr7")
