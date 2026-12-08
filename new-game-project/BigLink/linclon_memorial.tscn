@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="7_0ugj1"]
 [ext_resource type="PackedScene" uid="uid://ugrecl78w4qa" path="res://BigLink/top_hat.glb" id="7_exeu2"]
 [ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="8_742kr"]
+[ext_resource type="PackedScene" uid="uid://c6p4e6ne1b0an" path="res://BigLink/sewer_manhole.glb" id="17_exo07"]
 
 [sub_resource type="PackedScene" id="PackedScene_exo07"]
 _bundled = {
@@ -87,6 +88,9 @@ shader_parameter/halo = 0.1
 
 [node name="LinclonMemorial" type="Node3D" unique_id=439498112]
 script = ExtResource("1_0ugj1")
+lincoln_bubble_width = 520.0
+lincoln_bubble_padding = 60.0
+lincoln_bubble_height_offset = 10.0
 guide_model = SubResource("PackedScene_exo07")
 guide_scale = 4.0
 phase_music = Array[AudioStream]([ExtResource("2_kijng"), ExtResource("3_ebhkl"), ExtResource("4_5ghna")])
@@ -94,7 +98,7 @@ phase_music = Array[AudioStream]([ExtResource("2_kijng"), ExtResource("3_ebhkl")
 [node name="linclon" type="CharacterBody3D" parent="." unique_id=2004643642 node_paths=PackedStringArray("target") groups=["evildude"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 12.0677595, -56.373962)
 script = ExtResource("2_hk2in")
-max_hp = 100
+max_hp = 1500
 body_radius_bonus = 12.0
 vertical_hit_tolerance = 15.0
 hit_cooldown = 0.1
@@ -259,3 +263,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="hole" parent="." unique_id=1474294156 instance=ExtResource("17_exo07")]
+transform = Transform3D(0.045, 0, 0, 0, 0.045, 0, 0, 0, 0.045, 10.249655, -4.139112, -40.317863)
