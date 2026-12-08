@@ -19,6 +19,11 @@ signal goku_map_received()
 	"A house divided cannot stand... but I can jump!",
 ]
 
+@export_group("After The Fight")
+@export var guide_model: PackedScene # your own Graggle model
+@export var guide_scale := 2.5 # how big Graggle is
+@export_file("*.tscn") var parkour_scene := "res://goop_parkour.tscn"
+
 @export_group("Phase Music")
 @export var phase_music: Array[AudioStream] = []
 @export var music_volume_db := 0.0
@@ -53,6 +58,7 @@ var _lincoln_final_pos := Vector3.ZERO
 @onready var gumbo: Camera3D = $camera
 
 var buckus: Node
+var _bubble_anchor: Node3D # who the big bubble follows, Lincoln if empty
 var lincoln_bubble: Control
 var lincoln_words: Label
 var music_player: AudioStreamPlayer
@@ -66,6 +72,11 @@ func _ready() -> void:
 
 	lilguy.clompy = "hardstep"
 	lilguy.wiggleok = false
+
+	# Cory has the uzi by this point. If menu.gotuzi was already true, cory.gd strapped it on.
+	if not menu.gotuzi:
+		menu.gotuzi = true
+		lilguy.strapuzi()
 
 	# Lincoln stands where you placed him in the scene
 	_lincoln_final_pos = bigguy.global_position
@@ -157,8 +168,8 @@ func _update_lincoln_bubble_pos() -> void:
 	if gumbo == null:
 		return
 
-	var anchor_pos := bigguy.global_position if is_instance_valid(bigguy) else _lincoln_final_pos
-	var head_world := anchor_pos + Vector3(0.0, lincoln_bubble_height_offset + sin(fnorbtime * 4.0) * 0.12, 0.0)
+	var anchor_pos := _bubble_anchor.global_position if _bubble_anchor else bigguy.global_position
+	var head_world := anchor_pos + Vector3(0.0, (2.0 * guide_scale + 1.0 if _bubble_anchor else lincoln_bubble_height_offset) + sin(fnorbtime * 4.0) * 0.12, 0.0)
 	if gumbo.is_position_behind(head_world):
 		lincoln_bubble.modulate.a = 0.0
 		return
@@ -406,7 +417,70 @@ func _on_boss_defeated() -> void:
 	await _play_dialogue_beat("lincoln", "Here, this will lead you to a man who can train you to be strong enough. His name is Goku, and he's the strongest man I know.")
 
 	await _hide_all_bubbles()
-	await _return_camera_rotation()
+	await _graggle_scene()
+
+func _graggle_scene() -> void:
+	# The map lands on the floor and glows an eerie green
+	var spot := lilguy.global_position + Vector3(2.5, 0.0, 0.0)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color(0.3, 1.0, 0.2)
+	glow.light_energy = 0.0
+	glow.omni_range = 9.0
+	add_child(glow)
+	glow.global_position = spot + Vector3.UP * 0.5
+	var scroll := MeshInstance3D.new()
+	var flat := BoxMesh.new()
+	flat.size = Vector3(1.4, 0.05, 1.0)
+	scroll.mesh = flat
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = Color(0.3, 1.0, 0.2)
+	paint.emission_enabled = true
+	paint.emission = paint.albedo_color
+	scroll.material_override = paint
+	add_child(scroll)
+	scroll.global_position = spot + Vector3.UP * 0.05
+
+	var look := Transform3D(Basis(), gumbo.global_position).looking_at(spot + Vector3.UP).basis
+	var turn := create_tween()
+	turn.tween_property(gumbo, "global_basis", look, 0.7)
+	turn.parallel().tween_property(glow, "light_energy", 6.0, 1.5)
+	honker.toot("evilup")
+	await turn.finished
+
+	# Graggle crawls up out of the map
+	var graggle: Node3D = guide_model.instantiate() if guide_model else _placeholder_guide()
+	add_child(graggle)
+	graggle.scale *= guide_scale
+	graggle.global_position = spot + Vector3.DOWN * 2.0 * guide_scale
+	var crawl := create_tween()
+	crawl.tween_property(graggle, "global_position", spot, 2.0)
+	await crawl.finished
+
+	_bubble_anchor = graggle
+	await _play_dialogue_beat("lincoln", "Follow me dee")
+	await _play_dialogue_beat("lincoln", "scee dee i know where goku poku lives dives")
+	await _hide_all_bubbles()
+	_bubble_anchor = null
+
+	var fade := create_tween()
+	blinky.color = Color(0.05, 0.25, 0.05)
+	fade.tween_property(blinky, "modulate:a", 1.0, 1.0)
+	await fade.finished
+	get_tree().change_scene_to_file(parkour_scene)
+
+func _placeholder_guide() -> Node3D:
+	var holder := Node3D.new()
+	var body := MeshInstance3D.new()
+	var pill := CapsuleMesh.new()
+	pill.radius = 0.5
+	pill.height = 1.8
+	body.mesh = pill
+	body.position.y = 0.9
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.3, 1.0, 0.2)
+	body.material_override = mat
+	holder.add_child(body)
+	return holder
 
 func _spawn_goku_map() -> void:
 	# A glowing golden map scroll arcs from Lincoln to Cory

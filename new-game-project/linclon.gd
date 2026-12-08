@@ -9,7 +9,7 @@ enum MoveState { IDLE, ADVANCE_HOP, TRIPLE_POUND, MONOLITH_SLAM, LIBERTY_VOLLEY 
 # Close range move tables. One row per phase.
 # Column order: hop, triple pound, volley, slam
 const MOVES := [MoveState.ADVANCE_HOP, MoveState.TRIPLE_POUND, MoveState.LIBERTY_VOLLEY, MoveState.MONOLITH_SLAM]
-const CHANCE := [[0.35, 0.65, 0.85], [0.22, 0.55, 0.80], [0.15, 0.48, 0.78]] # running totals
+const CHANCE := [[0.15, 0.30, 0.85], [0.10, 0.25, 0.85], [0.08, 0.20, 0.85]] # running totals
 const DELAY := [[0.25, 0.15, 0.45, 0.65], [0.20, 0.12, 0.38, 0.55], [0.16, 0.10, 0.30, 0.45]]
 const TILT := [[-0.20, -0.15, -0.25, -0.35], [-0.22, -0.18, -0.28, -0.40], [-0.25, -0.22, -0.32, -0.45]]
 
@@ -32,6 +32,20 @@ const TILT := [[-0.20, -0.15, -0.25, -0.35], [-0.22, -0.18, -0.28, -0.40], [-0.2
 @export var parry_return_damage := 28
 @export var projectile_color := Color(0.25, 0.75, 1.0)
 @export var parried_color := Color(1.0, 0.85, 0.15)
+
+@export_group("See Through")
+@export_range(0.0, 1.0, 0.05) var see_through_amount := 0.7 # 0 solid, 1 invisible
+@export var see_through_fade := 4.0
+
+@export_group("Bullet Hell")
+@export var pellet_speed := 7.0
+@export var pellet_radius := 0.3
+@export var pellet_size := 0.9
+@export var hat_size := 1.8
+@export var pellet_images: Array[Texture2D] = []
+@export var pellet_models: Array[PackedScene] = [] # used instead of images if filled
+@export var hat_image: Texture2D
+@export var hat_model: PackedScene
 
 @export_group("SFX Cues (honker)")
 @export var sfx_windup := "swooshin"
@@ -65,6 +79,8 @@ var stomp_radius := 4.2
 var stomp_damage := 15
 var hops_remaining := 0
 var shots_remaining := 0
+var pattern := 0 # 0 rings, 1 spiral, 2 aimed fans
+var wave := 0
 var fight_started := false
 var _last_cory_kick_ticket := -1
 var _cory_swing_timer := 0.0
@@ -107,8 +123,25 @@ func _ready() -> void:
 			emitter.one_shot = true
 			emitter.emitting = false
 
+	if pellet_images.is_empty():
+		for path in ["res://bullets/penny.png", "res://bullets/star.png"]:
+			if ResourceLoader.exists(path):
+				pellet_images.append(load(path))
+	if hat_image == null and ResourceLoader.exists("res://bullets/hat.png"):
+		hat_image = load("res://bullets/hat.png")
+
 	_snap_above_floor()
 	boss_hp_changed.emit(hp, max_hp)
+
+# Fade Lincoln when Cory is behind him (lower z than him)
+func _process(delta: float) -> void:
+	if mesh == null or not is_instance_valid(target):
+		return
+	var want := see_through_amount if target.global_position.z < global_position.z else 0.0
+	var now := move_toward(mesh.transparency, want, see_through_fade * delta)
+	mesh.transparency = now
+	for part in mesh.find_children("*", "GeometryInstance3D", true, false):
+		part.transparency = now
 
 func _snap_above_floor() -> void:
 	var space := get_world_3d().direct_space_state
@@ -220,7 +253,7 @@ func _choose_next_move(dist: float) -> void:
 	var roll := randf()
 
 	if dist > attack_range:
-		if roll < 0.55:
+		if roll < 0.8:
 			_start_move(MoveState.LIBERTY_VOLLEY, 0.45, -0.25)
 		else:
 			_start_move(MoveState.ADVANCE_HOP, 0.22, -0.2)
@@ -235,7 +268,9 @@ func _start_move(move: MoveState, delay: float, tilt: float) -> void:
 	current_move = move
 	has_jumped = false
 	hops_remaining = boss_phase + 2
-	shots_remaining = boss_phase
+	wave = 0
+	pattern = randi() % 3
+	shots_remaining = [3 + boss_phase, 18 + boss_phase * 8, 3 + boss_phase * 2][pattern]
 	phase_timer = delay * _get_phase_cooldown_mult()
 	_windup_tilt(tilt, move == MoveState.LIBERTY_VOLLEY or move == MoveState.MONOLITH_SLAM)
 
@@ -250,13 +285,71 @@ func _process_liberty_volley(delta: float, dir: Vector3) -> void:
 	if phase_timer > 0.0:
 		return
 
-	_fire_liberty_orb(dir)
+	if wave == 0:
+		_fire_liberty_orb(dir) # one parriable hat per volley
+	var aim := atan2(dir.x, dir.z)
+	match pattern:
+		0:
+			_ring(14 + boss_phase * 4, wave * 0.13)
+			phase_timer = 0.5
+		1:
+			var arms := 2 + boss_phase
+			for i in arms:
+				_pellet(wave * 0.23 + TAU * i / arms)
+			phase_timer = 0.09
+		2:
+			var many := 3 + boss_phase * 2
+			for i in many:
+				_pellet(aim + (i - (many - 1) * 0.5) * 0.16)
+			phase_timer = 0.32
+	if pattern != 1 or wave % 5 == 0:
+		_play_sfx(sfx_shoot)
+	wave += 1
 	shots_remaining -= 1
-	if shots_remaining > 0:
-		phase_timer = 0.38 * _get_phase_cooldown_mult()
-		_windup_tilt(-0.18)
-	else:
-		_rest(0.85)
+	if shots_remaining <= 0:
+		_rest(0.9)
+
+func _ring(many: int, offset: float) -> void:
+	for i in many:
+		_pellet(offset + TAU * i / many)
+
+func _pellet(yaw: float) -> void:
+	if get_parent() == null or not is_instance_valid(target):
+		return
+	var p := Pellet.new()
+	p.boss = self
+	p.cory = target
+	p.velocity = Vector3(sin(yaw), 0.0, cos(yaw)) * pellet_speed * _get_phase_speed_mult()
+	p.hit_radius = pellet_radius
+	var model: PackedScene = null if pellet_models.is_empty() else pellet_models.pick_random()
+	var image: Texture2D = null if pellet_images.is_empty() else pellet_images.pick_random()
+	p.add_child(_bullet_visual(model, image, pellet_size, projectile_color))
+	get_parent().add_child(p)
+	# fired flat at Cory's chest height so every bullet can actually hit
+	p.global_position = Vector3(global_position.x, target.global_position.y + 1.0, global_position.z) + p.velocity.normalized() * 2.0
+
+# A 3D model if given, else a picture, else a plain ball
+static func _bullet_visual(model: PackedScene, image: Texture2D, size: float, color: Color) -> Node3D:
+	if model != null:
+		var made: Node3D = model.instantiate()
+		made.scale = Vector3.ONE * size
+		return made
+	if image != null:
+		var sprite := Sprite3D.new()
+		sprite.texture = image
+		sprite.pixel_size = size / image.get_width()
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		return sprite
+	var ball := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = size * 0.35
+	sphere.height = size * 0.7
+	ball.mesh = sphere
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ball.material_override = mat
+	return ball
 
 func _fire_liberty_orb(fallback_dir: Vector3) -> void:
 	if get_parent() == null:
@@ -312,6 +405,7 @@ func _process_jump(delta: float, dir: Vector3, speed_scale: float, jump_scale: f
 		_land()
 
 func _land() -> void:
+	_ring(8 + boss_phase * 3, randf() * TAU)
 	match current_move:
 		MoveState.ADVANCE_HOP:
 			_do_stomp(stomp_radius, stomp_damage)
@@ -396,9 +490,6 @@ func _play_hit_feedback(amount: int, source: Vector3) -> void:
 
 	var sparks := hit_particles if hit_particles != null else stomp_particles
 	if sparks != null:
-		var contact := global_position.lerp(source, 0.55)
-		contact.y = source.y + 1.0
-		sparks.global_position = contact
 		sparks.emitting = false
 		sparks.emitting = true
 
@@ -497,26 +588,14 @@ class LibertyProjectile extends Node3D:
 
 	var is_parried := false
 	var lifetime := 6.0
-	var _mesh_inst: MeshInstance3D
-	var _mat: StandardMaterial3D
+	var _visual: Node3D
 	var _light: OmniLight3D
 	var _parry_window := 0.0
 	var _was_pressing_medal := false
 
 	func _ready() -> void:
-		_mesh_inst = MeshInstance3D.new()
-		var sphere := SphereMesh.new()
-		sphere.radius = hit_radius
-		sphere.height = hit_radius * 2.0
-		_mesh_inst.mesh = sphere
-
-		_mat = StandardMaterial3D.new()
-		_mat.albedo_color = normal_color
-		_mat.emission_enabled = true
-		_mat.emission = normal_color
-		_mat.emission_energy_multiplier = 2.8
-		_mesh_inst.material_override = _mat
-		add_child(_mesh_inst)
+		_visual = boss._bullet_visual(boss.hat_model, boss.hat_image, boss.hat_size, normal_color)
+		add_child(_visual)
 
 		_light = OmniLight3D.new()
 		_light.light_color = normal_color
@@ -538,8 +617,7 @@ class LibertyProjectile extends Node3D:
 			direction = direction.lerp(desired, 1.35 * delta).normalized()
 
 		global_position += direction * speed * delta
-		_mesh_inst.rotate_y(6.0 * delta)
-		_mesh_inst.rotate_x(4.0 * delta)
+		_visual.rotate_y(6.0 * delta)
 
 		if is_parried:
 			_check_boss_impact()
@@ -572,12 +650,11 @@ class LibertyProjectile extends Node3D:
 		is_parried = true
 		speed = return_speed
 		lifetime = 4.0
-		_mat.albedo_color = parried_color
-		_mat.emission = parried_color
-		_mat.emission_energy_multiplier = 4.5
+		if _visual is Sprite3D:
+			_visual.modulate = parried_color
 		_light.light_color = parried_color
 		_light.light_energy = 4.0
-		_mesh_inst.scale = Vector3.ONE * 1.45
+		_visual.scale *= 1.45
 
 		if is_instance_valid(cory) and "bailout" in cory:
 			cory.bailout = true
@@ -598,4 +675,24 @@ class LibertyProjectile extends Node3D:
 		offset.y = 0.0
 		if offset.length() <= hit_radius + 2.4 and y_gap <= 6.5:
 			boss.takehit(return_damage, global_position, true)
+			queue_free()
+
+
+# Cheap straight-flying bullet. No light and no parry, so hundreds are fine.
+class Pellet extends Node3D:
+	var boss: Node3D
+	var cory: Node3D
+	var velocity := Vector3.ZERO
+	var hit_radius := 0.3
+	var lifetime := 5.0
+
+	func _physics_process(delta: float) -> void:
+		lifetime -= delta
+		if lifetime <= 0.0 or not is_instance_valid(boss) or not boss.fight_started or not is_instance_valid(cory):
+			queue_free()
+			return
+		global_position += velocity * delta
+		if global_position.distance_to(cory.global_position + Vector3.UP) <= hit_radius + 0.35:
+			if cory.has_method("takehit"):
+				cory.takehit(boss.projectile_damage, global_position)
 			queue_free()

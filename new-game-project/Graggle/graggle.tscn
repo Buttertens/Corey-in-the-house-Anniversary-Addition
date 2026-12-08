@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dgorcqh72cvbe"]
+
+[ext_resource type="ArrayMesh" uid="uid://d0sqooputpbdd" path="res://Graggle/Graggle (The Simpsons Game Style)/Graggle.obj" id="1_c5oey"]
+
+[node name="Graggle" type="Node3D" unique_id=649449661]
+
+[node name="Graggle" type="MeshInstance3D" parent="." unique_id=1083002135]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.0020991564, 0, -0.010876834)
+mesh = ExtResource("1_c5oey")

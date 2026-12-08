@@ -4,15 +4,33 @@
 [ext_resource type="PackedScene" uid="uid://ddph62rfkq51t" path="res://BigLink/greek_structure.glb" id="1_ipst7"]
 [ext_resource type="Script" uid="uid://3qyvau6njh34" path="res://linclon.gd" id="2_hk2in"]
 [ext_resource type="AudioStream" uid="uid://ctcy2dngsbfl3" path="res://BigLink/Union Dixie Trap Remix.wav" id="2_kijng"]
+[ext_resource type="ArrayMesh" uid="uid://d0sqooputpbdd" path="res://Graggle/Graggle (The Simpsons Game Style)/Graggle.obj" id="2_qsoho"]
 [ext_resource type="AudioStream" uid="uid://d337d777o0s1c" path="res://BigLink/Battle Cry Of Freedom (REMIX Prod.Barrxn)  UNION GANG.wav" id="3_ebhkl"]
 [ext_resource type="Material" uid="uid://dr64kyb6n7nh4" path="res://Textures/Linclon.tres" id="3_sugk0"]
 [ext_resource type="AudioStream" uid="uid://3x3v71hwo1xb" path="res://BigLink/When Johnny comes marching home Matzzz Remix.wav" id="4_5ghna"]
 [ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="4_pgswl"]
 [ext_resource type="PackedScene" path="res://cory.tscn" id="5_0ugj1"]
+[ext_resource type="Texture2D" uid="uid://cr2mairi6owca" path="res://BigLink/00315-2008-001-ac.png" id="6_5ghna"]
 [ext_resource type="Script" uid="uid://co36rvacc83fh" path="res://yroc.gd" id="6_742kr"]
 [ext_resource type="Shader" uid="uid://88u4252deep7" path="res://postfx.gdshader" id="6_pgswl"]
 [ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="7_0ugj1"]
+[ext_resource type="PackedScene" uid="uid://ugrecl78w4qa" path="res://BigLink/top_hat.glb" id="7_exeu2"]
 [ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="8_742kr"]
+
+[sub_resource type="PackedScene" id="PackedScene_exo07"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array()],
+"names": PackedStringArray("Graggle", "Node3D", "Graggle", "MeshInstance3D", "transform", "mesh"),
+"node_count": 2,
+"node_ids": PackedInt32Array(649449661, 1083002135),
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 3, 2, -1, 2, 4, 0, 5, 1, 0),
+"variants": [Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0020991564, 0, -0.010876834), ExtResource("2_qsoho")],
+"version": 3
+}
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6cvtt"]
 size = Vector3(6.119522, 5.949341, 6.3128967)
@@ -69,14 +87,20 @@ shader_parameter/halo = 0.1
 
 [node name="LinclonMemorial" type="Node3D" unique_id=439498112]
 script = ExtResource("1_0ugj1")
+guide_model = SubResource("PackedScene_exo07")
+guide_scale = 4.0
 phase_music = Array[AudioStream]([ExtResource("2_kijng"), ExtResource("3_ebhkl"), ExtResource("4_5ghna")])
 
 [node name="linclon" type="CharacterBody3D" parent="." unique_id=2004643642 node_paths=PackedStringArray("target") groups=["evildude"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 12.0677595, -56.373962)
 script = ExtResource("2_hk2in")
-body_radius_bonus = 10.0
-vertical_hit_tolerance = 10.0
+max_hp = 100
+body_radius_bonus = 12.0
+vertical_hit_tolerance = 15.0
+hit_cooldown = 0.1
 target = NodePath("../cory")
+pellet_images = Array[Texture2D]([ExtResource("6_5ghna")])
+hat_model = ExtResource("7_exeu2")
 
 [node name="mesh" type="MeshInstance3D" parent="linclon" unique_id=274055991]
 transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0, -1.4778976, 0)
