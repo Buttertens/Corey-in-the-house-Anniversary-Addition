@@ -4,12 +4,49 @@ signal boss_phase_changed(new_phase_number: int)
 signal boss_hp_changed(current_hp: int, max_hp: int)
 signal boss_defeated()
 
-enum MoveState { IDLE, ADVANCE_HOP, TRIPLE_POUND, MONOLITH_SLAM }
+enum MoveState { IDLE, ADVANCE_HOP, TRIPLE_POUND, MONOLITH_SLAM, LIBERTY_VOLLEY }
 
+# Close range move tables. One row per phase.
+# Column order: hop, triple pound, volley, slam
+const MOVES := [MoveState.ADVANCE_HOP, MoveState.TRIPLE_POUND, MoveState.LIBERTY_VOLLEY, MoveState.MONOLITH_SLAM]
+const CHANCE := [[0.35, 0.65, 0.85], [0.22, 0.55, 0.80], [0.15, 0.48, 0.78]] # running totals
+const DELAY := [[0.25, 0.15, 0.45, 0.65], [0.20, 0.12, 0.38, 0.55], [0.16, 0.10, 0.30, 0.45]]
+const TILT := [[-0.20, -0.15, -0.25, -0.35], [-0.22, -0.18, -0.28, -0.40], [-0.25, -0.22, -0.32, -0.45]]
+
+@export_group("Hit Difficulty & Combat Tuning")
 @export var max_hp := 300
+@export_range(0.0, 12.0, 0.1) var body_radius_bonus := 4.5
+@export_range(0.5, 15.0, 0.25) var vertical_hit_tolerance := 5.0
+@export_range(0.0, 2.0, 0.05) var hit_cooldown := 0.25
+@export_range(0.1, 5.0, 0.05) var damage_multiplier := 1.0
+@export_range(0.0, 1.0, 0.05) var armor_knockback_resistance := 0.65
+@export var target: Node3D
+
+@export_group("Projectiles & Medal Parry")
+@export var projectile_speed := 15.0
+@export var projectile_damage := 12
+@export var projectile_radius := 0.65
+@export var projectile_spawn_height := 3.4
+@export var parry_radius := 3.6
+@export var parry_return_speed := 30.0
+@export var parry_return_damage := 28
+@export var projectile_color := Color(0.25, 0.75, 1.0)
+@export var parried_color := Color(1.0, 0.85, 0.15)
+
+@export_group("SFX Cues (honker)")
+@export var sfx_windup := "swooshin"
+@export var sfx_hop := "hoppy"
+@export var sfx_slam_launch := "congress"
+@export var sfx_light_land := "plop"
+@export var sfx_heavy_land := "bonk"
+@export var sfx_hit := "bonk"
+@export var sfx_shoot := "congress"
+@export var sfx_parry := "bonk"
+@export var sfx_phase_roar := "congress"
+@export var sfx_defeat := "victory"
+
 var hp := 300
 var boss_phase := 1
-
 var current_move: MoveState = MoveState.IDLE
 var hop_speed := 5.5
 var turn_speed := 6.0
@@ -17,38 +54,23 @@ var gravity := 24.0
 var max_fall_speed := 28.0
 var knockback := Vector3.ZERO
 var knockback_force := 6.0
-@export var body_radius_bonus := 3.2
-
-var basecolor: Color = Color(0.85, 0.15, 0.2)
-@export var target: Node3D
+var basecolor := Color(0.85, 0.15, 0.2)
 var base_mesh_pos := Vector3.ZERO
-
-# Phase & Cooldown management
 var phase_timer := 0.5
 var attack_range := 11.5
-
-# Jump and stomp settings
 var jump_force := 9.5
 var has_jumped := false
 var was_on_floor := false
 var stomp_radius := 4.2
 var stomp_damage := 15
 var hops_remaining := 0
-
-# Controlled by the root scene script (no camera touching inside Lincoln!)
+var shots_remaining := 0
 var fight_started := false
-
-# Optional HUD nodes (if not driven by root scene signals)
-@export var health_bar_path: NodePath
-@export var boss_hud_path: NodePath
-var _health_bar: Range = null
-var _boss_hud: CanvasItem = null
-
 var _last_cory_kick_ticket := -1
 var _cory_swing_timer := 0.0
+var _invuln_timer := 0.0
 
 @onready var mesh: MeshInstance3D = $mesh
-@onready var hplabel: Label3D = get_node_or_null("hplabel")
 @onready var stomp_particles: CPUParticles3D = get_node_or_null("CPUParticles3D")
 @onready var burst_particles: CPUParticles3D = get_node_or_null("BurstParticles3D")
 @onready var hit_particles: CPUParticles3D = get_node_or_null("HitParticles3D")
@@ -56,8 +78,6 @@ var _cory_swing_timer := 0.0
 func _ready() -> void:
 	add_to_group("evildude")
 	hp = max_hp
-
-	# Prevent floor tunneling on high-speed Monolith Slams
 	floor_snap_length = 0.5
 	floor_max_angle = deg_to_rad(50.0)
 	safe_margin = 0.08
@@ -68,6 +88,8 @@ func _ready() -> void:
 		target = get_tree().get_first_node_in_group("player")
 	if target == null and get_parent() != null:
 		target = get_parent().get_node_or_null("cory")
+	if is_instance_valid(target) and "kickticket" in target:
+		_last_cory_kick_ticket = int(target.kickticket)
 
 	var res = load("res://Textures/Linclon.tres")
 	if res is Color:
@@ -80,37 +102,19 @@ func _ready() -> void:
 		if mesh.material_override == null and mesh.get_active_material(0) != null:
 			mesh.material_override = mesh.get_active_material(0).duplicate()
 
-	if health_bar_path != NodePath():
-		_health_bar = get_node_or_null(health_bar_path) as Range
-	if _health_bar == null:
-		_health_bar = get_tree().get_first_node_in_group("boss_health_bar") as Range
-
-	if boss_hud_path != NodePath():
-		_boss_hud = get_node_or_null(boss_hud_path) as CanvasItem
-	if _boss_hud == null:
-		_boss_hud = get_tree().get_first_node_in_group("boss_hud") as CanvasItem
-
-	_setup_particle_bursts()
-	_snap_above_floor()
-	_update_health_ui()
-
-func _setup_particle_bursts() -> void:
 	for emitter in [stomp_particles, burst_particles, hit_particles]:
 		if emitter != null:
 			emitter.one_shot = true
 			emitter.emitting = false
 
-# Raycasts downward on spawn/fall recovery so a 5x collider never starts embedded in the floor
+	_snap_above_floor()
+	boss_hp_changed.emit(hp, max_hp)
+
 func _snap_above_floor() -> void:
 	var space := get_world_3d().direct_space_state
 	if space == null:
 		return
-	var query := PhysicsRayQueryParameters3D.create(
-		global_position + Vector3.UP * 8.0,
-		global_position + Vector3.DOWN * 20.0,
-		collision_mask,
-		[get_rid()]
-	)
+	var query := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 8.0, global_position + Vector3.DOWN * 20.0, collision_mask, [get_rid()])
 	var hit := space.intersect_ray(query)
 	if not hit.is_empty():
 		var floor_y: float = hit.position.y
@@ -119,7 +123,8 @@ func _snap_above_floor() -> void:
 			velocity.y = 0.0
 
 func _physics_process(delta: float) -> void:
-	# Failsafe: if Lincoln ever clips below the arena floor, recover cleanly onto the floor
+	_invuln_timer = maxf(0.0, _invuln_timer - delta)
+
 	if global_position.y < -5.0:
 		_snap_above_floor()
 
@@ -138,7 +143,6 @@ func _physics_process(delta: float) -> void:
 
 	var dir := Vector3.ZERO
 	var dist := INF
-
 	if is_instance_valid(target):
 		var to_target := target.global_position - global_position
 		to_target.y = 0.0
@@ -147,18 +151,19 @@ func _physics_process(delta: float) -> void:
 			dir = to_target.normalized()
 
 	if dir != Vector3.ZERO and (is_on_floor() or velocity.y > 0.0):
-		var target_angle := atan2(-dir.x, -dir.z)
-		rotation.y = lerp_angle(rotation.y, target_angle, turn_speed * delta)
+		rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
 
 	match current_move:
 		MoveState.IDLE:
 			_process_idle(delta, dist)
+		MoveState.LIBERTY_VOLLEY:
+			_process_liberty_volley(delta, dir)
 		MoveState.ADVANCE_HOP:
-			_process_advance_hop(delta, dir)
+			_process_jump(delta, dir, 1.0, 1.0, 1.0, 3.0, sfx_hop, 0.15)
 		MoveState.TRIPLE_POUND:
-			_process_triple_pound(delta, dir)
+			_process_jump(delta, dir, 1.2, 0.72, 0.9, 4.0, sfx_hop, 0.2)
 		MoveState.MONOLITH_SLAM:
-			_process_monolith_slam(delta, dir)
+			_process_jump(delta, dir, 1.15, 1.65, 0.85, 3.5, sfx_slam_launch, 0.25)
 
 	if knockback.length() > 0.1:
 		velocity.x += knockback.x
@@ -169,27 +174,27 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _check_cory_extended_kick(delta: float) -> void:
-	if not is_instance_valid(target):
-		return
-	if not ("yeetin" in target and "kickticket" in target):
+	if not is_instance_valid(target) or not ("kickticket" in target):
 		return
 
-	if target.yeetin and target.kickticket != _last_cory_kick_ticket:
-		_last_cory_kick_ticket = target.kickticket
+	if int(target.kickticket) != _last_cory_kick_ticket:
+		_last_cory_kick_ticket = int(target.kickticket)
 		_cory_swing_timer = float(target.wompwomp) if "wompwomp" in target else 0.63
 
+	if _cory_swing_timer <= 0.0:
+		return
+	_cory_swing_timer -= delta
 	if _cory_swing_timer > 0.0:
-		_cory_swing_timer -= delta
-		if _cory_swing_timer <= 0.0 and target.yeetin and target.kickticket == _last_cory_kick_ticket:
-			var dist := global_position.distance_to(target.global_position)
-			var base_reach: float = float(target.bonkzone) if "bonkzone" in target else 2.6
-			if dist > base_reach and dist <= base_reach + body_radius_bonus:
-				var dmg: int = int(target.ouchie) if "ouchie" in target else 10
-				takehit(dmg, target.global_position)
-				if "bailout" in target:
-					target.bailout = true
+		return
 
-# --- PHASE & MOVE LOGIC ---
+	var offset := global_position - target.global_position
+	var vertical_gap := absf(offset.y)
+	offset.y = 0.0
+	var reach: float = float(target.bonkzone) if "bonkzone" in target else 2.6
+	if global_position.distance_to(target.global_position) > reach and offset.length() <= reach + body_radius_bonus and vertical_gap <= vertical_hit_tolerance:
+		takehit(int(target.ouchie) if "ouchie" in target else 10, target.global_position)
+		if "bailout" in target:
+			target.bailout = true
 
 func _get_phase_speed_mult() -> float:
 	match boss_phase:
@@ -206,106 +211,113 @@ func _get_phase_cooldown_mult() -> float:
 func _process_idle(delta: float, dist: float) -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
-
 	phase_timer -= delta
 	if phase_timer <= 0.0 and is_on_floor() and dist < INF:
-		_choose_next_jump(dist)
+		_choose_next_move(dist)
 
-func _choose_next_jump(dist: float) -> void:
-	has_jumped = false
-	var cd_mult := _get_phase_cooldown_mult()
+func _choose_next_move(dist: float) -> void:
+	var row := boss_phase - 1
+	var roll := randf()
 
 	if dist > attack_range:
-		current_move = MoveState.ADVANCE_HOP
-		phase_timer = 0.22 * cd_mult
-		_windup_tilt(-0.2)
+		if roll < 0.55:
+			_start_move(MoveState.LIBERTY_VOLLEY, 0.45, -0.25)
+		else:
+			_start_move(MoveState.ADVANCE_HOP, 0.22, -0.2)
 		return
 
-	var roll := randf()
-	if boss_phase == 1:
-		if roll < 0.45:
-			current_move = MoveState.ADVANCE_HOP
-			phase_timer = 0.25 * cd_mult
-			_windup_tilt(-0.2)
-		elif roll < 0.80:
-			current_move = MoveState.TRIPLE_POUND
-			hops_remaining = 3
-			phase_timer = 0.15 * cd_mult
-			_windup_tilt(-0.15)
-		else:
-			current_move = MoveState.MONOLITH_SLAM
-			phase_timer = 0.65 * cd_mult
-			_windup_tilt(-0.35)
-	elif boss_phase == 2:
-		if roll < 0.30:
-			current_move = MoveState.ADVANCE_HOP
-			phase_timer = 0.20 * cd_mult
-			_windup_tilt(-0.22)
-		elif roll < 0.70:
-			current_move = MoveState.TRIPLE_POUND
-			hops_remaining = 4
-			phase_timer = 0.12 * cd_mult
-			_windup_tilt(-0.18)
-		else:
-			current_move = MoveState.MONOLITH_SLAM
-			phase_timer = 0.55 * cd_mult
-			_windup_tilt(-0.4)
-	else:
-		if roll < 0.20:
-			current_move = MoveState.ADVANCE_HOP
-			phase_timer = 0.16 * cd_mult
-			_windup_tilt(-0.25)
-		elif roll < 0.60:
-			current_move = MoveState.TRIPLE_POUND
-			hops_remaining = 5
-			phase_timer = 0.10 * cd_mult
-			_windup_tilt(-0.22)
-		else:
-			current_move = MoveState.MONOLITH_SLAM
-			phase_timer = 0.45 * cd_mult
-			_windup_tilt(-0.45)
+	var pick := 0
+	while pick < 3 and roll >= CHANCE[row][pick]:
+		pick += 1
+	_start_move(MOVES[pick], DELAY[row][pick], TILT[row][pick])
 
-func _process_advance_hop(delta: float, dir: Vector3) -> void:
-	var spd := hop_speed * _get_phase_speed_mult()
+func _start_move(move: MoveState, delay: float, tilt: float) -> void:
+	current_move = move
+	has_jumped = false
+	hops_remaining = boss_phase + 2
+	shots_remaining = boss_phase
+	phase_timer = delay * _get_phase_cooldown_mult()
+	_windup_tilt(tilt, move == MoveState.LIBERTY_VOLLEY or move == MoveState.MONOLITH_SLAM)
+
+func _rest(seconds: float) -> void:
+	phase_timer = seconds * _get_phase_cooldown_mult()
+	current_move = MoveState.IDLE
+
+func _process_liberty_volley(delta: float, dir: Vector3) -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+	phase_timer -= delta
+	if phase_timer > 0.0:
+		return
+
+	_fire_liberty_orb(dir)
+	shots_remaining -= 1
+	if shots_remaining > 0:
+		phase_timer = 0.38 * _get_phase_cooldown_mult()
+		_windup_tilt(-0.18)
+	else:
+		_rest(0.85)
+
+func _fire_liberty_orb(fallback_dir: Vector3) -> void:
+	if get_parent() == null:
+		return
+
+	var forward := -global_basis.z
+	forward.y = 0.0
+	forward = forward.normalized() if forward.length_squared() > 0.001 else fallback_dir
+	var spawn_pos := global_position + Vector3.UP * projectile_spawn_height + forward * 1.4
+
+	var aim_dir := forward
+	if is_instance_valid(target):
+		var to_cory := target.global_position + Vector3.UP * 1.1 - spawn_pos
+		if to_cory.length_squared() > 0.001:
+			aim_dir = to_cory.normalized()
+
+	var orb := LibertyProjectile.new()
+	orb.boss = self
+	orb.cory = target
+	orb.direction = aim_dir
+	orb.speed = projectile_speed * _get_phase_speed_mult()
+	orb.return_speed = parry_return_speed
+	orb.damage = projectile_damage
+	orb.return_damage = parry_return_damage
+	orb.hit_radius = projectile_radius
+	orb.parry_radius = parry_radius
+	orb.normal_color = projectile_color
+	orb.parried_color = parried_color
+	get_parent().add_child(orb)
+	orb.global_position = spawn_pos
+
+	_windup_tilt(0.22)
+	_emit_particle_ring(10, 8.0)
+	_play_sfx(sfx_shoot)
+
+# Shared by the hop, triple pound and slam
+func _process_jump(delta: float, dir: Vector3, speed_scale: float, jump_scale: float, follow: float, steer: float, sound: String, tilt: float) -> void:
+	var spd := hop_speed * speed_scale * _get_phase_speed_mult()
 	if not has_jumped:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		phase_timer -= delta
-
 		if phase_timer <= 0.0 and is_on_floor():
-			velocity.y = jump_force
-			velocity.x = dir.x * spd
-			velocity.z = dir.z * spd
+			velocity = Vector3(dir.x * spd, jump_force * jump_scale, dir.z * spd)
 			has_jumped = true
-			_windup_tilt(0.15)
-	else:
-		velocity.x = lerp(velocity.x, dir.x * spd, 3.0 * delta)
-		velocity.z = lerp(velocity.z, dir.z * spd, 3.0 * delta)
+			_play_sfx(sound)
+			_windup_tilt(tilt)
+		return
 
-		if is_on_floor() and not was_on_floor:
+	velocity.x = lerpf(velocity.x, dir.x * spd * follow, steer * delta)
+	velocity.z = lerpf(velocity.z, dir.z * spd * follow, steer * delta)
+	if is_on_floor() and not was_on_floor:
+		_land()
+
+func _land() -> void:
+	match current_move:
+		MoveState.ADVANCE_HOP:
 			_do_stomp(stomp_radius, stomp_damage)
 			_emit_particle_ring(12 + boss_phase * 4, 9.0 + boss_phase * 2.0)
-			phase_timer = 0.55 * _get_phase_cooldown_mult()
-			current_move = MoveState.IDLE
-
-func _process_triple_pound(delta: float, dir: Vector3) -> void:
-	var spd := hop_speed * 1.2 * _get_phase_speed_mult()
-	if not has_jumped:
-		velocity.x = 0.0
-		velocity.z = 0.0
-		phase_timer -= delta
-
-		if phase_timer <= 0.0 and is_on_floor():
-			velocity.y = jump_force * 0.72
-			velocity.x = dir.x * spd
-			velocity.z = dir.z * spd
-			has_jumped = true
-			_windup_tilt(0.2)
-	else:
-		velocity.x = lerp(velocity.x, dir.x * spd * 0.9, 4.0 * delta)
-		velocity.z = lerp(velocity.z, dir.z * spd * 0.9, 4.0 * delta)
-
-		if is_on_floor() and not was_on_floor:
+			_rest(0.55)
+		MoveState.TRIPLE_POUND:
 			_do_stomp(stomp_radius * 0.85, int(stomp_damage * 0.75))
 			_emit_particle_ring(10 + boss_phase * 3, 8.0 + boss_phase * 1.5)
 			hops_remaining -= 1
@@ -313,52 +325,35 @@ func _process_triple_pound(delta: float, dir: Vector3) -> void:
 				has_jumped = false
 				phase_timer = 0.12 * _get_phase_cooldown_mult()
 			else:
-				phase_timer = 0.9 * _get_phase_cooldown_mult()
-				current_move = MoveState.IDLE
-
-func _process_monolith_slam(delta: float, dir: Vector3) -> void:
-	var spd := hop_speed * 1.15 * _get_phase_speed_mult()
-	if not has_jumped:
-		velocity.x = 0.0
-		velocity.z = 0.0
-		phase_timer -= delta
-
-		if phase_timer <= 0.0 and is_on_floor():
-			velocity.y = jump_force * 1.65
-			velocity.x = dir.x * spd
-			velocity.z = dir.z * spd
-			has_jumped = true
-			_windup_tilt(0.25)
-	else:
-		velocity.x = lerp(velocity.x, dir.x * spd * 0.85, 3.5 * delta)
-		velocity.z = lerp(velocity.z, dir.z * spd * 0.85, 3.5 * delta)
-
-		if is_on_floor() and not was_on_floor:
-			_do_stomp(stomp_radius * (1.7 + 0.15 * (boss_phase - 1)), int(stomp_damage * 1.8))
+				_rest(0.9)
+		MoveState.MONOLITH_SLAM:
+			_do_stomp(stomp_radius * (1.7 + 0.15 * (boss_phase - 1)), int(stomp_damage * 1.8), true)
 			_emit_particle_ring(22 + boss_phase * 6, 14.0 + boss_phase * 2.5)
-			phase_timer = 1.2 * _get_phase_cooldown_mult()
-			current_move = MoveState.IDLE
-
-# --- PARTICLE BURSTS & VISUAL HIT CUES ---
+			_rest(1.2)
 
 func _emit_particle_ring(amount: int, radial_speed: float) -> void:
 	var emitter := burst_particles if burst_particles != null else stomp_particles
 	if emitter == null:
 		return
-	emitter.amount = max(amount, 8)
+	emitter.amount = maxi(amount, 8)
 	emitter.initial_velocity_min = radial_speed * 0.75
 	emitter.initial_velocity_max = radial_speed * 1.25
 	emitter.emitting = false
 	emitter.emitting = true
 
-func _windup_tilt(pitch_angle: float) -> void:
+func _windup_tilt(pitch_angle: float, heavy := false) -> void:
+	if heavy:
+		_play_sfx(sfx_windup)
 	if mesh == null:
 		return
 	var tween := create_tween()
 	tween.tween_property(mesh, "rotation:x", pitch_angle, 0.12)
 	tween.tween_property(mesh, "rotation:x", 0.0, 0.2)
 
-func _do_stomp(radius: float, damage: int) -> void:
+func _do_stomp(radius: float, damage: int, heavy := false) -> void:
+	_play_sfx(sfx_light_land)
+	_play_grabbag(sfx_heavy_land, 3 if heavy else 2)
+
 	if mesh != null:
 		mesh.rotation.x = 0.0
 		var tween := create_tween()
@@ -372,30 +367,26 @@ func _do_stomp(radius: float, damage: int) -> void:
 		stomp_particles.emitting = true
 
 	if radius > 0.0 and is_instance_valid(target):
-		var dist := global_position.distance_to(target.global_position)
-		if dist <= radius and target.has_method("takehit"):
+		var offset := global_position - target.global_position
+		offset.y = 0.0
+		if offset.length() <= radius and target.has_method("takehit"):
 			target.takehit(damage, global_position)
 
 func _play_hit_feedback(amount: int, source: Vector3) -> void:
 	if mesh != null:
-		if mesh.material_override == null and mesh.get_active_material(0) != null:
-			mesh.material_override = mesh.get_active_material(0).duplicate()
 		var mat := mesh.material_override as StandardMaterial3D
 		if mat != null:
 			mat.albedo_color = Color.WHITE
 			mat.emission_enabled = true
 			mat.emission = Color(1.0, 0.92, 0.75)
 			mat.emission_energy_multiplier = 2.5
-			var flash_tween := create_tween().set_parallel(true)
-			flash_tween.tween_property(mat, "albedo_color", basecolor, 0.18)
-			flash_tween.tween_property(mat, "emission_energy_multiplier", 0.0, 0.18)
+			var flash := create_tween().set_parallel(true)
+			flash.tween_property(mat, "albedo_color", basecolor, 0.18)
+			flash.tween_property(mat, "emission_energy_multiplier", 0.0, 0.18)
 
-		var hit_dir := (global_position - source)
+		var hit_dir := global_position - source
 		hit_dir.y = 0.0
-		if hit_dir.length_squared() > 0.001:
-			hit_dir = hit_dir.normalized()
-		else:
-			hit_dir = Vector3.RIGHT
+		hit_dir = hit_dir.normalized() if hit_dir.length_squared() > 0.001 else Vector3.RIGHT
 		var jolt := hit_dir * 0.24
 		var shake := create_tween()
 		shake.tween_property(mesh, "position", base_mesh_pos + jolt, 0.035)
@@ -403,28 +394,32 @@ func _play_hit_feedback(amount: int, source: Vector3) -> void:
 		shake.tween_property(mesh, "position", base_mesh_pos + jolt * 0.3, 0.04)
 		shake.tween_property(mesh, "position", base_mesh_pos, 0.05)
 
-	var spark_emitter := hit_particles if hit_particles != null else stomp_particles
-	if spark_emitter != null:
+	var sparks := hit_particles if hit_particles != null else stomp_particles
+	if sparks != null:
 		var contact := global_position.lerp(source, 0.55)
 		contact.y = source.y + 1.0
-		spark_emitter.global_position = contact
-		spark_emitter.emitting = false
-		spark_emitter.emitting = true
+		sparks.global_position = contact
+		sparks.emitting = false
+		sparks.emitting = true
 
-	var popup := Label3D.new()
-	popup.text = "-%d" % amount
-	popup.font_size = 72
-	popup.outline_size = 14
-	popup.modulate = Color(1.0, 0.9, 0.25)
-	popup.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	popup.no_depth_test = true
-	get_parent().add_child(popup)
 	var start_pos := global_position.lerp(source, 0.45) + Vector3(0.0, 2.2, 0.0)
-	popup.global_position = start_pos
-	var pop_tween := popup.create_tween().set_parallel(true)
-	pop_tween.tween_property(popup, "global_position", start_pos + Vector3(0.0, 1.8, 0.0), 0.55)
-	pop_tween.tween_property(popup, "modulate:a", 0.0, 0.55)
-	pop_tween.chain().tween_callback(popup.queue_free)
+	_popup(get_parent(), "-%d" % amount, 72, Color(1.0, 0.9, 0.25), start_pos, 1.8)
+
+# Floating text, used for damage numbers and PARRY!
+static func _popup(holder: Node, text: String, size: int, color: Color, start: Vector3, rise: float) -> void:
+	var label := Label3D.new()
+	label.text = text
+	label.font_size = size
+	label.outline_size = 14
+	label.modulate = color
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	holder.add_child(label)
+	label.global_position = start
+	var tw := label.create_tween().set_parallel(true)
+	tw.tween_property(label, "global_position", start + Vector3.UP * rise, 0.55)
+	tw.tween_property(label, "modulate:a", 0.0, 0.55)
+	tw.chain().tween_callback(label.queue_free)
 
 func _check_phase_transition() -> void:
 	var ratio := float(hp) / float(max_hp)
@@ -437,51 +432,170 @@ func _check_phase_transition() -> void:
 	if next_phase > boss_phase:
 		boss_phase = next_phase
 		boss_phase_changed.emit(boss_phase)
-		_do_stomp(stomp_radius * 1.4, int(stomp_damage * 0.8))
+		_do_stomp(stomp_radius * 1.4, int(stomp_damage * 0.8), true)
 		_emit_particle_ring(28, 15.0)
 		has_jumped = false
 		current_move = MoveState.IDLE
 		phase_timer = 0.7
+		_play_sfx(sfx_phase_roar)
 
-		if _has_honker():
-			honker.grabbag("bonk", 3)
+func _play_sfx(cue: String) -> void:
+	if cue != "":
+		honker.toot(cue)
 
-func _update_health_ui() -> void:
-	var clamped_hp := maxi(hp, 0)
-	if hplabel != null:
-		hplabel.text = "hp %d / %d (P%d)" % [clamped_hp, max_hp, boss_phase]
-	if _health_bar != null:
-		_health_bar.max_value = max_hp
-		_health_bar.value = clamped_hp
-	boss_hp_changed.emit(clamped_hp, max_hp)
+func _play_grabbag(cue: String, count: int) -> void:
+	if cue != "":
+		honker.grabbag(cue, count)
 
-func _has_honker() -> bool:
-	return Engine.has_singleton("honker") or has_node("/root/honker")
-
-func takehit(amount: int, source: Vector3) -> void:
-	if not fight_started:
+func takehit(amount: int, source: Vector3, bypass_cooldown := false) -> void:
+	if not fight_started or hp <= 0:
 		return
+	if not bypass_cooldown:
+		if _invuln_timer > 0.0:
+			return
+		_invuln_timer = hit_cooldown
 
-	hp -= amount
-	_update_health_ui()
-	_play_hit_feedback(amount, source)
-
-	if _has_honker():
-		honker.grabbag("bonk", 3)
+	var final_damage := maxi(1, roundi(amount * damage_multiplier))
+	hp -= final_damage
+	boss_hp_changed.emit(maxi(hp, 0), max_hp)
+	_play_hit_feedback(final_damage, source)
+	_play_grabbag(sfx_hit, 3)
 
 	var push := global_position - source
 	push.y = 0.0
 	if push.length_squared() > 0.0001 and not is_on_floor():
-		knockback = push.normalized() * knockback_force
+		knockback = push.normalized() * (knockback_force * (1.0 - armor_knockback_resistance))
 
 	if hp <= 0:
-		if not is_queued_for_deletion():
-			boss_defeated.emit()
-			if _boss_hud != null:
-				_boss_hud.visible = false
-			if _has_honker():
-				honker.toot("victory")
-			queue_free()
+		# stay in the scene, just stop fighting
+		fight_started = false
+		current_move = MoveState.IDLE
+		knockback = Vector3.ZERO
+		remove_from_group("evildude")
+		boss_defeated.emit()
+		_play_sfx(sfx_defeat)
 		return
 
 	_check_phase_transition()
+
+
+# ==============================================================================
+# PARRIABLE PROJECTILE (deflected only by Cory's medal)
+# ==============================================================================
+class LibertyProjectile extends Node3D:
+	var boss: Node3D
+	var cory: Node3D
+	var direction := Vector3.FORWARD
+	var speed := 15.0
+	var return_speed := 30.0
+	var damage := 12
+	var return_damage := 28
+	var hit_radius := 0.65
+	var parry_radius := 3.6
+	var normal_color := Color(0.25, 0.75, 1.0)
+	var parried_color := Color(1.0, 0.85, 0.15)
+
+	var is_parried := false
+	var lifetime := 6.0
+	var _mesh_inst: MeshInstance3D
+	var _mat: StandardMaterial3D
+	var _light: OmniLight3D
+	var _parry_window := 0.0
+	var _was_pressing_medal := false
+
+	func _ready() -> void:
+		_mesh_inst = MeshInstance3D.new()
+		var sphere := SphereMesh.new()
+		sphere.radius = hit_radius
+		sphere.height = hit_radius * 2.0
+		_mesh_inst.mesh = sphere
+
+		_mat = StandardMaterial3D.new()
+		_mat.albedo_color = normal_color
+		_mat.emission_enabled = true
+		_mat.emission = normal_color
+		_mat.emission_energy_multiplier = 2.8
+		_mesh_inst.material_override = _mat
+		add_child(_mesh_inst)
+
+		_light = OmniLight3D.new()
+		_light.light_color = normal_color
+		_light.light_energy = 2.2
+		_light.omni_range = 4.5
+		add_child(_light)
+
+	func _physics_process(delta: float) -> void:
+		lifetime -= delta
+		# Orbs vanish when the fight ends, win or lose
+		if lifetime <= 0.0 or not is_instance_valid(boss) or not boss.fight_started:
+			queue_free()
+			return
+
+		if is_parried:
+			direction = (boss.global_position + Vector3.UP * 2.6 - global_position).normalized()
+		elif is_instance_valid(cory):
+			var desired := (cory.global_position + Vector3.UP * 1.1 - global_position).normalized()
+			direction = direction.lerp(desired, 1.35 * delta).normalized()
+
+		global_position += direction * speed * delta
+		_mesh_inst.rotate_y(6.0 * delta)
+		_mesh_inst.rotate_x(4.0 * delta)
+
+		if is_parried:
+			_check_boss_impact()
+		elif not _check_cory_medal_parry(delta):
+			_check_cory_impact()
+
+	func _check_cory_medal_parry(delta: float) -> bool:
+		if not is_instance_valid(cory) or not ("whippy" in cory) or cory.whippy == null:
+			_parry_window = 0.0
+			_was_pressing_medal = false
+			return false
+
+		_parry_window = maxf(0.0, _parry_window - delta)
+
+		# Physical keys, to match how cory.gd reads input
+		var pressing := Input.is_physical_key_pressed(KEY_G) or Input.is_physical_key_pressed(KEY_H)
+		if pressing and not _was_pressing_medal:
+			_parry_window = 0.35
+		_was_pressing_medal = pressing
+
+		if ("swinging" in cory.whippy and bool(cory.whippy.swinging)) or ("active" in cory.whippy and bool(cory.whippy.active)):
+			_parry_window = maxf(_parry_window, 0.25)
+
+		if _parry_window <= 0.0 or global_position.distance_to(cory.global_position + Vector3.UP * 1.1) > parry_radius:
+			return false
+		_trigger_parry()
+		return true
+
+	func _trigger_parry() -> void:
+		is_parried = true
+		speed = return_speed
+		lifetime = 4.0
+		_mat.albedo_color = parried_color
+		_mat.emission = parried_color
+		_mat.emission_energy_multiplier = 4.5
+		_light.light_color = parried_color
+		_light.light_energy = 4.0
+		_mesh_inst.scale = Vector3.ONE * 1.45
+
+		if is_instance_valid(cory) and "bailout" in cory:
+			cory.bailout = true
+		boss._play_grabbag(boss.sfx_parry, 4)
+		boss._popup(get_parent(), "PARRY!", 84, parried_color, global_position + Vector3.UP * 0.8, 1.6)
+
+	func _check_cory_impact() -> void:
+		if not is_instance_valid(cory):
+			return
+		if global_position.distance_to(cory.global_position + Vector3.UP) <= hit_radius + 0.65:
+			if cory.has_method("takehit"):
+				cory.takehit(damage, global_position)
+			queue_free()
+
+	func _check_boss_impact() -> void:
+		var offset := global_position - boss.global_position
+		var y_gap := absf(offset.y)
+		offset.y = 0.0
+		if offset.length() <= hit_radius + 2.4 and y_gap <= 6.5:
+			boss.takehit(return_damage, global_position, true)
+			queue_free()

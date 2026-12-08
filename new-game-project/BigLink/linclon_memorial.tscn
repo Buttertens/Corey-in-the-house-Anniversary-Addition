@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://p8gum6mciqsc" path="res://BigLink/linclon_memorial.gd" id="1_0ugj1"]
 [ext_resource type="PackedScene" uid="uid://ddph62rfkq51t" path="res://BigLink/greek_structure.glb" id="1_ipst7"]
 [ext_resource type="Script" uid="uid://3qyvau6njh34" path="res://linclon.gd" id="2_hk2in"]
+[ext_resource type="AudioStream" uid="uid://ctcy2dngsbfl3" path="res://BigLink/Union Dixie Trap Remix.wav" id="2_kijng"]
+[ext_resource type="AudioStream" uid="uid://d337d777o0s1c" path="res://BigLink/Battle Cry Of Freedom (REMIX Prod.Barrxn)  UNION GANG.wav" id="3_ebhkl"]
 [ext_resource type="Material" uid="uid://dr64kyb6n7nh4" path="res://Textures/Linclon.tres" id="3_sugk0"]
+[ext_resource type="AudioStream" uid="uid://3x3v71hwo1xb" path="res://BigLink/When Johnny comes marching home Matzzz Remix.wav" id="4_5ghna"]
 [ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="4_pgswl"]
 [ext_resource type="PackedScene" path="res://cory.tscn" id="5_0ugj1"]
+[ext_resource type="Script" uid="uid://co36rvacc83fh" path="res://yroc.gd" id="6_742kr"]
 [ext_resource type="Shader" uid="uid://88u4252deep7" path="res://postfx.gdshader" id="6_pgswl"]
 [ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="7_0ugj1"]
 [ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="8_742kr"]
@@ -65,10 +69,13 @@ shader_parameter/halo = 0.1
 
 [node name="LinclonMemorial" type="Node3D" unique_id=439498112]
 script = ExtResource("1_0ugj1")
+phase_music = Array[AudioStream]([ExtResource("2_kijng"), ExtResource("3_ebhkl"), ExtResource("4_5ghna")])
 
 [node name="linclon" type="CharacterBody3D" parent="." unique_id=2004643642 node_paths=PackedStringArray("target") groups=["evildude"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 12.0677595, -56.373962)
 script = ExtResource("2_hk2in")
+body_radius_bonus = 10.0
+vertical_hit_tolerance = 10.0
 target = NodePath("../cory")
 
 [node name="mesh" type="MeshInstance3D" parent="linclon" unique_id=274055991]
@@ -89,7 +96,7 @@ text = "hp 100"
 font_size = 64
 
 [node name="BurstParticles3D" type="CPUParticles3D" parent="linclon" unique_id=720932013]
-transform = Transform3D(1, 0, 0, 0, -0.9998729, 0.015944194, 0, -0.015944194, -0.9998729, -0.17312813, -8.402918, 0.48266983)
+transform = Transform3D(1, 0, 0, 0, -0.9998729, 0.015944194, 0, -0.015944194, -0.9998729, -0.17312813, -12.422428, 0.48266983)
 emitting = false
 amount = 253
 lifetime = 0.5
@@ -110,7 +117,7 @@ scale_amount_max = 0.5
 scale_amount_curve = SubResource("Curve_ebhkl")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="linclon" unique_id=1100759059]
-transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0.47691345, -10.387439, -1.308094)
+transform = Transform3D(1, 0, 0, 0, 0.00797235, 0.99996823, 0, -0.99996823, 0.00797235, 0.47691345, -13.077773, -1.308094)
 emitting = false
 amount = 253
 lifetime = 0.5
@@ -132,6 +139,7 @@ scale_amount_curve = SubResource("Curve_ebhkl")
 
 [node name="cory" parent="." unique_id=1500109692 instance=ExtResource("5_0ugj1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.329288, -4.047011, -40.38766)
+script = ExtResource("6_742kr")
 
 [node name="camera" type="Camera3D" parent="." unique_id=780750840]
 transform = Transform3D(1, 0, 0, 0, 0.86838126, 0.49589714, 0, -0.49589714, 0.86838126, 12.02031, 13.559995, -27.947323)
@@ -199,11 +207,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.00791, 26.469727, -55.186
 shape = SubResource("BoxShape3D_1tsv1")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1770445678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -31.759706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -34.05204)
 shape = SubResource("BoxShape3D_xojoc")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=73104170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -66.55583)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4316406, 20.87262, -64.01289)
 shape = SubResource("BoxShape3D_xojoc")
 
 [node name="worldenv" type="WorldEnvironment" parent="." unique_id=1341021150]

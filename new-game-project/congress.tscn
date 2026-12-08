@@ -1,19 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bglgy2ir4mtfh"]
 
-[ext_resource type="FontFile" path="res://chickenscratch.ttf" id="99_scratch"]
-[ext_resource type="Script" path="res://congress.gd" id="1_6ijua"]
-[ext_resource type="Shader" path="res://carpet.gdshader" id="2_lxrnb"]
-[ext_resource type="Shader" path="res://laylight.gdshader" id="3_ndx0m"]
-[ext_resource type="Texture2D" path="res://ceilingbirb.png" id="4_x1dmr"]
-[ext_resource type="Shader" path="res://flag.gdshader" id="5_3m7af"]
-[ext_resource type="PackedScene" path="res://fancystick.glb" id="6_icddj"]
-[ext_resource type="Texture2D" path="res://washington.jpg" id="7_m7dmh"]
-[ext_resource type="Texture2D" path="res://lafayette.jpg" id="8_0bkuh"]
+[ext_resource type="Script" uid="uid://d00u2rfr3vos5" path="res://congress.gd" id="1_6ijua"]
+[ext_resource type="Shader" uid="uid://bqstypyseeifh" path="res://carpet.gdshader" id="2_lxrnb"]
+[ext_resource type="Shader" uid="uid://b5t76ituuh1f3" path="res://laylight.gdshader" id="3_ndx0m"]
+[ext_resource type="Texture2D" uid="uid://ivakn76ypjk2" path="res://ceilingbirb.png" id="4_x1dmr"]
+[ext_resource type="Shader" uid="uid://bgsex2lchnhnc" path="res://flag.gdshader" id="5_3m7af"]
+[ext_resource type="PackedScene" uid="uid://c7v4qrqsmugf0" path="res://fancystick.glb" id="6_icddj"]
+[ext_resource type="Texture2D" uid="uid://dl7nw8n4qrnui" path="res://washington.jpg" id="7_m7dmh"]
+[ext_resource type="Texture2D" uid="uid://w0rd3vfm7tmn" path="res://lafayette.jpg" id="8_0bkuh"]
 [ext_resource type="PackedScene" path="res://cory.tscn" id="9_3dxtq"]
-[ext_resource type="Script" path="res://cory.gd" id="10_xl447"]
-[ext_resource type="Script" path="res://snoopable.gd" id="11_lg185"]
-[ext_resource type="Shader" path="res://postfx.gdshader" id="12_pxwi4"]
-[ext_resource type="Script" path="res://scribblebox.gd" id="13_fyww5"]
+[ext_resource type="Script" uid="uid://crn6aa1fdfnpr" path="res://snoopable.gd" id="11_lg185"]
+[ext_resource type="Shader" uid="uid://88u4252deep7" path="res://postfx.gdshader" id="12_pxwi4"]
+[ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="13_fyww5"]
+[ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="99_scratch"]
 
 [sub_resource type="Environment" id="Environment_d2ng6"]
 background_mode = 1
@@ -301,7 +300,6 @@ shader_parameter/aberration = 0.008
 shader_parameter/vignette = 0.45
 shader_parameter/grain = 0.07
 shader_parameter/halo = 0.1
-
 
 [node name="congress" type="Node3D" unique_id=1185346196]
 script = ExtResource("1_6ijua")
@@ -1096,7 +1094,7 @@ material = SubResource("StandardMaterial3D_3sb26")
 [node name="mace" type="Node3D" parent="." unique_id=448834998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 0, -10.9)
 
-[node name="fancystick" type="Node3D" parent="mace" unique_id=455021386 instance=ExtResource("6_icddj")]
+[node name="fancystick" parent="mace" unique_id=455021386 instance=ExtResource("6_icddj")]
 transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 1.833, 0)
 
 [node name="bump" type="StaticBody3D" parent="mace" unique_id=1931029522]
@@ -3186,9 +3184,8 @@ shape = SubResource("BoxShape3D_clt5q")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 13.1)
 shape = SubResource("BoxShape3D_77xtn")
 
-[node name="cory" type="CharacterBody3D" parent="." unique_id=318777326 groups=["player"] instance=ExtResource("9_3dxtq")]
+[node name="cory" parent="." unique_id=318777326 instance=ExtResource("9_3dxtq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
-script = ExtResource("10_xl447")
 
 [node name="snoopables" type="Node3D" parent="." unique_id=272644482]
 
@@ -3948,6 +3945,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="flash" type="CanvasLayer" parent="." unique_id=1085068808]
 layer = 10
@@ -3969,9 +3967,9 @@ anchor_left = 0.1
 anchor_top = 0.08
 anchor_right = 0.6
 anchor_bottom = 0.38
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("99_scratch")
 theme_override_font_sizes/font_size = 34
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Corey"
 
 [node name="words" type="Label" parent="flash/dreambox" unique_id=2012581906]
@@ -3980,9 +3978,9 @@ anchor_left = 0.1
 anchor_top = 0.4
 anchor_right = 0.9
 anchor_bottom = 0.94
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("99_scratch")
 theme_override_font_sizes/font_size = 30
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 autowrap_mode = 3
 visible_characters = 0
 visible_characters_behavior = 1
