@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://chickenscratch.ttf" id="99_scratch"]
+[ext_resource type="PackedScene" path="res://trippie.tscn" id="1_trippie"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky"]
+sky_top_color = Color(0.1, 0.08, 0.2, 1)
+sky_horizon_color = Color(0.5, 0.35, 0.5, 1)
+ground_bottom_color = Color(0.1, 0.08, 0.15, 1)
+ground_horizon_color = Color(0.5, 0.35, 0.5, 1)
+
+[sub_resource type="Sky" id="skybox"]
+sky_material = SubResource("sky")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("skybox")
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.82, 0.95, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="floorpaint"]
+albedo_color = Color(0.2, 0.17, 0.26, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="floormesh"]
+material = SubResource("floorpaint")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="floorshape"]
+size = Vector3(40, 1, 40)
+
+[node name="trippiestage" type="Node3D"]
+
+[node name="world" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.287, 0.41, 0, 0.819, 0.574, -0.5, -0.497, 0.71, 0, 8, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.0
+shadow_enabled = true
+
+[node name="floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="mesh" type="MeshInstance3D" parent="floor"]
+mesh = SubResource("floormesh")
+
+[node name="shape" type="CollisionShape3D" parent="floor"]
+shape = SubResource("floorshape")
+
+[node name="trippie" parent="." instance=ExtResource("1_trippie")]
+
+[node name="camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 3.4, 8)
+current = true
+fov = 45.0
+
+[node name="text" type="CanvasLayer" parent="."]
+
+[node name="keys" type="Label" parent="text"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = ExtResource("99_scratch")
+text = "WASD move   G kick   L lie down / get up
+1 wave   2 perform   3 strut"

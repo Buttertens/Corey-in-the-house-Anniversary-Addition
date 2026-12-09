@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dr64kyb6n7nh4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2773l"]
+noise_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fwyy2"]
+noise = SubResource("FastNoiseLite_2773l")
+seamless = true
+
+[resource]
+albedo_color = Color(0.82367945, 0.74380773, 0.64941394, 1)
+albedo_texture = SubResource("NoiseTexture2D_fwyy2")

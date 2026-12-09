@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://06ofeyylnxet"]
+
+[ext_resource type="ArrayMesh" uid="uid://denmeyxxhtaxl" path="res://Models/BigLincon.obj" id="1_qjcs6"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wsw3x"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0ylfp"]
+noise = SubResource("FastNoiseLite_wsw3x")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sdd8w"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iod31"]
+noise = SubResource("FastNoiseLite_sdd8w")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_veywo"]
+albedo_color = Color(0.84810686, 0.81202286, 0.7685725, 1)
+albedo_texture = SubResource("NoiseTexture2D_0ylfp")
+roughness_texture = SubResource("NoiseTexture2D_iod31")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ojmm8"]
+size = Vector3(6.4711304, 13.254272, 5.9885254)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1291735305]
+
+[node name="BigLincon" type="MeshInstance3D" parent="." unique_id=591314892]
+mesh = ExtResource("1_qjcs6")
+surface_material_override/0 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/1 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/2 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/3 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/4 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/5 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/6 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/7 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/8 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/9 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/10 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/11 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/12 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/13 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/14 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/15 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/16 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/17 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/18 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/19 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/20 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/21 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/22 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/23 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/24 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/25 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/26 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/27 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/28 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/29 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/30 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/31 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/32 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/33 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/34 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/35 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/36 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/37 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/38 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/39 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/40 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/41 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/42 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/43 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/44 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/45 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/46 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/47 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/48 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/49 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/50 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/51 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/52 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/53 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/54 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/55 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/56 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/57 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/58 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/59 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/60 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/61 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/62 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/63 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/64 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/65 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/66 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/67 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/68 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/69 = SubResource("StandardMaterial3D_veywo")
+surface_material_override/70 = SubResource("StandardMaterial3D_veywo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1162548660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2165222, -4.289612, 0.17468262)
+shape = SubResource("BoxShape3D_ojmm8")

@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu.gd" id="1_menu"]
+[ext_resource type="Shader" path="res://curtain.gdshader" id="2_curtain"]
+[ext_resource type="Texture2D" path="res://menuart.png" id="3_art"]
+[ext_resource type="Script" path="res://clock.gd" id="4_clock"]
+[ext_resource type="Script" path="res://healthbar.gd" id="5_health"]
+[ext_resource type="Script" path="res://gizmos.gd" id="6_gizmos"]
+[ext_resource type="Texture2D" path="res://medalpic.png" id="7_medal"]
+[ext_resource type="Texture2D" path="res://uzipic.png" id="8_uzi"]
+
+[sub_resource type="ShaderMaterial" id="curtainmat"]
+shader = ExtResource("2_curtain")
+
+[sub_resource type="AtlasTexture" id="dollarart"]
+atlas = ExtResource("3_art")
+region = Rect2(1757, 785, 96, 143)
+
+[node name="menu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_menu")
+
+[node name="screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="curtain" type="ColorRect" parent="screen"]
+material = SubResource("curtainmat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="frame" type="AspectRatioContainer" parent="screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 2.048
+
+[node name="art" type="Control" parent="screen/frame"]
+layout_mode = 2
+
+[node name="picture" type="TextureRect" parent="screen/frame/art"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_art")
+expand_mode = 1
+
+[node name="itemcover" type="ColorRect" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.205
+anchor_top = 0.838
+anchor_right = 0.325
+anchor_bottom = 1.0
+
+[node name="dollarcover" type="ColorRect" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.855
+anchor_top = 0.78
+anchor_right = 0.908
+anchor_bottom = 0.934
+
+[node name="dollar" type="TextureRect" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.858
+anchor_top = 0.785
+anchor_right = 0.905
+anchor_bottom = 0.928
+texture = SubResource("dollarart")
+expand_mode = 1
+
+[node name="clock" type="Control" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.862
+anchor_top = 0.07
+anchor_right = 0.95
+anchor_bottom = 0.255
+script = ExtResource("4_clock")
+
+[node name="healthbar" type="Control" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.855
+anchor_top = 0.425
+anchor_right = 0.968
+anchor_bottom = 0.518
+script = ExtResource("5_health")
+
+[node name="gizmos" type="Control" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.12
+anchor_right = 0.84
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_gizmos")
+
+[node name="medal" type="TextureRect" parent="screen/frame/art"]
+layout_mode = 1
+anchor_left = 0.2
+anchor_top = 0.83
+anchor_right = 0.31
+anchor_bottom = 1.015
+mouse_filter = 2
+texture = ExtResource("7_medal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="uzi" type="TextureRect" parent="screen/frame/art"]
+visible = false
+layout_mode = 1
+anchor_left = 0.61
+anchor_top = 0.775
+anchor_right = 0.745
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("8_uzi")
+expand_mode = 1
+stretch_mode = 5

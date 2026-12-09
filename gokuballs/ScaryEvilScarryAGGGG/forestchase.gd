@@ -5,10 +5,16 @@ extends Node3D
 @export var chase_corey_model: PackedScene
 @export_file("*.tscn") var next_scene := ""
 
+@export_group("Music")
+@export var pre_chase_song: AudioStream
+@export var chase_song: AudioStream
+@export var post_chase_song: AudioStream
+@export var song_fade_time := 0.5
+
 @export_group("Dialogue")
 ## Format is Speaker|Line
 @export var lines: PackedStringArray = [
-	"???|Come on bon, we need tea get out of the forest",
+	"Graggle|Come on bon, we need tea get out of the forest",
 	"Corey (Mockingly™)|Heh, I ain't afraid of no forest",
 	"Slimer|But ru you afraid of no ghost",
 	"Graggle|Oh no boo, the ghost of the forest corset has found us bust",
@@ -71,6 +77,8 @@ var start_spot := Vector3.ZERO
 @onready var words: Label = $UI/talkbox/words
 @onready var curtain: ColorRect = $UI/Curtain
 @onready var glassy: Node3D = $Cabin/Glass
+@onready var music_player: AudioStreamPlayer = $MusicPlayer
+var song_tween: Tween
 var state := "roam"
 var clackity: Tween
 var skipnow := false
@@ -85,6 +93,7 @@ var swapped := false
 var hazards: Array[Dictionary] = []
 
 func _ready() -> void:
+	play_song(pre_chase_song)
 	start_spot = corey.position
 	course_length = $Cabin.position.z
 	for h in $Obstacles.get_children():
@@ -218,6 +227,7 @@ func swapcorey() -> void:
 		anims[0].play("walk", -1.0, run_anim_speed)
 
 func startrun() -> void:
+	play_song(chase_song)
 	swapcorey()
 	$Graggle.hide()
 	$Bon.hide()
@@ -351,6 +361,7 @@ func slimed() -> void:
 	startrun()
 
 func leap() -> void:
+	play_song(post_chase_song)
 	state = "leap"
 	bubble.hide()
 	letterbox(true)
@@ -399,3 +410,35 @@ func smash() -> void:
 		var fall := shard.create_tween().set_parallel()
 		fall.tween_property(shard, "position", where, randf_range(0.4, 0.8))
 		fall.tween_property(shard, "rotation", Vector3(randf(), randf(), randf()) * TAU, 0.6)
+
+func play_song(stream: AudioStream, fade_time: float = song_fade_time) -> void:
+	if not music_player:
+		return
+	if music_player.stream == stream and music_player.playing:
+		return
+	if song_tween and song_tween.is_running():
+		song_tween.kill()
+	if stream == null:
+		if not music_player.playing or fade_time <= 0.0:
+			music_player.stop()
+			music_player.stream = null
+			return
+		song_tween = create_tween()
+		song_tween.tween_property(music_player, "volume_db", -80.0, fade_time)
+		await song_tween.finished
+		music_player.stop()
+		music_player.stream = null
+		music_player.volume_db = 0.0
+		return
+
+	if music_player.playing and fade_time > 0.0:
+		song_tween = create_tween()
+		song_tween.tween_property(music_player, "volume_db", -80.0, fade_time * 0.5)
+		await song_tween.finished
+
+	music_player.stream = stream
+	music_player.volume_db = -80.0 if fade_time > 0.0 else 0.0
+	music_player.play()
+	if fade_time > 0.0:
+		song_tween = create_tween()
+		song_tween.tween_property(music_player, "volume_db", 0.0, fade_time * 0.5)
