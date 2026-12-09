@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cso35miv4b345"]
+
+[ext_resource type="PackedScene" uid="uid://du0rcujymbk6a" path="res://ScaryEvilScarryAGGGG/ghostbusters_slimer.glb" id="1_id1rw"]
+
+[node name="Sketchfab_Scene" unique_id=268871940 instance=ExtResource("1_id1rw")]

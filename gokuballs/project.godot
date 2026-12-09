@@ -14,6 +14,10 @@ config/name="gokuballs"
 run/main_scene="res://heaven.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://btstexbcx66sq"
+
 [autoload]
 
 honker="*res://honker.gd"
