@@ -116,6 +116,86 @@ emission = Color(1, 0.65, 0.25, 0.35)
 material = SubResource("StandardMaterial3D_qfj7b")
 size = Vector3(2.4, 2.4, 0.05)
 
+[sub_resource type="Animation" id="Animation_q3kim"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.1399729, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_dda4y"]
+resource_name = "slimer"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0.1399729, -0.25, 0, 0.25, 0, 0.07429595, -0.05334325, 0.006297226, 0.23713467, -0.027993994, 0.0058810925, -0.039477363, -0.018205699, 0.038300417, 0.01766293, 0.28950772, -0.06997912, -0.0032302423, 0.16715555, 0.0077159153, 0.3457202, -0.042855427, 0, 0.29047793, 0, -0.014931507, -0.08173271, 0.012186141, 0.085422836, -0.012736329, 0.1399729, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.14245807, -0.05334325, -0.00044748434, 0.23713467, 0.0019892685, -0.028495293, -0.039477363, 0.0043079085, 0.038300417, -0.004179476, -0.19338237, -0.06997912, -0.0070066308, 0.16715555, 0.016736383, -0.014620517, -0.042855427, 0, 0.29047793, 0, 0.038121574, -0.08173271, -0.015759438, 0.085422836, 0.016470956, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.22097823, -0.05334325, -0.0031447026, 0.23713467, 0.013979613, -0.028236864, -0.039477363, 0.030522302, 0.038300417, -0.029612334, -0.13982958, -0.06997912, 0.010868552, 0.16715555, -0.025961155, -0.10274589, -0.042855427, 0, 0.29047793, 0, -0.12566286, -0.08173271, -0.011395225, 0.085422836, 0.011909705, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1arxd"]
+_data = {
+&"RESET": SubResource("Animation_q3kim"),
+&"slimer": SubResource("Animation_dda4y")
+}
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kq7f"]
 albedo_color = Color(0.3, 1, 0.15, 1)
 emission_enabled = true
@@ -498,13 +578,18 @@ fov = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -9)
 
 [node name="slimer" parent="Ghost" unique_id=268871940 instance=ExtResource("3_g10wy")]
-transform = Transform3D(1, 0, 0, 0, 0.9902198, -0.13951628, 0, 0.13951628, 0.9902198, 0, 0.4107623, 0)
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9902198, -0.13951622, 0, 0.13951628, 0.99021935, 0, 0.4107623, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ghost/slimer" unique_id=1816575395]
+libraries/ = SubResource("AnimationLibrary_1arxd")
+autoplay = &"slimer"
+speed_scale = 1.5
 
 [node name="Graggle" type="Node3D" parent="." unique_id=871748836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 9)
 
 [node name="Graggle" parent="Graggle" unique_id=649449661 instance=ExtResource("3_vhd5w")]
-transform = Transform3D(-0.34961948, 0, -0.016316023, 0, 0.35, 0, 0.016316023, 0, -0.34961948, 2.0599704, 0, 1.116951)
+transform = Transform3D(-0.34961948, 0, -0.016316023, 0, 0.35, 0, 0.016316023, 0, -0.34961948, 2.0599704, 0, 9.489143)
 
 [node name="GooTemplate" type="MeshInstance3D" parent="." unique_id=1227328909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 0)
