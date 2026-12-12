@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://juice.gd" id="1_burj"]
-[ext_resource type="PackedScene" path="res://burj.glb" id="2_model"]
+[ext_resource type="Script" uid="uid://rm11uorsxdw8" path="res://juice.gd" id="1_burj"]
+[ext_resource type="PackedScene" uid="uid://gkpsg1nmtcqw" path="res://burj.glb" id="2_model"]
 
 [sub_resource type="CapsuleShape3D" id="burjshape"]
 radius = 0.65

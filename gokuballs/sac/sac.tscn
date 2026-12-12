@@ -1,0 +1,545 @@
+[gd_scene format=3 uid="uid://ibe2xth3dx22"]
+
+[ext_resource type="Texture2D" uid="uid://co7jlrcti8jpf" path="res://sac/art/boomfly.png" id="boomfly"]
+[ext_resource type="PackedScene" path="res://cory.tscn" id="cory"]
+[ext_resource type="Texture2D" uid="uid://cbvqy5cbvy54q" path="res://sac/art/door_closed.png" id="dclosed"]
+[ext_resource type="Texture2D" uid="uid://chria458gca0b" path="res://sac/art/door_open.png" id="dopen"]
+[ext_resource type="Script" uid="uid://c6fmjioeupy27" path="res://sac/sacenemy.gd" id="enemy"]
+[ext_resource type="Texture2D" uid="uid://bi5spcky6w76h" path="res://sac/art/floor.png" id="floortex"]
+[ext_resource type="FontFile" uid="uid://cvmb5kxytlag7" path="res://chickenscratch.ttf" id="font"]
+[ext_resource type="Script" uid="uid://bw1snfb1w0odv" path="res://sac/graggle3d.gd" id="g3d"]
+[ext_resource type="Script" uid="uid://dkq8qv6a01p8g" path="res://sac/sachealth.gd" id="health"]
+[ext_resource type="Texture2D" uid="uid://cymtupq5p560n" path="res://sac/art/hosts.png" id="hosts"]
+[ext_resource type="Texture2D" uid="uid://bn4ytbbydw8vc" path="res://sac/art/isaacbody.png" id="isaacbody"]
+[ext_resource type="Script" uid="uid://8nw6k3sofjxu" path="res://sac/sacisaac.gd" id="isaacgd"]
+[ext_resource type="Texture2D" uid="uid://c8uh47bcmajue" path="res://sac/isaacSprites.png" id="isaactex"]
+[ext_resource type="Texture2D" uid="uid://bmhdaci8pqmdh" path="res://sac/art/isaacthumb.png" id="isaacthumb"]
+[ext_resource type="Texture2D" uid="uid://bvey5seoi27og" path="res://sac/art/key.png" id="key"]
+[ext_resource type="Texture2D" uid="uid://bm2vwuqc8apdy" path="res://sac/madre.png" id="madretex"]
+[ext_resource type="Script" uid="uid://dqa6ht81uhgkr" path="res://sac/sacmom.gd" id="mom"]
+[ext_resource type="Texture2D" uid="uid://ccu37s6pyy3i1" path="res://sac/art/monstro.png" id="monstro"]
+[ext_resource type="Shader" uid="uid://bn53qaxgjfphd" path="res://sac/outline.gdshader" id="outline"]
+[ext_resource type="Shader" uid="uid://88u4252deep7" path="res://postfx.gdshader" id="postfx"]
+[ext_resource type="Script" uid="uid://crbxvctsyyypq" path="res://sac/sacroomdata.gd" id="rdata"]
+[ext_resource type="Script" uid="uid://cqhlenqadibau" path="res://sac/sacroom.gd" id="room"]
+[ext_resource type="Script" uid="uid://bbpngdkvjwsr3" path="res://scribblebox.gd" id="scribble"]
+[ext_resource type="Script" uid="uid://b7yr4mfkpeuok" path="res://sac/sacshadow.gd" id="shadow"]
+[ext_resource type="Texture2D" uid="uid://djvfy6g71b1tb" path="res://sac/art/sprayer.png" id="sprayer"]
+[ext_resource type="Script" uid="uid://cy16yhjg2qaky" path="res://sac/sacsprite.gd" id="sprite"]
+
+[sub_resource type="Gradient" id="Gradient_ch8pr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n8wo2"]
+gradient = SubResource("Gradient_ch8pr")
+
+[sub_resource type="ShaderMaterial" id="outlinemat2"]
+shader = ExtResource("outline")
+shader_parameter/line_color = Color(0.05, 0.02, 0.03, 1)
+shader_parameter/width = 1.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="ShaderMaterial" id="outlinemat1"]
+shader = ExtResource("outline")
+shader_parameter/line_color = Color(0.05, 0.02, 0.03, 1)
+shader_parameter/width = 1.5
+shader_parameter/fade = 1.0
+
+[sub_resource type="Environment" id="env3d"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.7
+
+[sub_resource type="ShaderMaterial" id="postmat"]
+shader = ExtResource("postfx")
+shader_parameter/aberration = 0.0025
+shader_parameter/vignette = 0.45
+shader_parameter/grain = 0.07
+shader_parameter/halo = 0.1
+
+[node name="Sac" type="Node2D" unique_id=5440699]
+script = ExtResource("room")
+flower_color = Color(1, 1, 1, 1)
+door_closed_tex = ExtResource("dclosed")
+door_open_tex = ExtResource("dopen")
+
+[node name="Cam" type="Camera2D" parent="." unique_id=1546856196]
+position = Vector2(576, 324)
+zoom = Vector2(1.5, 1.5)
+
+[node name="Rooms" type="Node2D" parent="." unique_id=883589543]
+
+[node name="Room0" type="Node2D" parent="Rooms" unique_id=535248791]
+script = ExtResource("rdata")
+kind = "calm"
+
+[node name="Wall" type="Sprite2D" parent="Rooms/Room0" unique_id=1830056930]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(536.5, 340.50006)
+scale = Vector2(6.0820313, 939.00006)
+texture = SubResource("GradientTexture1D_n8wo2")
+
+[node name="Floor" type="Sprite2D" parent="Rooms/Room0" unique_id=1857139480]
+texture_filter = 1
+position = Vector2(576, 335)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("floortex")
+
+[node name="Door" type="Sprite2D" parent="Rooms/Room0" unique_id=295006897]
+modulate = Color(1, 0.84313726, 0.6627451, 1)
+self_modulate = Color(0.8980392, 0.79607844, 0.98039216, 1)
+texture_filter = 1
+position = Vector2(576, 140)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("dclosed")
+
+[node name="Entry" type="Marker2D" parent="Rooms/Room0" unique_id=1513304072]
+position = Vector2(576, 440)
+
+[node name="IsaacSpot" type="Marker2D" parent="Rooms/Room0" unique_id=536120682]
+position = Vector2(576, 300)
+
+[node name="Room1" type="Node2D" parent="Rooms" unique_id=482752420]
+script = ExtResource("rdata")
+
+[node name="Wall" type="Sprite2D" parent="Rooms/Room1" unique_id=94598816]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(598.5, 343.50003)
+scale = Vector2(5.2226563, 910.99994)
+texture = SubResource("GradientTexture1D_n8wo2")
+
+[node name="Floor" type="Sprite2D" parent="Rooms/Room1" unique_id=1155936535]
+texture_filter = 1
+position = Vector2(576, 335)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("floortex")
+
+[node name="Door" type="Sprite2D" parent="Rooms/Room1" unique_id=1473891098]
+modulate = Color(0.8980392, 0.79607844, 0.98039216, 1)
+texture_filter = 1
+position = Vector2(576, 140)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("dclosed")
+
+[node name="Entry" type="Marker2D" parent="Rooms/Room1" unique_id=514072607]
+position = Vector2(576, 440)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room1" unique_id=1058800408]
+
+[node name="Sprayer0" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=1126134810]
+position = Vector2(360, 300)
+script = ExtResource("enemy")
+behavior = "spray"
+hp = 22
+speed = 32.0
+hit_radius = 22.0
+tear_speed = 240.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Sprayer0" unique_id=1836106315]
+position = Vector2(0, 24)
+script = ExtResource("shadow")
+radius = Vector2(20, 7)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Sprayer0" unique_id=1884094613]
+texture_filter = 1
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("sprayer")
+script = ExtResource("sprite")
+clips = {
+"down": [Rect2(0, 0, 32, 32), Rect2(32, 0, 32, 32), Rect2(64, 0, 32, 32), Rect2(96, 0, 32, 32)],
+"side": [Rect2(0, 96, 32, 32), Rect2(32, 96, 32, 32), Rect2(64, 96, 32, 32), Rect2(96, 96, 32, 32)],
+"up": [Rect2(0, 64, 32, 32), Rect2(32, 64, 32, 32), Rect2(64, 64, 32, 32), Rect2(96, 64, 32, 32)]
+}
+
+[node name="Sprayer1" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=1449663033]
+position = Vector2(800, 300)
+script = ExtResource("enemy")
+behavior = "spray"
+hp = 22
+speed = 32.0
+hit_radius = 22.0
+tear_speed = 240.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Sprayer1" unique_id=878497961]
+position = Vector2(0, 24)
+script = ExtResource("shadow")
+radius = Vector2(20, 7)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Sprayer1" unique_id=416310810]
+texture_filter = 1
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("sprayer")
+script = ExtResource("sprite")
+clips = {
+"down": [Rect2(0, 0, 32, 32), Rect2(32, 0, 32, 32), Rect2(64, 0, 32, 32), Rect2(96, 0, 32, 32)],
+"side": [Rect2(0, 96, 32, 32), Rect2(32, 96, 32, 32), Rect2(64, 96, 32, 32), Rect2(96, 96, 32, 32)],
+"up": [Rect2(0, 64, 32, 32), Rect2(32, 64, 32, 32), Rect2(64, 64, 32, 32), Rect2(96, 64, 32, 32)]
+}
+
+[node name="Host2" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=9618144]
+position = Vector2(576, 250)
+script = ExtResource("enemy")
+behavior = "host"
+hp = 25
+speed = 0.0
+hit_radius = 30.0
+tear_speed = 250.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Host2" unique_id=1992854575]
+position = Vector2(0, 40)
+script = ExtResource("shadow")
+radius = Vector2(26, 9)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Host2" unique_id=638011586]
+texture_filter = 1
+position = Vector2(0, 45)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("hosts")
+script = ExtResource("sprite")
+clips = {
+"hide": [Rect2(22, 104, 109, 96)],
+"rise": [Rect2(22, 104, 109, 96), Rect2(144, 31, 108, 169)],
+"up": [Rect2(144, 31, 108, 169)]
+}
+fps = 6.0
+foot_align = true
+
+[node name="Host3" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=1681777953]
+position = Vector2(450, 420)
+script = ExtResource("enemy")
+behavior = "host"
+hp = 25
+speed = 0.0
+hit_radius = 30.0
+tear_speed = 250.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Host3" unique_id=502049423]
+position = Vector2(0, 40)
+script = ExtResource("shadow")
+radius = Vector2(26, 9)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Host3" unique_id=1290392743]
+texture_filter = 1
+position = Vector2(0, 45)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("hosts")
+script = ExtResource("sprite")
+clips = {
+"hide": [Rect2(22, 104, 109, 96)],
+"rise": [Rect2(22, 104, 109, 96), Rect2(144, 31, 108, 169)],
+"up": [Rect2(144, 31, 108, 169)]
+}
+fps = 6.0
+foot_align = true
+
+[node name="Boomfly4" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=1279652504]
+position = Vector2(700, 420)
+script = ExtResource("enemy")
+behavior = "boomfly"
+hp = 8
+speed = 95.0
+hit_radius = 20.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Boomfly4" unique_id=1065006871]
+position = Vector2(0, 30)
+script = ExtResource("shadow")
+radius = Vector2(16, 6)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Boomfly4" unique_id=230526402]
+texture_filter = 1
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("boomfly")
+script = ExtResource("sprite")
+clips = {
+"fly": [Rect2(47, 40, 50, 52)]
+}
+
+[node name="Boomfly5" type="Node2D" parent="Rooms/Room1/Enemies" unique_id=737154475]
+position = Vector2(330, 230)
+script = ExtResource("enemy")
+behavior = "boomfly"
+hp = 8
+speed = 95.0
+hit_radius = 20.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room1/Enemies/Boomfly5" unique_id=1327587212]
+position = Vector2(0, 30)
+script = ExtResource("shadow")
+radius = Vector2(16, 6)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room1/Enemies/Boomfly5" unique_id=1799179279]
+texture_filter = 1
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("boomfly")
+script = ExtResource("sprite")
+clips = {
+"fly": [Rect2(47, 40, 50, 52)]
+}
+
+[node name="Room2" type="Node2D" parent="Rooms" unique_id=452913527]
+script = ExtResource("rdata")
+kind = "boss"
+
+[node name="Wall" type="Sprite2D" parent="Rooms/Room2" unique_id=201411905]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+position = Vector2(590.5, 330.00003)
+scale = Vector2(5.464844, 827.99994)
+texture = SubResource("GradientTexture1D_n8wo2")
+
+[node name="Floor" type="Sprite2D" parent="Rooms/Room2" unique_id=1447660861]
+texture_filter = 1
+position = Vector2(576, 335)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("floortex")
+
+[node name="Door" type="Sprite2D" parent="Rooms/Room2" unique_id=701320380]
+modulate = Color(0.8980392, 0.79607844, 0.98039216, 1)
+texture_filter = 1
+position = Vector2(576, 140)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("dclosed")
+
+[node name="Entry" type="Marker2D" parent="Rooms/Room2" unique_id=156320423]
+position = Vector2(576, 440)
+
+[node name="Enemies" type="Node2D" parent="Rooms/Room2" unique_id=1604117008]
+
+[node name="Monstro0" type="Node2D" parent="Rooms/Room2/Enemies" unique_id=244264719]
+position = Vector2(576, 270)
+script = ExtResource("enemy")
+behavior = "monstro"
+hp = 100
+speed = 0.0
+hit_radius = 46.0
+tear_speed = 230.0
+hop_height = 55.0
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room2/Enemies/Monstro0" unique_id=847971482]
+position = Vector2(0, 45)
+script = ExtResource("shadow")
+radius = Vector2(48, 15)
+
+[node name="Sprite" type="Sprite2D" parent="Rooms/Room2/Enemies/Monstro0" unique_id=114165998]
+texture_filter = 1
+position = Vector2(0, 45)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("monstro")
+script = ExtResource("sprite")
+clips = {
+"big": [Rect2(23, 241, 132, 113)],
+"idle": [Rect2(6, 65, 67, 47), Rect2(86, 65, 67, 47), Rect2(167, 59, 67, 53), Rect2(246, 48, 67, 64), Rect2(167, 59, 67, 53), Rect2(86, 65, 67, 47)],
+"jump": [Rect2(88, 148, 65, 76), Rect2(166, 156, 67, 68)],
+"squash": [Rect2(3, 186, 76, 38), Rect2(247, 171, 67, 53)]
+}
+fps = 5.0
+foot_align = true
+
+[node name="Mom" type="Node2D" parent="Rooms/Room2" unique_id=935102428]
+script = ExtResource("mom")
+
+[node name="Shadow" type="Polygon2D" parent="Rooms/Room2/Mom" unique_id=1325878436]
+color = Color(0, 0, 0, 0.5)
+polygon = PackedVector2Array(90, 0, 86.9, 11.6, 77.9, 22.5, 63.6, 31.8, 45, 39, 23.3, 43.5, 0, 45, -23.3, 43.5, -45, 39, -63.6, 31.8, -77.9, 22.5, -86.9, 11.6, -90, 0, -86.9, -11.6, -77.9, -22.5, -63.6, -31.8, -45, -39, -23.3, -43.5, 0, -45, 23.3, -43.5, 45, -39, 63.6, -31.8, 77.9, -22.5, 86.9, -11.6)
+
+[node name="Foot" type="Sprite2D" parent="Rooms/Room2/Mom" unique_id=981916093]
+z_index = 10
+position = Vector2(51, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("madretex")
+offset = Vector2(0, -220)
+
+[node name="Key" type="Sprite2D" parent="Rooms/Room2" unique_id=1126709275]
+visible = false
+texture_filter = 1
+position = Vector2(576, 330)
+scale = Vector2(2, 2)
+texture = ExtResource("key")
+
+[node name="Graggle" type="Node2D" parent="Rooms/Room2" unique_id=2016429514]
+visible = false
+z_index = 1
+position = Vector2(576, 150)
+
+[node name="Shadow" type="Node2D" parent="Rooms/Room2/Graggle" unique_id=644796141]
+position = Vector2(0, 6)
+script = ExtResource("shadow")
+radius = Vector2(36, 12)
+
+[node name="View" type="Sprite2D" parent="Rooms/Room2/Graggle" unique_id=1292808284]
+texture_filter = 1
+material = SubResource("outlinemat2")
+
+[node name="Hole" type="Node2D" parent="Rooms/Room2" unique_id=380168591]
+visible = false
+position = Vector2(780, 340)
+
+[node name="Pit" type="Polygon2D" parent="Rooms/Room2/Hole" unique_id=1478307680]
+color = Color(0.01, 0, 0.02, 1)
+polygon = PackedVector2Array(90, 0, 86.9, 11.6, 77.9, 22.5, 63.6, 31.8, 45, 39, 23.3, 43.5, 0, 45, -23.3, 43.5, -45, 39, -63.6, 31.8, -77.9, 22.5, -86.9, 11.6, -90, 0, -86.9, -11.6, -77.9, -22.5, -63.6, -31.8, -45, -39, -23.3, -43.5, 0, -45, 23.3, -43.5, 45, -39, 63.6, -31.8, 77.9, -22.5, 86.9, -11.6)
+
+[node name="Boards" type="Node2D" parent="Rooms/Room2" unique_id=736600998]
+visible = false
+
+[node name="End" type="Marker2D" parent="Rooms/Room2/Boards" unique_id=665664289]
+position = Vector2(576, 185)
+
+[node name="Tears" type="Node2D" parent="." unique_id=430592742]
+
+[node name="Isaac" type="Node2D" parent="." unique_id=2040674866]
+z_index = 1
+position = Vector2(500, 400)
+script = ExtResource("isaacgd")
+
+[node name="Shadow" type="Node2D" parent="Isaac" unique_id=406080289]
+position = Vector2(0, 21)
+script = ExtResource("shadow")
+radius = Vector2(22, 8)
+
+[node name="Body" type="Sprite2D" parent="Isaac" unique_id=766223708]
+texture_filter = 1
+position = Vector2(0, 26)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("isaacbody")
+
+[node name="ThumbsUp" type="Sprite2D" parent="Isaac" unique_id=32697988]
+visible = false
+texture_filter = 1
+position = Vector2(0, 2)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("isaacthumb")
+
+[node name="Head" type="Sprite2D" parent="Isaac" unique_id=1468495597]
+texture_filter = 1
+position = Vector2(0, 7)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("isaactex")
+hframes = 3
+vframes = 4
+
+[node name="Corey" type="Node2D" parent="." unique_id=384527458]
+z_index = 1
+
+[node name="Shadow" type="Node2D" parent="Corey" unique_id=1486201350]
+position = Vector2(0, 6)
+script = ExtResource("shadow")
+radius = Vector2(34, 12)
+
+[node name="View" type="Sprite2D" parent="Corey" unique_id=1422829688]
+texture_filter = 1
+material = SubResource("outlinemat1")
+
+[node name="CoreyViewport" type="SubViewport" parent="." unique_id=1746522982]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(192, 192)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="CoreyViewport" unique_id=713964772]
+projection = 1
+current = true
+size = 5.0
+
+[node name="Light" type="DirectionalLight3D" parent="CoreyViewport" unique_id=1478751218]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0.7, 0, -0.7, 0.7, 0, 5, 5)
+
+[node name="Env" type="WorldEnvironment" parent="CoreyViewport" unique_id=1196449458]
+environment = SubResource("env3d")
+
+[node name="Corey3D" parent="CoreyViewport" unique_id=1644570110 instance=ExtResource("cory")]
+
+[node name="GraggleViewport" type="SubViewport" parent="." unique_id=933669116]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(192, 192)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="GraggleViewport" unique_id=1965440605]
+projection = 1
+current = true
+size = 6.0
+
+[node name="Light" type="DirectionalLight3D" parent="GraggleViewport" unique_id=1683673871]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0.7, 0, -0.7, 0.7, 0, 5, 5)
+
+[node name="Env" type="WorldEnvironment" parent="GraggleViewport" unique_id=881857376]
+environment = SubResource("env3d")
+
+[node name="Graggle3D" type="Node3D" parent="GraggleViewport" unique_id=2170273]
+script = ExtResource("g3d")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1442076113]
+layer = 10
+
+[node name="hud" type="Control" parent="UI" unique_id=2108825629]
+layout_mode = 3
+anchor_left = 0.03
+anchor_top = 0.04
+anchor_right = 0.25
+anchor_bottom = 0.17
+script = ExtResource("health")
+
+[node name="bosshud" type="Control" parent="UI" unique_id=329477584]
+layout_mode = 3
+anchor_left = 0.75
+anchor_top = 0.04
+anchor_right = 0.97
+anchor_bottom = 0.17
+script = ExtResource("health")
+title = "Monstro"
+cells = 10
+value = 10.0
+fill = Color(0.5, 0.05, 0.3, 1)
+
+[node name="talkbox" type="Control" parent="UI" unique_id=1243196678]
+layout_mode = 3
+anchor_left = 0.26
+anchor_top = 0.66
+anchor_right = 0.74
+anchor_bottom = 0.86
+mouse_filter = 2
+script = ExtResource("scribble")
+tailside = 0.2
+
+[node name="namelabel" type="Label" parent="UI/talkbox" unique_id=2030021991]
+layout_mode = 0
+anchor_left = 0.1
+anchor_top = 0.08
+anchor_right = 0.9
+anchor_bottom = 0.38
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+
+[node name="words" type="Label" parent="UI/talkbox" unique_id=681195530]
+layout_mode = 0
+anchor_left = 0.1
+anchor_top = 0.4
+anchor_right = 0.9
+anchor_bottom = 0.94
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="curtain" type="ColorRect" parent="UI" unique_id=1042587605]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="post" type="CanvasLayer" parent="." unique_id=232443395]
+layer = 5
+
+[node name="screen" type="ColorRect" parent="post" unique_id=230741467]
+material = SubResource("postmat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
