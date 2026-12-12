@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dgorcqh72cvbe" path="res://Graggle/graggle.tscn" id="3_vhd5w"]
 [ext_resource type="PackedScene" uid="uid://cqj20skwhs8v5" path="res://ScaryEvilScarryAGGGG/bon.glb" id="4_jyire"]
 [ext_resource type="PackedScene" uid="uid://xjkktwxieosh" path="res://ScaryEvilScarryAGGGG/log_photogrammetrised.glb" id="5_stm71"]
+[ext_resource type="Texture2D" uid="uid://ds88rc5a0gxjf" path="res://ScaryEvilScarryAGGGG/Untitled-1.png" id="6_dda4y"]
 [ext_resource type="PackedScene" uid="uid://biogp2hsrkigk" path="res://ScaryEvilScarryAGGGG/keep_out_signpost.glb" id="8_3lf6u"]
 [ext_resource type="PackedScene" uid="uid://bdm1pqt6fy7x8" path="res://ScaryEvilScarryAGGGG/stump.glb" id="8_dxs3j"]
 [ext_resource type="PackedScene" uid="uid://bonsfixykop8h" path="res://ScaryEvilScarryAGGGG/rock.glb" id="9_idv1y"]
@@ -70,6 +71,12 @@ noise = SubResource("FastNoiseLite_kv6sk")
 albedo_color = Color(0.078959174, 0.1436455, 0.02496583, 1)
 albedo_texture = SubResource("NoiseTexture2D_idv1y")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1arxd"]
+transparency = 1
+albedo_texture = ExtResource("6_dda4y")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_veywo"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3kim"]
 albedo_color = Color(0.22, 0.13, 0.07, 1)
 emission = Color(0.22, 0.13, 0.07, 1)
@@ -115,6 +122,86 @@ emission = Color(1, 0.65, 0.25, 0.35)
 [sub_resource type="BoxMesh" id="BoxMesh_1gc3q"]
 material = SubResource("StandardMaterial3D_qfj7b")
 size = Vector3(2.4, 2.4, 0.05)
+
+[sub_resource type="Animation" id="Animation_q3kim"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.1399729, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_dda4y"]
+resource_name = "slimer"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0.1399729, -0.25, 0, 0.25, 0, 0.07429595, -0.05334325, 0.006297226, 0.23713467, -0.027993994, 0.0058810925, -0.039477363, -0.018205699, 0.038300417, 0.01766293, 0.28950772, -0.06997912, -0.0032302423, 0.16715555, 0.0077159153, 0.3457202, -0.042855427, 0, 0.29047793, 0, -0.014931507, -0.08173271, 0.012186141, 0.085422836, -0.012736329, 0.1399729, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.14245807, -0.05334325, -0.00044748434, 0.23713467, 0.0019892685, -0.028495293, -0.039477363, 0.0043079085, 0.038300417, -0.004179476, -0.19338237, -0.06997912, -0.0070066308, 0.16715555, 0.016736383, -0.014620517, -0.042855427, 0, 0.29047793, 0, 0.038121574, -0.08173271, -0.015759438, 0.085422836, 0.016470956, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.22097823, -0.05334325, -0.0031447026, 0.23713467, 0.013979613, -0.028236864, -0.039477363, 0.030522302, 0.038300417, -0.029612334, -0.13982958, -0.06997912, 0.010868552, 0.16715555, -0.025961155, -0.10274589, -0.042855427, 0, 0.29047793, 0, -0.12566286, -0.08173271, -0.011395225, 0.085422836, 0.011909705, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4, 0.6368642, 0.8666667, 1.2333333, 1.6666666, 2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1arxd"]
+_data = {
+&"RESET": SubResource("Animation_q3kim"),
+&"slimer": SubResource("Animation_dda4y")
+}
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kq7f"]
 albedo_color = Color(0.3, 1, 0.15, 1)
@@ -317,12 +404,22 @@ script = ExtResource("2_74yxb")
 [node name="rock" parent="Obstacles/Rock" unique_id=1125352360 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.87084055, 0, -0.94148827)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock" unique_id=787207666]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
+
 [node name="Rock2" type="Node3D" parent="Obstacles" unique_id=838568050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.830956, 0, 31)
 script = ExtResource("2_74yxb")
 
 [node name="rock" parent="Obstacles/Rock2" unique_id=1146477159 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.019155143, 0, 0.035115246, 0, 0.04, 0, -0.035115246, 0, 0.019155143, -0.87084055, 0, -0.94148827)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock2" unique_id=652953145]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
 
 [node name="Log" type="Node3D" parent="Obstacles" unique_id=1391791458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42)
@@ -340,6 +437,11 @@ script = ExtResource("2_74yxb")
 [node name="rock" parent="Obstacles/Rock3" unique_id=2141814073 instance=ExtResource("9_idv1y")]
 transform = Transform3D(-0.017858773, 0, -0.035791956, 0, 0.04, 0, 0.035791956, 0, -0.017858773, 0.3018353, 0, -0.9414902)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock3" unique_id=472722705]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
+
 [node name="Log2" type="Node3D" parent="Obstacles" unique_id=978159831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 64)
 script = ExtResource("2_74yxb")
@@ -355,6 +457,11 @@ script = ExtResource("2_74yxb")
 
 [node name="rock" parent="Obstacles/Rock4" unique_id=1044298665 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.87084055, 0, -0.94148827)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock4" unique_id=1645420371]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
 
 [node name="Log3" type="Node3D" parent="Obstacles" unique_id=40473788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 86)
@@ -381,6 +488,11 @@ script = ExtResource("2_74yxb")
 [node name="rock" parent="Obstacles/Rock5" unique_id=1559388426 instance=ExtResource("9_idv1y")]
 transform = Transform3D(-0.009245589, 0, 0.03891682, 0, 0.04, 0, -0.03891682, 0, -0.009245589, -0.5599023, 0, -0.9414902)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock5" unique_id=1982443690]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
+
 [node name="Log5" type="Node3D" parent="Obstacles" unique_id=1815601175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 119)
 script = ExtResource("2_74yxb")
@@ -397,6 +509,11 @@ script = ExtResource("2_74yxb")
 [node name="rock" parent="Obstacles/Rock6" unique_id=1505997144 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.027855024, 0, -0.0287071, 0, 0.04, 0, 0.0287071, 0, 0.027855024, 0.19028711, 0, -0.94148254)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock6" unique_id=391013141]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
+
 [node name="Rock7" type="Node3D" parent="Obstacles" unique_id=389554793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.73156, 0, 141)
 script = ExtResource("2_74yxb")
@@ -404,12 +521,22 @@ script = ExtResource("2_74yxb")
 [node name="rock" parent="Obstacles/Rock7" unique_id=334498550 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.04, 0, 0, 0, 0.04, 0, 0, 0, 0.04, -0.87084055, 0, -0.94148827)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock7" unique_id=464648054]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
+
 [node name="Rock8" type="Node3D" parent="Obstacles" unique_id=562061137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.465536, 0, 152)
 script = ExtResource("2_74yxb")
 
 [node name="rock" parent="Obstacles/Rock8" unique_id=1459380996 instance=ExtResource("9_idv1y")]
 transform = Transform3D(0.039880034, 0, 0.0030956215, 0, 0.04, 0, -0.0030956215, 0, 0.039880034, -0.87084055, 0, -0.94148254)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock8" unique_id=900258589]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
 
 [node name="Log6" type="Node3D" parent="Obstacles" unique_id=958479280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 163)
@@ -426,6 +553,11 @@ script = ExtResource("2_74yxb")
 
 [node name="rock" parent="Obstacles/Rock9" unique_id=1140620996 instance=ExtResource("9_idv1y")]
 transform = Transform3D(-0.015172195, 0, 0.03701087, 0, 0.04, 0, -0.03701087, 0, -0.015172195, 0.2945037, 0, -0.94148254)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacles/Rock9" unique_id=270373073]
+transform = Transform3D(0.021499244, 0, 0.99976885, 0, 1, 0, -0.99976885, 0, 0.021499244, 0, 0.12382144, -9.005971)
+material_override = SubResource("StandardMaterial3D_1arxd")
+mesh = SubResource("PlaneMesh_veywo")
 
 [node name="Log7" type="Node3D" parent="Obstacles" unique_id=2073805164]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 185)
@@ -498,13 +630,18 @@ fov = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -9)
 
 [node name="slimer" parent="Ghost" unique_id=268871940 instance=ExtResource("3_g10wy")]
-transform = Transform3D(1, 0, 0, 0, 0.9902198, -0.13951628, 0, 0.13951628, 0.9902198, 0, 0.4107623, 0)
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9902198, -0.13951622, 0, 0.13951628, 0.99021935, 0, 0.4107623, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ghost/slimer" unique_id=1816575395]
+libraries/ = SubResource("AnimationLibrary_1arxd")
+autoplay = &"slimer"
+speed_scale = 1.5
 
 [node name="Graggle" type="Node3D" parent="." unique_id=871748836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 9)
 
 [node name="Graggle" parent="Graggle" unique_id=649449661 instance=ExtResource("3_vhd5w")]
-transform = Transform3D(-0.34961948, 0, -0.016316023, 0, 0.35, 0, 0.016316023, 0, -0.34961948, 2.0599704, 0, 1.116951)
+transform = Transform3D(-0.34961948, 0, -0.016316023, 0, 0.35, 0, 0.016316023, 0, -0.34961948, 2.0599704, 0, 9.489143)
 
 [node name="GooTemplate" type="MeshInstance3D" parent="." unique_id=1227328909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 0)
