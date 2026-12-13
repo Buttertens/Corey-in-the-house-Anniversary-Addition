@@ -9,9 +9,9 @@ signal nevermind
 @export var chocolate_model: PackedScene
 
 @export_group("Animation names (logical name -> name in your model)")
-@export var burj_anims := {"idle": "idle", "walk": "walk", "slam": "kick", "throw": "perform", "tired": "tired", "sad": "sitting", "chocolate": "perform", "howl": "perform", "grab": "kick", "lying": "lying", "crush": "kick", "yell": "laugh"}
-@export var wolf_anims := {"idle": "idle", "walk": "walk", "slam": "kick", "throw": "perform", "tired": "tired", "howl": "perform", "lying": "lying", "crush": "kick", "pounce": "kick"}
-@export var kitten_anims := {"idle": "idle", "walk": "walk", "yell": "perform", "pet": "idle", "dash": "walk", "throw": "kick", "dead": "lying"}
+@export var burj_anims := {"idle": "idle", "walk": "strut", "slam": "kick", "throw": "wave", "tired": "sitting", "sad": "sitting", "chocolate": "perform", "howl": "perform", "grab": "kick", "lying": "lying", "crush": "kick", "yell": "wave", "aura": "perform"}
+@export var wolf_anims := {"idle": "idle", "walk": "walk", "slam": "crush", "throw": "throw", "tired": "tired", "howl": "howl", "lying": "tired", "crush": "crush", "pounce": "pounce", "aura": "howl"}
+@export var kitten_anims := {"idle": "idle", "walk": "walk", "yell": "jump", "pet": "idle", "dash": "run", "throw": "jump", "dead": "dead"}
 
 @export_group("Fight")
 @export var cheese_hp := 700.0
@@ -23,7 +23,9 @@ signal nevermind
 ## Kittens can heal him up to this fraction of the bar
 @export var kitten_heal_cap := 0.62
 @export var platform_height := 1.6
-@export var wolf_size := 1.6
+@export var burj_height := 8.0
+@export var wolf_height := 6.5
+@export var kitten_height := 2.2
 @export var hit_fee := 120.0
 @export var commission := 30.0
 @export var arena_min := Vector2(-14.0, -7.0)
@@ -167,18 +169,18 @@ func _ready() -> void:
 	yaptune = honker.doremi
 	hp = player_hp
 	var mirrorspot: Node3D = $mirror/ReflectionSpot
-	reflection = dude("", burj_model, "cheese", 1.7, burj_anims)
+	reflection = dude("", burj_model, "cheese", 1.0, burj_anims, burj_height)
 	reflection.global_position = mirrorspot.global_position
 	reflection.flipx = -1.0
 	reflection.rotation.y = PI * 0.5
 	reflection.visible = false
-	boss = dude("The Big Cheese", burj_model, "cheese", 1.7, burj_anims)
+	boss = dude("The Big Cheese", burj_model, "cheese", 1.0, burj_anims, burj_height)
 	boss.raise = platform_height
-	boss.tubby = 2.2
+	boss.tubby = 2.6
 	boss.global_position = Vector3(0.0, 0.0, -5.0)
 	boss.lookat = lilguy
 	for i in cubicles.size():
-		var k := dude("Kitten", kitten_model, "kitten", 1.0, kitten_anims)
+		var k := dude("Kitten", kitten_model, "kitten", 1.0, kitten_anims, kitten_height)
 		k.global_position = cubicles[i].get_node("Seat").global_position
 		k.rotation.y = cubicles[i].rotation.y
 		k.doit("idle", 0.0)
@@ -202,12 +204,12 @@ func pool(shapey: Mesh, pilly: bool, fatty: float, wobble: float) -> MultiMeshIn
 	p.cook(shapey, pilly, fatty, wobble)
 	return p
 
-func dude(who: String, scene: PackedScene, what: String, size: float, anims: Dictionary) -> Node3D:
+func dude(who: String, scene: PackedScene, what: String, size: float, anims: Dictionary, theight := 0.0) -> Node3D:
 	var d := Node3D.new()
 	d.set_script(load("res://bigcheese/cheesedude.gd"))
 	add_child(d)
 	d.bossguy = self
-	d.hatch(who, scene, size, what, anims)
+	d.hatch(who, scene, size, what, anims, theight)
 	return d
 
 # ---------------------------------------------------------------- timing helpers
@@ -702,9 +704,9 @@ func intro() -> void:
 	await say_lines(intro_a)
 	boss.doit("chocolate", 0.15)
 	var bar := chocolate()
-	bar.global_position = boss.global_position + Vector3(1.2, 2.6, 1.0)
+	bar.global_position = boss.global_position + Vector3(1.6, boss.height * 0.4 + boss.raise, 1.4)
 	var nom := create_tween()
-	nom.tween_property(bar, "global_position", boss.global_position + Vector3(0.0, 4.9, 0.8), 0.9)
+	nom.tween_property(bar, "global_position", boss.global_position + Vector3(0.0, boss.height * 0.85 + boss.raise, 1.2), 0.9)
 	await nom.finished
 	for i in 3:
 		honker.toot(sfx_crunch)
@@ -773,11 +775,10 @@ func resume() -> void:
 		_:
 			stocks.open()
 			boss.kind = "wolf"
-			boss.bigness = wolf_size
 			boss.anim_map = wolf_anims
 			boss.raise = 0.0
-			boss.tubby = 2.6
-			boss.set_model(wolf_model)
+			boss.tubby = 2.8
+			boss.set_model(wolf_model, wolf_height)
 			for k in kittens:
 				k.visible = false
 			wolfstart()
@@ -933,12 +934,13 @@ func coinrain() -> bool:
 
 func margincall() -> bool:
 	boss.bark("MARGIN CALL!", 2.0)
-	boss.doit("slam", 0.1)
+	boss.doit("aura", 0.1)
 	boomer.uhohcircle(boss.global_position, 4.0, 0.9)
 	honker.toot(sfx_warn, -2.0)
 	if not await nap(0.9):
 		return false
 	stocks.crash()
+	boss.doit("slam", 0.05)
 	honker.toot(sfx_slam)
 	jiggly = 0.7
 	boomer.shocky(boss.global_position, 11.0, 30.0)
@@ -1120,7 +1122,7 @@ func mirrorscene() -> void:
 	shot(gumbo.global_position, Vector3(front.x + 6.0, 5.0, front.z + 6.0), mirrorpos, moon.global_position, 1.5)
 	await doze(1.4)
 	boss.doit("grab", 0.1)
-	var mouth: Vector3 = boss.global_position + Vector3(0.0, 4.9 * boss.bigness / 1.7 + boss.raise, 0.0)
+	var mouth: Vector3 = boss.global_position + Vector3(0.0, boss.height * 0.85 + boss.raise, 0.0)
 	var grab := create_tween().set_parallel()
 	grab.tween_property(moon, "global_position", mouth, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	grab.tween_property(moon, "scale", Vector3.ONE * 0.25, 1.4)
@@ -1136,11 +1138,10 @@ func mirrorscene() -> void:
 	await say_lines(mirror_c)
 	await fade_white(1.0, 0.5)
 	boss.kind = "wolf"
-	boss.bigness = wolf_size
 	boss.anim_map = wolf_anims
 	boss.raise = 0.0
-	boss.tubby = 2.6
-	boss.set_model(wolf_model)
+	boss.tubby = 2.8
+	boss.set_model(wolf_model, wolf_height)
 	reflection.visible = true
 	await doze(0.4)
 	fade_white(0.0, 0.8)
@@ -1286,11 +1287,10 @@ func endbit() -> void:
 	await fade_white(1.0, 0.4)
 	boss.rotation.x = 0.0
 	boss.kind = "cheese"
-	boss.bigness = 1.7
 	boss.anim_map = burj_anims
 	boss.raise = 0.0
-	boss.tubby = 2.2
-	boss.set_model(burj_model)
+	boss.tubby = 2.6
+	boss.set_model(burj_model, burj_height)
 	boss.doit("lying", 0.1)
 	boss.rotation.y = -PI * 0.5
 	fade_white(0.0, 0.5)

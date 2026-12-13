@@ -1,51 +1,48 @@
 THE BIG CHEESE BOSS FIGHT  (folder: bigcheese)
 
-Drop this folder next to your other fight folders so it sits at res://bigcheese/
-Open res://bigcheese/bigcheese.tscn and press F6 to test the whole fight.
+Put this folder at res://bigcheese/ then open bigcheese.tscn and press F6 to test the whole fight.
+Your burj.glb must be at res://burj.glb (it already is in your project).
 
 FILES
   bigcheese.tscn    the office: cubicles, platform, mirror, moon window, Corey, UI layers
   bigcheese.gd      the fight (same systems as the Trippie fight in ruckus.gd)
-  cheesedude.gd     character wrapper. Copes with missing models and missing animations
+  cheesedude.gd     character wrapper: fits any model to a height, plays animations by logical
+                    name, aura effect, tolerates missing animations
   stockmarket.gd    the portfolio panel and the money mechanic
+  kitten.glb        your bipedal cat (copy). kittenmoves.res = its animation split into
+                    walk (0-2.5s), run (2.5-3.83s), jump (3.83-4.7s), idle (4.8-6.08s)
+  wolf.scn          your lycan, slimmed (see below). wolfmoves.res = new wolf animations
 
-IT USES THESE FILES FROM YOUR PROJECT (it does not change them)
-  cory.gd, cory.tscn, medalwhip.gd, fwoosh.gd (warning circles, lanes and shockwaves),
-  pewpew.gd + shaders, fighthud.gd (boss bar, hearts, title card), scribblebox.gd,
-  postfx.gdshader, chickenscratch.ttf, honker.gd, menu.gd
+THE WOLF (it was 115 MB / 368,000 triangles)
+  - fur cards thinned by about 80% and set to cut-out transparency (no alpha sorting)
+  - 4 invisible eye-occlusion meshes removed
+  - textures cut to 512 (head 1024), compressed, roughness/metal/AO maps dropped
+  - result: 7 MB / about 55,000 triangles
+  - its single 15 second, 1800-track motion clip was replaced by small animations:
+    idle, walk, pounce, howl, crush, throw, tired (a few bone tracks each)
+  - tweak fur thickness or texture size by rerunning my build or tell me and I will redo it
 
-CONTROLS (on top of the usual Trippie fight controls)
-  1 / 2 / 3   flip a stock between LONG and CASH
-  4           cash out everything
+ANIMATION MAPS (root node > Animation names). Logical name -> animation in the model
+  Big Cheese: idle, walk=strut ("tough walk"), slam=kick, throw=wave, yell=wave,
+              chocolate=perform, howl=perform, aura=perform, tired/sad=sitting, lying
+  Aura moves (perform / wave) also switch on a gold aura glow with particles and a pulsing light.
+  Wolf: idle walk crush throw tired howl pounce (aura = howl, glows blue)
+  Kitten: idle walk run(dash) jump(yell/throw)
+
+SIZES (root node): Burj Height 8, Wolf Height 6.5, Kitten Height 2.2. Any model is auto-fitted.
+
+USES FROM YOUR PROJECT (nothing is changed)
+  cory.gd, cory.tscn, medalwhip.gd, fwoosh.gd, pewpew.gd + shaders, fighthud.gd,
+  scribblebox.gd, postfx.gdshader, chickenscratch.ttf, honker.gd, menu.gd
+
+CONTROLS (on top of the Trippie fight controls)
+  1 / 2 / 3   flip a stock between LONG and CASH,   4 cash out
   7 / Space / Enter   skip dialogue, retry when you're cooked
 
 STOCK RULES
-  Net worth sets your damage. While you are in debt every hit HEALS him.
-  Hits on him pay a small commission. Getting hit costs money. Margin Call crashes the market.
-  Tune everything on the "stocks" node: leverage, volatility, start money, damage range.
+  Net worth sets your damage. In debt every hit heals him. Hits pay commission, getting hit costs
+  money, Margin Call crashes the market. Tune it on the "stocks" node.
 
-DRAG THESE INTO bigcheese.tscn (root node, Inspector). Placeholders show until you do.
-  Burj Model      the Big Cheese (and his reflection in the mirror)
-  Wolf Model      the Sigma wolf
-  Kitten Model    the quant kittens (6 are used)
-  Chocolate Model optional Dubai chocolate bar
-  Animation names  fill in the three dictionaries (logical name -> your animation name):
-    Big Cheese: idle walk slam throw tired sad chocolate howl grab lying crush yell
-    Wolf:       idle walk slam throw tired howl lying crush pounce
-    Kitten:     idle walk yell pet dash throw dead
-  If you have a moves library, name it res://cheesemoves.res / res://wolfmoves.res / res://kittenmoves.res
-  and it is loaded automatically (same as the rapper fighters do).
-  Optional: res://evilskin.gdshader gives the white hit flash.
-
-SOUNDS (set the names in "Sound names"; defaults reuse sounds you already have)
-  Voice for the Big Cheese: change "voices" (default yapex). New suggestions: a Big Cheese yap,
-  kitten yells, howl, moon-eating crunch, finger crush, stock up and stock down blips.
-  Music: fight_music (default fightloop) and wolf_music (default ragebeat).
-
-OTHER THINGS TO EDIT IN THE SCENE
-  cubicles/Cubicle0..5   move or restyle them (each needs a Seat marker)
-  mirror, moon, platform  replace the placeholder meshes with your art
-  Dialogue lines, hp numbers, kitten count, shockwave sizes are all exported on the root.
-
-AFTER THE FIGHT
-  Set Next Scene on the root. It goes through res://loading.tscn like the other scenes.
+SOUNDS: names are on the root node (Sound names). Defaults reuse existing sounds.
+  New ones worth adding: Big Cheese voice, kitten yells, howl, moon crunch, stock blips.
+AFTER THE FIGHT: set Next Scene on the root (it goes through res://loading.tscn).
