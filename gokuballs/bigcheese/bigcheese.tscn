@@ -61,6 +61,9 @@ shader_parameter/gloss = 0.55
 material = SubResource("ShaderMaterial_g1qje")
 size = Vector3(40, 1, 30)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_cnile"]
+material = SubResource("ShaderMaterial_g1qje")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1pqnj"]
 render_priority = 0
 shader = ExtResource("7_w5c7o")
@@ -428,6 +431,7 @@ light_energy = 0.45
 shadow_enabled = true
 
 [node name="lights" type="Node3D" parent="." unique_id=1706763570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1604004, 0)
 
 [node name="Bulb" type="OmniLight3D" parent="lights" unique_id=502928311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7, -3)
@@ -461,6 +465,10 @@ shape = SubResource("BoxShape3D_to36v")
 
 [node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=768817876]
 mesh = SubResource("BoxMesh_fanbv")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor/Mesh" unique_id=1160678279]
+transform = Transform3D(18.365, 0, 0, 0, -18.365002, 1.6055194e-06, 0, -1.6055194e-06, -18.365002, 0, 12.540899, 0)
+mesh = SubResource("PlaneMesh_cnile")
 
 [node name="WallLeftBack" type="MeshInstance3D" parent="." unique_id=1549133776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 6, -10.5)
@@ -709,7 +717,7 @@ size = Vector2i(960, 540)
 [node name="cam" type="Camera3D" parent="mirrorview" unique_id=140487820]
 
 [node name="skyline" type="MeshInstance3D" parent="." unique_id=824193113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, -40)
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 16, -40)
 mesh = SubResource("QuadMesh_uxrx4")
 
 [node name="ticker" type="MeshInstance3D" parent="." unique_id=868645074]
@@ -717,19 +725,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.4, -10.12)
 mesh = SubResource("QuadMesh_s8685")
 
 [node name="LampPanel" type="MeshInstance3D" parent="." unique_id=2073307988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.95, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 11.944661, -3)
 mesh = SubResource("BoxMesh_s7gq6")
 
 [node name="LampPanel2" type="MeshInstance3D" parent="." unique_id=296220248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 7.95, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 11.944661, -3)
 mesh = SubResource("BoxMesh_x2612")
 
 [node name="LampPanel3" type="MeshInstance3D" parent="." unique_id=124306129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 7.95, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 11.944661, 7)
 mesh = SubResource("BoxMesh_nmlmt")
 
 [node name="LampPanel4" type="MeshInstance3D" parent="." unique_id=115888154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 7.95, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 11.944661, 7)
 mesh = SubResource("BoxMesh_1lhay")
 
 [node name="dust" type="CPUParticles3D" parent="." unique_id=405939961]
