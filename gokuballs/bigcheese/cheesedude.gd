@@ -32,6 +32,7 @@ var auranode: Node3D
 var aura_parts: CPUParticles3D
 var aura_light: OmniLight3D
 var aura_on := false
+var rimmat: ShaderMaterial
 var aura_moves: PackedStringArray = ["chocolate", "howl", "aura", "yell"]
 
 func hatch(who: String, scene: PackedScene, size: float, what: String, anims := {}, theight := 0.0) -> void:
@@ -40,6 +41,8 @@ func hatch(who: String, scene: PackedScene, size: float, what: String, anims := 
 	bigness = size
 	anim_map = anims
 	tubby = (1.3 if what != "kitten" else 0.7) * size
+	if what == "kitten":
+		aura_moves = PackedStringArray()
 	target_height = theight
 	set_model(scene)
 	barky = Label3D.new()
@@ -91,7 +94,21 @@ func set_model(scene: PackedScene, theight := -1.0) -> void:
 				jigglebox.get_animation(n).loop_mode = Animation.LOOP_LINEAR
 	for blob in meatsack.find_children("*", "MeshInstance3D", true, false):
 		fleshy.append(blob)
-	if ResourceLoader.exists("res://evilskin.gdshader"):
+	if ResourceLoader.exists("res://bigcheese/shaders/rim.gdshader"):
+		rimmat = ShaderMaterial.new()
+		rimmat.shader = load("res://bigcheese/shaders/rim.gdshader")
+		var rc := Color(1.0, 0.85, 0.4)
+		if kind == "wolf":
+			rc = Color(0.55, 0.7, 1.0)
+		elif kind == "kitten":
+			rc = Color(1.0, 0.7, 0.5)
+		rimmat.set_shader_parameter("rim_col", rc)
+		for blob in fleshy:
+			var sm: Material = blob.mesh.surface_get_material(0) if blob.mesh else null
+			if sm is BaseMaterial3D and sm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			blob.material_overlay = rimmat
+	elif ResourceLoader.exists("res://evilskin.gdshader"):
 		skinny = ShaderMaterial.new()
 		skinny.shader = load("res://evilskin.gdshader")
 
@@ -122,16 +139,27 @@ func set_aura(on: bool) -> void:
 		add_child(auranode)
 		aura_parts = CPUParticles3D.new()
 		var quad := QuadMesh.new()
-		quad.size = Vector2(0.4, 0.4)
+		quad.size = Vector2(0.55, 0.55)
 		var qm := StandardMaterial3D.new()
 		qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		qm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		qm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 		qm.vertex_color_use_as_albedo = true
 		qm.albedo_color = Color.WHITE
+		var soft := GradientTexture2D.new()
+		soft.fill = GradientTexture2D.FILL_RADIAL
+		soft.fill_from = Vector2(0.5, 0.5)
+		soft.fill_to = Vector2(1.0, 0.5)
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		soft.gradient = g
+		soft.width = 64
+		soft.height = 64
+		qm.albedo_texture = soft
 		quad.material = qm
 		aura_parts.mesh = quad
-		aura_parts.amount = 70
+		aura_parts.amount = 50
 		aura_parts.lifetime = 1.0
 		aura_parts.direction = Vector3.UP
 		aura_parts.spread = 12.0
@@ -253,6 +281,8 @@ func boneat(boney: String) -> Vector3:
 func _process(delta: float) -> void:
 	if whitey > 0.0:
 		whitey = maxf(0.0, whitey - delta * 7.0)
+		if rimmat:
+			rimmat.set_shader_parameter("flash", whitey)
 		if skinny:
 			skinny.set_shader_parameter("whiteout", whitey)
 			for blob in fleshy:

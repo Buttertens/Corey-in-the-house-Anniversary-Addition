@@ -164,18 +164,23 @@ func _draw() -> void:
 	if shown <= 0.0:
 		return
 	var s := size
+	var u := s.y
 	draw_set_transform(Vector2((1.0 - shown) * s.x * 1.2, 0.0))
 	draw_rect(Rect2(Vector2.ZERO, s), paper)
-	draw_rect(Rect2(Vector2.ZERO, s), ink, false, 4.0)
-	draw_string(scratch, Vector2(14, font_size + 4), "PORTFOLIO", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, ink)
-	var row_h := (s.y - 150.0) / maxf(names.size(), 1.0)
+	draw_rect(Rect2(Vector2.ZERO, s), ink, false, maxf(3.0, u * 0.012))
+	var fs_title := int(u * 0.075)
+	var fs_row := int(u * 0.052)
+	var fs_small := int(u * 0.04)
+	var pad := s.x * 0.05
+	draw_string(scratch, Vector2(pad, u * 0.085), "PORTFOLIO", HORIZONTAL_ALIGNMENT_LEFT, -1, fs_title, ink)
+	var row_h := u * 0.165
 	for i in names.size():
-		var y := 54.0 + row_h * i
+		var y := u * 0.12 + row_h * i
 		var up: bool = history[i][-1] >= history[i][0]
 		var col := up_color if up else down_color
-		draw_string(scratch, Vector2(14, y + 24), "[%d] %s" % [i + 1, names[i]], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size - 4, ink)
-		draw_string(scratch, Vector2(14, y + 50), "$%.1f %s" % [prices[i], "UP" if last_ret[i] >= 0.0 else "DOWN"], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size - 8, col)
-		var chart := Rect2(s.x * 0.42, y + 4, s.x * 0.34, row_h - 14)
+		draw_string(scratch, Vector2(pad, y + row_h * 0.45), "[%d] %s" % [i + 1, names[i]], HORIZONTAL_ALIGNMENT_LEFT, -1, fs_row, ink)
+		draw_string(scratch, Vector2(pad, y + row_h * 0.85), "$%.1f" % prices[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs_small, col)
+		var chart := Rect2(s.x * 0.42, y + row_h * 0.1, s.x * 0.32, row_h * 0.75)
 		var pts := PackedVector2Array()
 		var lo: float = history[i][0]
 		var hi: float = history[i][0]
@@ -183,19 +188,19 @@ func _draw() -> void:
 			lo = minf(lo, v)
 			hi = maxf(hi, v)
 		for k in history[i].size():
-			var u := float(k) / maxf(history_len - 1, 1)
+			var t := float(k) / maxf(history_len - 1, 1)
 			var h := (history[i][k] - lo) / maxf(hi - lo, 0.001)
-			pts.append(Vector2(chart.position.x + chart.size.x * u, chart.end.y - chart.size.y * h))
+			pts.append(Vector2(chart.position.x + chart.size.x * t, chart.end.y - chart.size.y * h))
 		if pts.size() > 1:
-			draw_polyline(pts, col, 3.0)
-		var tag := Rect2(s.x * 0.8, y + 8, s.x * 0.18, 34)
-		draw_rect(tag, up_color if held[i] else Color(0.7, 0.7, 0.7), true)
+			draw_polyline(pts, col, maxf(2.0, u * 0.009))
+		var tag := Rect2(s.x * 0.77, y + row_h * 0.18, s.x * 0.2, row_h * 0.5)
+		draw_rect(tag, up_color if held[i] else Color(0.72, 0.72, 0.72), true)
 		draw_rect(tag, ink, false, 2.0)
-		draw_string(scratch, Vector2(tag.position.x + 6, tag.position.y + 26), "LONG" if held[i] else "CASH", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size - 8, Color.WHITE if held[i] else ink)
-	var base := s.y - 92.0
+		draw_string(scratch, Vector2(tag.position.x + tag.size.x * 0.1, tag.position.y + tag.size.y * 0.72), "LONG" if held[i] else "CASH", HORIZONTAL_ALIGNMENT_LEFT, tag.size.x, fs_small, Color.WHITE if held[i] else ink)
 	var nc := up_color if net >= 0.0 else down_color
-	draw_string(scratch, Vector2(14, base + 10), "NET WORTH  $%d" % int(net), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, nc)
+	draw_string(scratch, Vector2(pad, u * 0.70), "NET $%d" % int(net), HORIZONTAL_ALIGNMENT_LEFT, s.x - pad * 2.0, int(u * 0.07), nc)
 	var m := mult()
-	var line := "DAMAGE x%.1f" % m if m >= 0.0 else "IN DEBT: YOU HEAL HIM!"
-	draw_string(scratch, Vector2(14, base + 40), line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size - 6, nc)
-	draw_string(scratch, Vector2(14, base + 68), news, HORIZONTAL_ALIGNMENT_LEFT, s.x - 28, font_size - 12, ink)
+	var line := "DAMAGE x%.1f" % m if m >= 0.0 else "DEBT: YOU HEAL HIM!"
+	draw_string(scratch, Vector2(pad, u * 0.80), line, HORIZONTAL_ALIGNMENT_LEFT, s.x - pad * 2.0, int(u * 0.05), nc)
+	draw_string(scratch, Vector2(pad, u * 0.90), news, HORIZONTAL_ALIGNMENT_LEFT, s.x - pad * 2.0, int(u * 0.036), ink)
+	draw_string(scratch, Vector2(pad, u * 0.97), "1 2 3 flip   4 cash out", HORIZONTAL_ALIGNMENT_LEFT, s.x - pad * 2.0, int(u * 0.032), Color(0.3, 0.3, 0.35))

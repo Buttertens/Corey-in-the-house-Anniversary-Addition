@@ -7,6 +7,10 @@ signal nevermind
 @export var wolf_model: PackedScene
 @export var kitten_model: PackedScene
 @export var chocolate_model: PackedScene
+## Hands-only wolf used for the crush attack
+@export var hand_model: PackedScene
+@export var hand_scale := 16.0
+@export var hand_tip_radius := 1.3
 
 @export_group("Animation names (logical name -> name in your model)")
 @export var burj_anims := {"idle": "idle", "walk": "strut", "slam": "kick", "throw": "wave", "tired": "sitting", "sad": "sitting", "chocolate": "perform", "howl": "perform", "grab": "kick", "lying": "lying", "crush": "kick", "yell": "wave", "aura": "perform"}
@@ -92,7 +96,6 @@ var postfx: ShaderMaterial
 var vibe: Environment
 var boss
 var kittens: Array = []
-var reflection
 var brass
 var pillz
 var orbz
@@ -168,12 +171,7 @@ func _ready() -> void:
 	thinkbubble.hide()
 	yaptune = honker.doremi
 	hp = player_hp
-	var mirrorspot: Node3D = $mirror/ReflectionSpot
-	reflection = dude("", burj_model, "cheese", 1.0, burj_anims, burj_height)
-	reflection.global_position = mirrorspot.global_position
-	reflection.flipx = -1.0
-	reflection.rotation.y = PI * 0.5
-	reflection.visible = false
+	setup_mirror()
 	boss = dude("The Big Cheese", burj_model, "cheese", 1.0, burj_anims, burj_height)
 	boss.raise = platform_height
 	boss.tubby = 2.6
@@ -335,8 +333,45 @@ func mood() -> void:
 		bulbs[i].light_color = bulbpaint[i].lerp(moodpaint, moody * 0.55)
 	vibe.ambient_light_color = Color(1.0, 0.95, 0.88).lerp(moodpaint, moody * 0.6)
 
+var mirrorvp: SubViewport
+var mirrorcam: Camera3D
+
+func setup_mirror() -> void:
+	mirrorvp = $mirrorview
+	mirrorcam = $mirrorview/cam
+	var glass: MeshInstance3D = $mirror/Glass
+	var m: ShaderMaterial = glass.material_override
+	m.set_shader_parameter("reflect_tex", mirrorvp.get_texture())
+	mirrorvp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	mirrorcam.current = true
+	mirrorcam.cull_mask = 1048575 & ~6
+
+# planar reflection: render the room from the camera reflected across the mirror
+func update_mirror() -> void:
+	var focus: Vector3 = $mirror.global_position + Vector3(0.0, 3.2, 0.0)
+	if not gumbo.is_position_in_frustum(focus):
+		mirrorvp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		return
+	var want := Vector2i(get_viewport().get_visible_rect().size)
+	if mirrorvp.size != want:
+		mirrorvp.size = want
+	mirrorvp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var n: Vector3 = $mirror.global_basis.z.normalized()
+	var p0: Vector3 = $mirror.global_position
+	var refl := func(v: Vector3) -> Vector3:
+		return v - 2.0 * (v - p0).dot(n) * n
+	var cpos: Vector3 = gumbo.global_position
+	var fwd: Vector3 = -gumbo.global_basis.z
+	var up: Vector3 = gumbo.global_basis.y
+	var rpos: Vector3 = refl.call(cpos)
+	var rtarget: Vector3 = refl.call(cpos + fwd * 10.0)
+	var rup: Vector3 = up - 2.0 * up.dot(n) * n
+	mirrorcam.global_transform = Transform3D(Basis(), rpos).looking_at(rtarget, rup)
+	mirrorcam.fov = gumbo.fov
+
 func _process(delta: float) -> void:
 	squonk += delta
+	update_mirror()
 	jiggly = maxf(0.0, jiggly - delta * 1.8)
 	gumbo.h_offset = randf_range(-1.0, 1.0) * jiggly * 0.5
 	gumbo.v_offset = randf_range(-1.0, 1.0) * jiggly * 0.5
@@ -1109,8 +1144,6 @@ func mirrorscene() -> void:
 	var front: Vector3 = $mirror/Front.global_position
 	await walkto(boss, front, 2.2)
 	boss.rotation.y = -PI * 0.5
-	reflection.visible = true
-	reflection.doit("idle", 0.1)
 	var mirrorpos: Vector3 = $mirror.global_position
 	shot(front + Vector3(5.0, 4.0, 3.0), front + Vector3(4.2, 4.2, 2.4), mirrorpos + Vector3(0.0, 3.5, 0.0), mirrorpos + Vector3(0.0, 3.6, 0.0), 3.0)
 	await say_lines(mirror_a)
@@ -1142,7 +1175,6 @@ func mirrorscene() -> void:
 	boss.raise = 0.0
 	boss.tubby = 2.8
 	boss.set_model(wolf_model, wolf_height)
-	reflection.visible = true
 	await doze(0.4)
 	fade_white(0.0, 0.8)
 	await howl(2.4)
@@ -1238,6 +1270,75 @@ func howl_rings() -> bool:
 			return false
 	return true
 
+func hand_slam(target: Vector3, left: bool, warn: float) -> bool:
+	target.x = clampf(target.x, arena_min.x + 1.5, arena_max.x - 1.5)
+	target.z = clampf(target.z, arena_min.y + 1.5, arena_max.y - 1.5)
+	target.y = 0.0
+	if not hand_model:
+		finger(target, warn)
+		return await nap(warn + 1.0)
+	var gh: Node3D = hand_model.instantiate()
+	add_child(gh)
+	var side := "L" if left else "R"
+	for mi in gh.find_children("*", "MeshInstance3D", true, false):
+		mi.visible = mi.name.ends_with("_" + side)
+	var sk: Skeleton3D = gh.find_children("*", "Skeleton3D", true, false)[0]
+	var yaw := randf() * TAU
+	# fingers point down at the floor
+	gh.basis = Basis(Vector3.UP, yaw) * Basis(Vector3(0, 0, 1), deg_to_rad(-90.0 if left else 90.0)) * Basis.from_scale(Vector3.ONE * hand_scale)
+	var tips: Array[Vector3] = []
+	for f in ["Thumb", "Index", "Mid", "Ring", "Pinky"]:
+		var b3 := -1
+		var b2 := -1
+		for i in sk.get_bone_count():
+			var nm := sk.get_bone_name(i)
+			if ("_%s_%s3" % [side, f]) in nm:
+				b3 = i
+			if ("_%s_%s2" % [side, f]) in nm:
+				b2 = i
+		if b3 >= 0 and b2 >= 0:
+			var p3: Vector3 = sk.global_transform * sk.get_bone_global_rest(b3).origin
+			var p2: Vector3 = sk.global_transform * sk.get_bone_global_rest(b2).origin
+			tips.append(p3 + (p3 - p2) * 0.8)
+	if tips.is_empty():
+		gh.queue_free()
+		return await nap(warn)
+	var miny := 1e9
+	var mean := Vector3.ZERO
+	for t in tips:
+		miny = minf(miny, t.y)
+		mean += t
+	mean /= tips.size()
+	var land := Vector3(target.x - mean.x, -miny, target.z - mean.z)
+	var start := land + Vector3(0.0, 38.0, 0.0)
+	gh.global_position = start
+	for t in tips:
+		boomer.uhohcircle(Vector3(land.x + t.x, 0.0, land.z + t.z), hand_tip_radius, warn)
+	honker.toot(sfx_warn, -3.0)
+	var el := 0.0
+	while el < warn:
+		await tick()
+		el += get_physics_process_delta_time()
+		var u := clampf(el / warn, 0.0, 1.0)
+		gh.global_position = start.lerp(land, u * u * u)
+		if pissman:
+			gh.queue_free()
+			return false
+	gh.global_position = land
+	honker.toot(sfx_crush)
+	jiggly = maxf(jiggly, 0.7)
+	var me: Vector3 = lilguy.global_position
+	for t in tips:
+		var tw := Vector3(land.x + t.x, 0.0, land.z + t.z)
+		boomer.kaboom(tw, 0.7)
+		if Vector2(me.x - tw.x, me.z - tw.z).length() < hand_tip_radius:
+			ouch(tw)
+	var ok := await nap(0.55)
+	var up := create_tween()
+	up.tween_property(gh, "global_position", land + Vector3(0.0, 38.0, 0.0), 0.5).set_ease(Tween.EASE_IN)
+	up.tween_callback(gh.queue_free)
+	return ok
+
 func fingercrush() -> bool:
 	boss.lookat = null
 	boss.doit("crush", 0.1)
@@ -1251,15 +1352,15 @@ func fingercrush() -> bool:
 	pov = true
 	povfrom = eye
 	var ok := true
-	for r in 3:
+	for r in 4:
 		if pissman:
 			ok = false
 			break
-		var base: Vector3 = lilguy.global_position
-		finger(base + lilguy.velocity * 0.5, 1.1)
-		for i in 2:
-			finger(base + Vector3(randf_range(-4.0, 4.0), 0.0, randf_range(-3.0, 3.0)), 1.1)
-		if not await nap(1.9):
+		var base: Vector3 = lilguy.global_position + lilguy.velocity * 0.4
+		if not await hand_slam(base, r % 2 == 0, 1.25):
+			ok = false
+			break
+		if not await nap(0.35):
 			ok = false
 			break
 	pov = false
@@ -1300,7 +1401,6 @@ func endbit() -> void:
 	flash.tween_property(stocks, "modulate", Color.WHITE, 0.15)
 	boss.bark("...all red.", 2.0)
 	await doze(2.4)
-	reflection.visible = true
 	var front: Vector3 = $mirror/Front.global_position
 	boss.global_position = front
 	boss.rotation.x = 0.0
