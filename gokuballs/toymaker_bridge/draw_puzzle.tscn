@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://toymaker_bridge/draw_puzzle.gd" id="1_draw"]
+
+[node name="draw_puzzle" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_draw")
+
+[node name="bg" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.07, 0.78)
+
+[node name="pad" type="Panel" parent="bg"]
+anchor_left = 0.18
+anchor_top = 0.12
+anchor_right = 0.82
+anchor_bottom = 0.88
+
+[node name="canvas_bg" type="ColorRect" parent="bg/pad"]
+anchor_left = 0.02
+anchor_top = 0.1
+anchor_right = 0.98
+anchor_bottom = 0.83
+mouse_filter = 2
+color = Color(0.97, 0.95, 0.9, 1)
+
+[node name="lines" type="Node2D" parent="bg/pad"]
+
+[node name="prompt" type="Label" parent="bg/pad"]
+anchor_left = 0.04
+anchor_top = 0.02
+anchor_right = 0.78
+anchor_bottom = 0.09
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+text = "DRAW A WEAPON OR HAMMER TO SMASH THE BRICK WALL!"
+vertical_alignment = 1
+
+[node name="count_label" type="Label" parent="bg/pad"]
+anchor_left = 0.78
+anchor_top = 0.02
+anchor_right = 0.96
+anchor_bottom = 0.09
+theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+text = "Power: 0%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="clear_btn" type="Button" parent="bg/pad"]
+anchor_left = 0.14
+anchor_top = 0.86
+anchor_right = 0.44
+anchor_bottom = 0.96
+text = "CLEAR"
+
+[node name="smash_btn" type="Button" parent="bg/pad"]
+anchor_left = 0.56
+anchor_top = 0.86
+anchor_right = 0.86
+anchor_bottom = 0.96
+text = "SMASH WALL"
