@@ -29,7 +29,7 @@ const COLORS := {
 	"L": Color(1.0, 0.56, 0.16),
 }
 
-const CORY_LINES := ["Still not there", "So close"]
+const CORY_LINES := ["Still not there", "So close", "[insert poopie poopoo line here]"]
 
 var grid: Array = []
 var active := false
@@ -271,7 +271,7 @@ func _check_score() -> void:
 		base_drop_interval = maxf(0.12, base_drop_interval * 0.78)
 		drop_interval = minf(drop_interval, base_drop_interval)
 		if status_label:
-			status_label.text = "Cory: \"%s\"\nGOAL DOUBLED -> %d!" % [cory_line, current_goal]
+			status_label.text = "%s GOAL DOUBLED -> %d!" % [cory_line, current_goal]
 			var tw := create_tween()
 			tw.tween_interval(2.4)
 			tw.tween_callback(func():
