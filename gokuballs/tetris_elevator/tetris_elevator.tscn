@@ -390,5 +390,5 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="skyline" type="MeshInstance3D" parent="." unique_id=485945472]
-transform = Transform3D(-5, 7.54979e-07, 0, -7.54979e-07, -5, 0, 0, 0, 5, 0, 16, -40)
+transform = Transform3D(-15, 2.264937e-06, 0, -2.264937e-06, -15, 0, 0, 0, 15, 0, -76.68578, -40)
 mesh = SubResource("QuadMesh_30ndi")

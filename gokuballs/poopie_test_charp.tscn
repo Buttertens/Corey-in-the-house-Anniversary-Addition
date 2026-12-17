@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dlefsfftxlwhy"]
+
+[ext_resource type="PackedScene" uid="uid://dunfnov8io4x2" path="res://Test/OHMYGODWEDIDITTHANKYOUGUS.glb" id="1_vooar"]
+
+[node name="PoopieTestCharp" type="Node3D" unique_id=673309915]
+
+[node name="OHMYGODWEDIDITTHANKYOUGUS" parent="." unique_id=1794714080 instance=ExtResource("1_vooar")]
